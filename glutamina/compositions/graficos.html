@@ -52,23 +52,40 @@
     .lg-r { filter: sepia(1) saturate(9) hue-rotate(-50deg); mix-blend-mode: screen; opacity: 0; }
     .lg-c { filter: sepia(1) saturate(9) hue-rotate(140deg); mix-blend-mode: screen; opacity: 0; }
     .lg-s { opacity: 0; }
+    .errbg { position: absolute; inset: 0; background: #050505; opacity: 0; }
+    .errbox { position: absolute; left: 120px; width: 768px; top: 760px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
+    .errt { position: relative; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 128px; line-height: 1; height: 128px; width: 768px; }
+    .errt span { position: absolute; left: 0; right: 0; }
+    .e1 { color: #ff3b4e; text-shadow: 0 0 30px rgba(255,59,78,.55); }
+    .e2 { color: #00e5ff; mix-blend-mode: screen; opacity: 0; }
+    .e3 { color: #ff3b4e; opacity: 0; }
+    .errs { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 50px; color: #fff; }
+    .errr { font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 34px; color: rgba(255,255,255,.6); letter-spacing: .06em; }
     .endb { position: absolute; left: 120px; width: 768px; top: 820px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
   </style>
   <div id="root" data-composition-id="graficos" data-width="1080" data-height="1920">
     <div id="g1" class="clip" data-start="0.0" data-duration="3.2"><div class="gb" style="top:924px; transform: scale(0.996)"><div class="qtag" id="g1a"><svg width="34" height="34" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="13" rx="4" fill="#0b0b0c"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4" stroke="#0b0b0c" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span>PREGUNTA</span></div><div class="neon" id="g1b" style="font-size:96px">¿Qué es la glutamina?</div></div></div>
     <div id="g2" class="clip" data-start="3.3" data-duration="6.0"><div class="gb" style="top:996px; transform: scale(1.000)"><div class="chip ok" id="g2a"><svg width="42" height="42" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#d4ff3a"/><path d="M14 25 L21 32 L34 17" stroke="#0b0b0c" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Se usa para la recuperación muscular</span></div></div></div>
-    <div id="g3" class="clip" data-start="9.6" data-duration="2.4"><div class="gb" style="top:926px; transform: scale(1.000)"><div class="sm" id="g3a" style="font-size:46px">Pero…</div><div class="neon" id="g3b" style="font-size:84px">¿qué sabemos realmente?</div></div></div>
-    <div id="g4" class="clip" data-start="13.0" data-duration="11.8"><div class="gb" style="top:982px; transform: scale(0.955)"><div class="pill" id="g4a">Aminoácido más abundante del cuerpo</div><div class="chip ok" id="g4b"><svg width="42" height="42" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#d4ff3a"/><path d="M14 25 L21 32 L34 17" stroke="#0b0b0c" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rol en el sistema inmunitario</span></div></div></div>
-    <div id="g5" class="clip" data-start="25.3" data-duration="5.7"><div class="gb" style="top:987px; transform: scale(0.851)"><div class="qtag" id="g5t"><span>LA PREGUNTA</span></div><div class="neon" id="g5a" style="font-size:66px">¿Sirve aislada para recuperarte?</div></div></div>
-    <div id="g6" class="clip" data-start="31.4" data-duration="9.7"><div class="gb" style="top:1005px; transform: scale(1.000)"><div class="neon red boxed" id="g6a" style="font-size:56px;white-space:nowrap">Sin evidencia consistente</div><div class="neq" id="g6b"><span>Rendimiento</span><b>≠</b><span>Reparación</span></div></div></div>
-    <div id="g7" class="clip" data-start="41.45" data-duration="6.6"><div class="gb" style="top:959px; transform: scale(1.000)"><div class="neon" id="g7a" style="font-size:96px">¿Hipertrofia?</div><div class="chip bad" id="g7b"><svg width="42" height="42" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#ff3b4e"/><path d="M16 16 L32 32 M32 16 L16 32" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span>No hay evidencia científica</span></div></div></div>
-    <div id="g8" class="clip" data-start="48.65" data-duration="4.9"><div class="gb" style="top:952px; transform: scale(1.000)"><div class="neon" id="g8a" style="font-size:96px">¿Recuperación?</div><div class="chip bad" id="g8b"><svg width="42" height="42" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#ff3b4e"/><path d="M16 16 L32 32 M32 16 L16 32" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span>Tampoco hay evidencia</span></div></div></div>
-    <div id="g9" class="clip" data-start="54.05" data-duration="6.3"><div class="gb" style="top:948px; transform: scale(1.000)"><div class="neon" id="g9a" style="font-size:130px">AIS</div><div class="pill" id="g9b">Australian Institute of Sport</div></div></div>
-    <div id="g10" class="clip" data-start="60.45" data-duration="8.5"><div class="gb" style="top:991px; transform: scale(0.834)"><div class="sm" id="g10t" style="font-size:44px">¿Dónde la clasifica la AIS?</div><div class="grp"><div class="gcard" id="g10a"><small>Grupo</small>A<i></i></div><div class="gcard" id="g10b"><small>Grupo</small>B<i></i></div></div></div></div>
-    <div id="g11" class="clip" data-start="69.05" data-duration="13.3"><div class="gb" style="top:995px; transform: scale(1.000)"><div class="neon" id="g11a" style="font-size:86px">¿Vale la pena?</div><div class="tags row"><span class="tag bad" id="g11b">✕ Rendimiento</span><span class="tag bad" id="g11c">✕ Salud</span><span class="tag bad" id="g11d">✕ Recuperación</span></div></div></div>
-    <div id="g12" class="clip" data-start="82.65" data-duration="19.8"><div class="gb" style="top:1027px; transform: scale(0.820)"><div class="sm" id="g12t" style="font-size:42px">Invertí tu tiempo en:</div><div class="tags small"><span class="tag" id="g12a">✓ Gimnasio</span><span class="tag" id="g12b">✓ Nutricionista</span><span class="tag" id="g12c">✓ Proteína de calidad</span><span class="tag" id="g12d">✓ Buena alimentación</span></div></div></div>
+    <div id="g3" class="clip" data-start="9.6" data-duration="2.4"><div class="gb" style="top:943px; transform: scale(1.000)"><div class="sm" id="g3a" style="font-size:46px">Pero…</div><div class="neon" id="g3b" style="font-size:84px">¿qué sabemos realmente?</div></div></div>
+    <div id="g4" class="clip" data-start="16.15" data-duration="8.81"><div class="gb" style="top:982px; transform: scale(0.956)"><div class="pill" id="g4a">Aminoácido más abundante del cuerpo</div><div class="chip ok" id="g4b"><svg width="42" height="42" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#d4ff3a"/><path d="M14 25 L21 32 L34 17" stroke="#0b0b0c" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rol en el sistema inmunitario</span></div></div></div>
+    <div id="g5" class="clip" data-start="25.46" data-duration="5.7"><div class="gb" style="top:1007px; transform: scale(1.000)"><div class="qtag" id="g5t"><span>LA PREGUNTA</span></div><div class="neon" id="g5a" style="font-size:66px">¿Sirve aislada para recuperarte?</div></div></div>
+    <div id="g6" class="clip" data-start="31.56" data-duration="9.7"><div class="gb" style="top:1003px; transform: scale(1.000)"><div class="neon red boxed" id="g6a" style="font-size:56px;white-space:nowrap">Sin evidencia consistente</div><div class="neq" id="g6b"><span>Rendimiento</span><b>≠</b><span>Reparación</span></div></div></div>
+    <div id="g7" class="clip" data-start="41.61" data-duration="6.6"><div class="gb" style="top:957px; transform: scale(1.000)"><div class="neon" id="g7a" style="font-size:96px">¿Hipertrofia?</div><div class="chip bad" id="g7b"><svg width="42" height="42" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#ff3b4e"/><path d="M16 16 L32 32 M32 16 L16 32" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span>No hay evidencia científica</span></div></div></div>
+    <div id="g8" class="clip" data-start="48.81" data-duration="4.9"><div class="gb" style="top:954px; transform: scale(1.000)"><div class="neon" id="g8a" style="font-size:96px">¿Recuperación?</div><div class="chip bad" id="g8b"><svg width="42" height="42" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#ff3b4e"/><path d="M16 16 L32 32 M32 16 L16 32" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span>Tampoco hay evidencia</span></div></div></div>
+    <div id="g9" class="clip" data-start="54.21" data-duration="6.3"><div class="gb" style="top:946px; transform: scale(1.000)"><div class="neon" id="g9a" style="font-size:130px">AIS</div><div class="pill" id="g9b">Australian Institute of Sport</div></div></div>
+    <div id="g10" class="clip" data-start="60.61" data-duration="8.5"><div class="gb" style="top:988px; transform: scale(0.846)"><div class="sm" id="g10t" style="font-size:44px">¿Dónde la clasifica la AIS?</div><div class="grp"><div class="gcard" id="g10a"><small>Grupo</small>A<i></i></div><div class="gcard" id="g10b"><small>Grupo</small>B<i></i></div></div></div></div>
+    <div id="g11" class="clip" data-start="69.21" data-duration="13.3"><div class="gb" style="top:995px; transform: scale(1.000)"><div class="neon" id="g11a" style="font-size:86px">¿Vale la pena?</div><div class="tags row"><span class="tag bad" id="g11b">✕ Rendimiento</span><span class="tag bad" id="g11c">✕ Salud</span><span class="tag bad" id="g11d">✕ Recuperación</span></div></div></div>
+    <div id="g12" class="clip" data-start="82.81" data-duration="19.8"><div class="gb" style="top:1029px; transform: scale(0.809)"><div class="sm" id="g12t" style="font-size:42px">Invertí tu tiempo en:</div><div class="tags small"><span class="tag" id="g12a">✓ Gimnasio</span><span class="tag" id="g12b">✓ Nutricionista</span><span class="tag" id="g12c">✓ Proteína de calidad</span><span class="tag" id="g12d">✓ Buena alimentación</span></div></div></div>
     <div id="g-flash" class="clip" data-start="3" data-duration="72" data-layout-ignore><div class="flash" id="fl"></div></div>
-    <div id="g-end" class="clip" data-start="103.9" data-duration="4.30"><div class="endbg"></div>
+    <div id="g-err" class="clip" data-start="14.72" data-duration="1.41">
+      <div class="errbg" id="errbg"></div>
+      <div class="errbox" id="errbox">
+        <div class="errt"><span class="e1" id="e1">ERROR 404</span><span class="e2" id="e2" aria-hidden="true">ERROR 404</span><span class="e3" id="e3" aria-hidden="true">ERROR 404</span></div>
+        <div class="errs" id="es1">«aminoácidos» no encontrado</div>
+        <div class="errr" id="es2">reiniciando<span id="d1">.</span><span id="d2">.</span><span id="d3">.</span></div>
+      </div>
+    </div>
+    <div id="g-end" class="clip" data-start="104.06" data-duration="4.30"><div class="endbg"></div>
       <div class="logo-wrap"><img class="lg lg-c" id="lgc" src="assets/img/logo.png" alt="" /><img class="lg lg-r" id="lgr" src="assets/img/logo.png" alt="" /><img class="lg" id="lgm" src="assets/img/logo.png" alt="" /><img class="lg lg-s" id="lgs" src="assets/img/logo.png" alt="" /></div>
       <div class="endb"><div class="sm" id="ge1" style="font-size:50px">¿Tomás glutamina?</div><div class="neon" id="ge2" style="font-size:116px">Guardalo</div><div class="pill" id="ge3">y compartilo</div><div class="disc" id="ge4">Info general. Consultá siempre con tu nutricionista.</div></div>
     </div>
@@ -88,77 +105,93 @@
     FADE("#g3a", 9.65);
     POP("#g3b", 10.6);
     tl.to("#g3a, #g3b", OUT, 11.84);
-    POP("#g4a", 14.70);
-    UP("#g4b", 22.60);
-    tl.to("#g4a, #g4b", OUT, 24.64);
-    FADE("#g5t", 25.40);
-    POP("#g5a", 28.60);
-    tl.to("#g5t, #g5a", OUT, 30.84);
-    POP("#g6a", 31.70);
-    UP("#g6b", 39.30);
-    tl.to("#g6a, #g6b", OUT, 40.94);
-    POP("#g7a", 44.45);
-    UP("#g7b", 46.65);
-    tl.to("#g7a, #g7b", OUT, 47.89);
-    POP("#g8a", 49.85);
-    UP("#g8b", 51.55);
-    tl.to("#g8a, #g8b", OUT, 53.39);
-    POP("#g9a", 56.35);
-    UP("#g9b", 57.05);
-    tl.to("#g9a, #g9b", OUT, 60.19);
-    FADE("#g10t", 60.55);
-    UP("#g10a", 64.45);
-    UP("#g10b", 65.65);
-    tl.fromTo("#g10a i, #g10b i", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: .25, ease: "back.out(2)", stagger: .12 }, 66.75);
-    tl.to("#g10t, #g10a, #g10b", OUT, 68.79);
-    POP("#g11a", 69.95);
-    UP("#g11b", 75.05);
-    UP("#g11c", 77.65);
-    UP("#g11d", 81.45);
-    tl.to("#g11a, #g11b, #g11c, #g11d", OUT, 82.19);
-    FADE("#g12t", 82.75);
-    UP("#g12a", 86.05);
-    UP("#g12b", 87.05);
-    UP("#g12c", 89.35);
-    UP("#g12d", 96.25);
-    tl.to("#g12t, #g12a, #g12b, #g12c, #g12d", OUT, 102.29);
+    POP("#g4a", 16.2);
+    UP("#g4b", 22.76);
+    tl.to("#g4a, #g4b", OUT, 24.80);
+    FADE("#g5t", 25.56);
+    POP("#g5a", 28.76);
+    tl.to("#g5t, #g5a", OUT, 31.00);
+    POP("#g6a", 31.86);
+    UP("#g6b", 39.46);
+    tl.to("#g6a, #g6b", OUT, 41.10);
+    POP("#g7a", 44.61);
+    UP("#g7b", 46.81);
+    tl.to("#g7a, #g7b", OUT, 48.05);
+    POP("#g8a", 50.01);
+    UP("#g8b", 51.71);
+    tl.to("#g8a, #g8b", OUT, 53.55);
+    POP("#g9a", 56.51);
+    UP("#g9b", 57.21);
+    tl.to("#g9a, #g9b", OUT, 60.35);
+    FADE("#g10t", 60.71);
+    UP("#g10a", 64.61);
+    UP("#g10b", 65.81);
+    tl.fromTo("#g10a i, #g10b i", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: .25, ease: "back.out(2)", stagger: .12 }, 66.91);
+    tl.to("#g10t, #g10a, #g10b", OUT, 68.95);
+    POP("#g11a", 70.11);
+    UP("#g11b", 75.21);
+    UP("#g11c", 77.81);
+    UP("#g11d", 81.61);
+    tl.to("#g11a, #g11b, #g11c, #g11d", OUT, 82.35);
+    FADE("#g12t", 82.91);
+    UP("#g12a", 86.21);
+    UP("#g12b", 87.21);
+    UP("#g12c", 89.51);
+    UP("#g12d", 96.41);
+    tl.to("#g12t, #g12a, #g12b, #g12c, #g12d", OUT, 102.45);
     tl.set("#fl", { opacity: 0 }, 0);
-    [3.2, 12.88, 12.92, 25.31, 25.92, 41.31, 41.45, 53.95, 68.51, 69.23, 82.26].forEach((t) => { tl.set("#fl", { opacity: .65 }, t); tl.to("#fl", { opacity: 0, duration: .18, ease: "power2.out" }, t + .01); });
-    tl.fromTo("#lgm", { opacity: 0, scale: 3.2, filter: "blur(24px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: .45, ease: "expo.out" }, 103.95);
-    FADE("#ge1", 104.65);
-    POP("#ge2", 104.90);
-    UP("#ge3", 105.30);
-    FADE("#ge4", 105.50);
-    tl.set("#lgr", { x: -18, opacity: 0.85 }, 104.45); tl.set("#lgc", { x: 14, opacity: 0.85 }, 104.45);
-    tl.set("#lgs", { x: 27, clipPath: "inset(18% 0 52% 0)", opacity: 1 }, 104.45); tl.set("#lgm", { x: 9 }, 104.45);
-    tl.set("#lgr", { x: 12, opacity: 0.85 }, 104.495); tl.set("#lgc", { x: -16, opacity: 0.85 }, 104.495);
-    tl.set("#lgs", { x: -21, clipPath: "inset(55% 0 20% 0)", opacity: 1 }, 104.495); tl.set("#lgm", { x: -7 }, 104.495);
-    tl.set("#lgr", { x: -8, opacity: 0.85 }, 104.54); tl.set("#lgc", { x: 20, opacity: 0.85 }, 104.54);
-    tl.set("#lgs", { x: 15, clipPath: "inset(8% 0 70% 0)", opacity: 1 }, 104.54); tl.set("#lgm", { x: 5 }, 104.54);
-    tl.set("#lgr", { x: 16, opacity: 0.85 }, 104.585); tl.set("#lgc", { x: -10, opacity: 0.85 }, 104.585);
-    tl.set("#lgs", { x: -12, clipPath: "inset(40% 0 35% 0)", opacity: 1 }, 104.585); tl.set("#lgm", { x: -4 }, 104.585);
-    tl.set("#lgr", { x: 0, opacity: 0.0 }, 104.63); tl.set("#lgc", { x: 0, opacity: 0.0 }, 104.63);
-    tl.set("#lgs", { x: 0, clipPath: "inset(0 0 0 0)", opacity: 0 }, 104.63); tl.set("#lgm", { x: 0 }, 104.63);
-    tl.set("#lgr", { x: -18, opacity: 0.85 }, 105.75); tl.set("#lgc", { x: 14, opacity: 0.85 }, 105.75);
-    tl.set("#lgs", { x: 27, clipPath: "inset(18% 0 52% 0)", opacity: 1 }, 105.75); tl.set("#lgm", { x: 9 }, 105.75);
-    tl.set("#lgr", { x: 12, opacity: 0.85 }, 105.795); tl.set("#lgc", { x: -16, opacity: 0.85 }, 105.795);
-    tl.set("#lgs", { x: -21, clipPath: "inset(55% 0 20% 0)", opacity: 1 }, 105.795); tl.set("#lgm", { x: -7 }, 105.795);
-    tl.set("#lgr", { x: -8, opacity: 0.85 }, 105.84); tl.set("#lgc", { x: 20, opacity: 0.85 }, 105.84);
-    tl.set("#lgs", { x: 15, clipPath: "inset(8% 0 70% 0)", opacity: 1 }, 105.84); tl.set("#lgm", { x: 5 }, 105.84);
-    tl.set("#lgr", { x: 16, opacity: 0.85 }, 105.885); tl.set("#lgc", { x: -10, opacity: 0.85 }, 105.885);
-    tl.set("#lgs", { x: -12, clipPath: "inset(40% 0 35% 0)", opacity: 1 }, 105.885); tl.set("#lgm", { x: -4 }, 105.885);
-    tl.set("#lgr", { x: 0, opacity: 0.0 }, 105.93); tl.set("#lgc", { x: 0, opacity: 0.0 }, 105.93);
-    tl.set("#lgs", { x: 0, clipPath: "inset(0 0 0 0)", opacity: 0 }, 105.93); tl.set("#lgm", { x: 0 }, 105.93);
-    tl.set("#lgr", { x: -18, opacity: 0.85 }, 107.1); tl.set("#lgc", { x: 14, opacity: 0.85 }, 107.1);
-    tl.set("#lgs", { x: 27, clipPath: "inset(18% 0 52% 0)", opacity: 1 }, 107.1); tl.set("#lgm", { x: 9 }, 107.1);
-    tl.set("#lgr", { x: 12, opacity: 0.85 }, 107.145); tl.set("#lgc", { x: -16, opacity: 0.85 }, 107.145);
-    tl.set("#lgs", { x: -21, clipPath: "inset(55% 0 20% 0)", opacity: 1 }, 107.145); tl.set("#lgm", { x: -7 }, 107.145);
-    tl.set("#lgr", { x: -8, opacity: 0.85 }, 107.19); tl.set("#lgc", { x: 20, opacity: 0.85 }, 107.19);
-    tl.set("#lgs", { x: 15, clipPath: "inset(8% 0 70% 0)", opacity: 1 }, 107.19); tl.set("#lgm", { x: 5 }, 107.19);
-    tl.set("#lgr", { x: 16, opacity: 0.85 }, 107.235); tl.set("#lgc", { x: -10, opacity: 0.85 }, 107.235);
-    tl.set("#lgs", { x: -12, clipPath: "inset(40% 0 35% 0)", opacity: 1 }, 107.235); tl.set("#lgm", { x: -4 }, 107.235);
-    tl.set("#lgr", { x: 0, opacity: 0.0 }, 107.28); tl.set("#lgc", { x: 0, opacity: 0.0 }, 107.28);
-    tl.set("#lgs", { x: 0, clipPath: "inset(0 0 0 0)", opacity: 0 }, 107.28); tl.set("#lgm", { x: 0 }, 107.28);
+    [3.2, 12.88, 12.92, 25.47, 26.08, 41.47, 41.61, 54.11, 55.01, 68.67, 69.39, 82.42].forEach((t) => { tl.set("#fl", { opacity: .65 }, t); tl.to("#fl", { opacity: 0, duration: .18, ease: "power2.out" }, t + .01); });
+    tl.fromTo("#lgm", { opacity: 0, scale: 3.2, filter: "blur(24px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: .45, ease: "expo.out" }, 104.11);
+    FADE("#ge1", 104.81);
+    POP("#ge2", 105.06);
+    UP("#ge3", 105.46);
+    FADE("#ge4", 105.66);
+    tl.set("#errbg", { opacity: 0 }, 14.72); tl.set("#errbg", { opacity: 1 }, 14.76); tl.set("#errbg", { opacity: .3 }, 14.8); tl.set("#errbg", { opacity: 1 }, 14.84);
+    tl.fromTo("#e1", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: .18, ease: "expo.out" }, 14.84);
+    tl.fromTo("#es1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .25, ease: "expo.out" }, 15.17);
+    tl.fromTo("#es2", { opacity: 0 }, { opacity: 1, duration: .2 }, 15.42);
+    tl.fromTo("#d1", { opacity: 0 }, { opacity: 1, duration: .05 }, 15.57);
+    tl.fromTo("#d2", { opacity: 0 }, { opacity: 1, duration: .05 }, 15.72);
+    tl.fromTo("#d3", { opacity: 0 }, { opacity: 1, duration: .05 }, 15.870000000000001);
+    tl.set("#e2", { x: -14, opacity: 0.9 }, 14.92); tl.set("#e3", { x: 16, clipPath: "inset(20% 0 45% 0)", opacity: 1 }, 14.92); tl.set("#e1", { x: 8 }, 14.92);
+    tl.set("#e2", { x: 12, opacity: 0.9 }, 14.97); tl.set("#e3", { x: -18, clipPath: "inset(60% 0 10% 0)", opacity: 1 }, 14.97); tl.set("#e1", { x: -6 }, 14.97);
+    tl.set("#e2", { x: -6, opacity: 0.9 }, 15.02); tl.set("#e3", { x: 10, clipPath: "inset(5% 0 70% 0)", opacity: 1 }, 15.02); tl.set("#e1", { x: 4 }, 15.02);
+    tl.set("#e2", { x: 0, opacity: 0.0 }, 15.07); tl.set("#e3", { x: 0, clipPath: "inset(0 0 0 0)", opacity: 0 }, 15.07); tl.set("#e1", { x: 0 }, 15.07);
+    tl.set("#e2", { x: -14, opacity: 0.9 }, 15.67); tl.set("#e3", { x: 16, clipPath: "inset(20% 0 45% 0)", opacity: 1 }, 15.67); tl.set("#e1", { x: 8 }, 15.67);
+    tl.set("#e2", { x: 12, opacity: 0.9 }, 15.72); tl.set("#e3", { x: -18, clipPath: "inset(60% 0 10% 0)", opacity: 1 }, 15.72); tl.set("#e1", { x: -6 }, 15.72);
+    tl.set("#e2", { x: -6, opacity: 0.9 }, 15.77); tl.set("#e3", { x: 10, clipPath: "inset(5% 0 70% 0)", opacity: 1 }, 15.77); tl.set("#e1", { x: 4 }, 15.77);
+    tl.set("#e2", { x: 0, opacity: 0.0 }, 15.82); tl.set("#e3", { x: 0, clipPath: "inset(0 0 0 0)", opacity: 0 }, 15.82); tl.set("#e1", { x: 0 }, 15.82);
+    tl.set("#errbox", { opacity: 1 }, 14.72); tl.set("#errbox", { opacity: 0 }, 16.03); tl.set("#errbg", { opacity: .4 }, 16.03); tl.set("#errbg", { opacity: 0 }, 16.080000000000002);
+    tl.set("#lgr", { x: -18, opacity: 0.85 }, 104.61); tl.set("#lgc", { x: 14, opacity: 0.85 }, 104.61);
+    tl.set("#lgs", { x: 27, clipPath: "inset(18% 0 52% 0)", opacity: 1 }, 104.61); tl.set("#lgm", { x: 9 }, 104.61);
+    tl.set("#lgr", { x: 12, opacity: 0.85 }, 104.655); tl.set("#lgc", { x: -16, opacity: 0.85 }, 104.655);
+    tl.set("#lgs", { x: -21, clipPath: "inset(55% 0 20% 0)", opacity: 1 }, 104.655); tl.set("#lgm", { x: -7 }, 104.655);
+    tl.set("#lgr", { x: -8, opacity: 0.85 }, 104.7); tl.set("#lgc", { x: 20, opacity: 0.85 }, 104.7);
+    tl.set("#lgs", { x: 15, clipPath: "inset(8% 0 70% 0)", opacity: 1 }, 104.7); tl.set("#lgm", { x: 5 }, 104.7);
+    tl.set("#lgr", { x: 16, opacity: 0.85 }, 104.745); tl.set("#lgc", { x: -10, opacity: 0.85 }, 104.745);
+    tl.set("#lgs", { x: -12, clipPath: "inset(40% 0 35% 0)", opacity: 1 }, 104.745); tl.set("#lgm", { x: -4 }, 104.745);
+    tl.set("#lgr", { x: 0, opacity: 0.0 }, 104.79); tl.set("#lgc", { x: 0, opacity: 0.0 }, 104.79);
+    tl.set("#lgs", { x: 0, clipPath: "inset(0 0 0 0)", opacity: 0 }, 104.79); tl.set("#lgm", { x: 0 }, 104.79);
+    tl.set("#lgr", { x: -18, opacity: 0.85 }, 105.91); tl.set("#lgc", { x: 14, opacity: 0.85 }, 105.91);
+    tl.set("#lgs", { x: 27, clipPath: "inset(18% 0 52% 0)", opacity: 1 }, 105.91); tl.set("#lgm", { x: 9 }, 105.91);
+    tl.set("#lgr", { x: 12, opacity: 0.85 }, 105.955); tl.set("#lgc", { x: -16, opacity: 0.85 }, 105.955);
+    tl.set("#lgs", { x: -21, clipPath: "inset(55% 0 20% 0)", opacity: 1 }, 105.955); tl.set("#lgm", { x: -7 }, 105.955);
+    tl.set("#lgr", { x: -8, opacity: 0.85 }, 106.0); tl.set("#lgc", { x: 20, opacity: 0.85 }, 106.0);
+    tl.set("#lgs", { x: 15, clipPath: "inset(8% 0 70% 0)", opacity: 1 }, 106.0); tl.set("#lgm", { x: 5 }, 106.0);
+    tl.set("#lgr", { x: 16, opacity: 0.85 }, 106.045); tl.set("#lgc", { x: -10, opacity: 0.85 }, 106.045);
+    tl.set("#lgs", { x: -12, clipPath: "inset(40% 0 35% 0)", opacity: 1 }, 106.045); tl.set("#lgm", { x: -4 }, 106.045);
+    tl.set("#lgr", { x: 0, opacity: 0.0 }, 106.09); tl.set("#lgc", { x: 0, opacity: 0.0 }, 106.09);
+    tl.set("#lgs", { x: 0, clipPath: "inset(0 0 0 0)", opacity: 0 }, 106.09); tl.set("#lgm", { x: 0 }, 106.09);
+    tl.set("#lgr", { x: -18, opacity: 0.85 }, 107.26); tl.set("#lgc", { x: 14, opacity: 0.85 }, 107.26);
+    tl.set("#lgs", { x: 27, clipPath: "inset(18% 0 52% 0)", opacity: 1 }, 107.26); tl.set("#lgm", { x: 9 }, 107.26);
+    tl.set("#lgr", { x: 12, opacity: 0.85 }, 107.305); tl.set("#lgc", { x: -16, opacity: 0.85 }, 107.305);
+    tl.set("#lgs", { x: -21, clipPath: "inset(55% 0 20% 0)", opacity: 1 }, 107.305); tl.set("#lgm", { x: -7 }, 107.305);
+    tl.set("#lgr", { x: -8, opacity: 0.85 }, 107.35); tl.set("#lgc", { x: 20, opacity: 0.85 }, 107.35);
+    tl.set("#lgs", { x: 15, clipPath: "inset(8% 0 70% 0)", opacity: 1 }, 107.35); tl.set("#lgm", { x: 5 }, 107.35);
+    tl.set("#lgr", { x: 16, opacity: 0.85 }, 107.395); tl.set("#lgc", { x: -10, opacity: 0.85 }, 107.395);
+    tl.set("#lgs", { x: -12, clipPath: "inset(40% 0 35% 0)", opacity: 1 }, 107.395); tl.set("#lgm", { x: -4 }, 107.395);
+    tl.set("#lgr", { x: 0, opacity: 0.0 }, 107.44); tl.set("#lgc", { x: 0, opacity: 0.0 }, 107.44);
+    tl.set("#lgs", { x: 0, clipPath: "inset(0 0 0 0)", opacity: 0 }, 107.44); tl.set("#lgm", { x: 0 }, 107.44);
     window.__timelines["graficos"] = tl;
   </script>
 </template>

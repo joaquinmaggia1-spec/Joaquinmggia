@@ -199,1364 +199,1368 @@
  },
  {
   "text": "La",
-  "start": 13.01,
-  "end": 13.15,
-  "id": "w31"
+  "start": 12.98,
+  "end": 13.1
  },
  {
   "text": "glutamina",
-  "start": 13.15,
-  "end": 13.99,
-  "id": "w32"
+  "start": 13.1,
+  "end": 13.5
  },
  {
   "text": "es",
-  "start": 13.99,
-  "end": 14.18,
-  "id": "w33"
+  "start": 13.52,
+  "end": 13.7,
+  "id": "w2"
  },
  {
   "text": "uno",
-  "start": 14.18,
-  "end": 14.46,
-  "id": "w34"
+  "start": 13.89,
+  "end": 14.14,
+  "id": "w3"
  },
  {
   "text": "de",
-  "start": 14.46,
-  "end": 14.65,
-  "id": "w35"
+  "start": 14.14,
+  "end": 14.33,
+  "id": "w4"
  },
  {
   "text": "los",
-  "start": 14.65,
-  "end": 14.93,
-  "id": "w36"
+  "start": 14.4,
+  "end": 14.76,
+  "id": "w5"
  },
  {
   "text": "aminoácidos",
-  "start": 14.93,
-  "end": 15.95,
-  "id": "w37"
+  "start": 14.76,
+  "end": 16.11,
+  "id": "w6"
  },
  {
   "text": "más",
-  "start": 15.95,
-  "end": 16.06,
-  "id": "w38"
+  "start": 16.11,
+  "end": 16.47,
+  "id": "w7"
  },
  {
   "text": "abundantes",
-  "start": 16.29,
-  "end": 17.13,
-  "id": "w39"
+  "start": 16.47,
+  "end": 17.76,
+  "id": "w8"
  },
  {
   "text": "en",
-  "start": 17.24,
-  "end": 17.35,
-  "id": "w40"
+  "start": 17.76,
+  "end": 17.92,
+  "id": "w9"
  },
  {
   "text": "nuestro",
-  "start": 17.35,
-  "end": 18.02,
-  "id": "w41"
+  "start": 17.92,
+  "end": 18.3,
+  "id": "w10"
  },
  {
   "text": "cuerpo",
-  "start": 18.02,
-  "end": 18.59,
-  "id": "w42"
+  "start": 18.3,
+  "end": 18.64,
+  "id": "w11"
  },
  {
   "text": "y",
-  "start": 18.59,
-  "end": 18.68,
-  "id": "w43"
+  "start": 18.64,
+  "end": 19.04,
+  "id": "w12"
  },
  {
   "text": "se",
-  "start": 18.68,
-  "end": 18.87,
-  "id": "w44"
+  "start": 19.04,
+  "end": 19.18,
+  "id": "w13"
  },
  {
   "text": "asocia",
-  "start": 18.87,
-  "end": 19.52,
-  "id": "w45"
- },
- {
-  "text": "a",
-  "start": 19.52,
+  "start": 19.18,
   "end": 19.6,
-  "id": "w46"
+  "id": "w14"
  },
  {
   "text": "la",
-  "start": 19.65,
-  "end": 19.75,
-  "id": "w47"
+  "start": 19.6,
+  "end": 19.72,
+  "id": "w15"
  },
  {
   "text": "recuperación",
   "start": 19.75,
-  "end": 20.64,
-  "id": "w48"
+  "end": 20.61,
+  "id": "w16"
  },
  {
   "text": "muscular",
-  "start": 20.64,
-  "end": 21.23,
-  "id": "w49"
+  "start": 20.61,
+  "end": 21.2,
+  "id": "w17"
  },
  {
   "text": "realmente",
-  "start": 21.23,
-  "end": 21.9,
-  "id": "w50"
+  "start": 21.2,
+  "end": 21.87,
+  "id": "w18"
  },
  {
   "text": "por",
-  "start": 21.9,
-  "end": 22.12,
-  "id": "w51"
+  "start": 21.87,
+  "end": 22.09,
+  "id": "w19"
  },
  {
   "text": "el",
-  "start": 22.12,
-  "end": 22.26,
-  "id": "w52"
+  "start": 22.09,
+  "end": 22.24,
+  "id": "w20"
  },
  {
   "text": "proceso",
-  "start": 22.26,
-  "end": 22.7,
-  "id": "w53"
+  "start": 22.24,
+  "end": 22.76,
+  "id": "w21"
  },
  {
   "text": "que",
-  "start": 22.92,
-  "end": 23.01,
+  "start": 22.76,
+  "end": 22.98,
+  "id": "w22"
+ },
+ {
+  "text": "interviene",
+  "start": 22.98,
+  "end": 23.71,
+  "id": "w23"
+ },
+ {
+  "text": "que",
+  "start": 23.08,
+  "end": 23.17,
   "id": "w54"
  },
  {
   "text": "interviene",
-  "start": 23.01,
-  "end": 23.74,
+  "start": 23.17,
+  "end": 23.9,
   "id": "w55"
  },
  {
   "text": "en",
-  "start": 23.74,
-  "end": 23.89,
+  "start": 23.9,
+  "end": 24.05,
   "id": "w56"
  },
  {
   "text": "el",
-  "start": 23.89,
-  "end": 24,
+  "start": 24.05,
+  "end": 24.16,
   "id": "w57"
  },
  {
   "text": "sistema",
-  "start": 24.04,
-  "end": 24.52,
+  "start": 24.2,
+  "end": 24.68,
   "id": "w58"
  },
  {
   "text": "inmunitario.",
-  "start": 24.57,
-  "end": 25.44,
+  "start": 24.73,
+  "end": 25.6,
   "id": "w59"
  },
  {
   "text": "Ahora,",
-  "start": 25.49,
-  "end": 25.97,
+  "start": 25.65,
+  "end": 26.13,
   "id": "w60"
  },
  {
   "text": "el",
-  "start": 25.97,
-  "end": 26.12,
+  "start": 26.13,
+  "end": 26.28,
   "id": "w61"
  },
  {
   "text": "suplemento",
-  "start": 26.12,
-  "end": 26.87,
+  "start": 26.28,
+  "end": 27.03,
   "id": "w62"
  },
  {
   "text": "aislado",
-  "start": 26.87,
-  "end": 27.4,
+  "start": 27.03,
+  "end": 27.56,
   "id": "w63"
  },
  {
   "text": "como",
-  "start": 27.4,
-  "end": 27.7,
+  "start": 27.56,
+  "end": 27.86,
   "id": "w64"
  },
  {
   "text": "aminoácidos",
-  "start": 27.7,
-  "end": 28.52,
+  "start": 27.86,
+  "end": 28.68,
   "id": "w65"
  },
  {
   "text": "solo",
-  "start": 28.53,
-  "end": 28.83,
+  "start": 28.69,
+  "end": 28.99,
   "id": "w66"
  },
  {
   "text": "¿sirve",
-  "start": 28.83,
-  "end": 29.21,
+  "start": 28.99,
+  "end": 29.37,
   "id": "w67"
  },
  {
   "text": "para",
-  "start": 29.21,
-  "end": 29.51,
+  "start": 29.37,
+  "end": 29.67,
   "id": "w68"
  },
  {
   "text": "la",
-  "start": 29.51,
-  "end": 29.61,
+  "start": 29.67,
+  "end": 29.77,
   "id": "w69"
  },
  {
   "text": "recuperación",
-  "start": 29.72,
-  "end": 30.52,
+  "start": 29.88,
+  "end": 30.68,
   "id": "w70"
  },
  {
   "text": "muscular?",
-  "start": 30.73,
-  "end": 31.28,
+  "start": 30.89,
+  "end": 31.44,
   "id": "w71"
  },
  {
   "text": "no",
-  "start": 31.33,
-  "end": 31.43,
+  "start": 31.49,
+  "end": 31.59,
   "id": "w72"
  },
  {
   "text": "hay",
-  "start": 31.43,
-  "end": 31.66,
+  "start": 31.59,
+  "end": 31.82,
   "id": "w73"
  },
  {
   "text": "evidencia",
-  "start": 31.66,
-  "end": 32.34,
+  "start": 31.82,
+  "end": 32.5,
   "id": "w74"
  },
  {
   "text": "consistente",
-  "start": 32.34,
-  "end": 33.17,
+  "start": 32.5,
+  "end": 33.33,
   "id": "w75"
  },
  {
   "text": "que",
-  "start": 33.17,
-  "end": 33.39,
+  "start": 33.33,
+  "end": 33.55,
   "id": "w76"
  },
  {
   "text": "la",
-  "start": 33.41,
-  "end": 33.55,
+  "start": 33.57,
+  "end": 33.71,
   "id": "w77"
  },
  {
   "text": "suplementación",
-  "start": 33.55,
-  "end": 34.61,
+  "start": 33.71,
+  "end": 34.77,
   "id": "w78"
  },
  {
   "text": "sirva",
-  "start": 34.61,
-  "end": 34.99,
+  "start": 34.77,
+  "end": 35.15,
   "id": "w79"
  },
  {
   "text": "realmente",
-  "start": 34.99,
-  "end": 35.67,
+  "start": 35.15,
+  "end": 35.83,
   "id": "w80"
  },
  {
   "text": "para",
-  "start": 35.67,
-  "end": 35.97,
+  "start": 35.83,
+  "end": 36.13,
   "id": "w81"
  },
  {
   "text": "la",
-  "start": 35.97,
-  "end": 36.12,
+  "start": 36.13,
+  "end": 36.28,
   "id": "w82"
  },
  {
   "text": "mejora",
-  "start": 36.12,
-  "end": 36.56,
+  "start": 36.28,
+  "end": 36.72,
   "id": "w83"
  },
  {
   "text": "del",
-  "start": 36.57,
-  "end": 36.8,
+  "start": 36.73,
+  "end": 36.96,
   "id": "w84"
  },
  {
   "text": "rendimiento",
-  "start": 36.8,
-  "end": 37.68,
+  "start": 36.96,
+  "end": 37.84,
   "id": "w85"
  },
  {
   "text": "muscular.",
-  "start": 37.78,
-  "end": 39.44,
+  "start": 37.94,
+  "end": 39.6,
   "id": "w86"
  },
  {
   "text": "Rendimiento",
-  "start": 39.44,
-  "end": 39.77,
+  "start": 39.6,
+  "end": 39.93,
   "id": "w87"
  },
  {
   "text": "muscular",
-  "start": 39.77,
-  "end": 40.01,
+  "start": 39.93,
+  "end": 40.17,
   "id": "w88"
  },
  {
   "text": "no",
-  "start": 40.01,
-  "end": 40.07,
+  "start": 40.17,
+  "end": 40.23,
   "id": "w89"
  },
  {
   "text": "es",
-  "start": 40.07,
-  "end": 40.13,
+  "start": 40.23,
+  "end": 40.29,
   "id": "w90"
  },
  {
   "text": "lo",
-  "start": 40.13,
-  "end": 40.19,
+  "start": 40.29,
+  "end": 40.35,
   "id": "w91"
  },
  {
   "text": "mismo",
-  "start": 40.19,
-  "end": 40.32,
+  "start": 40.35,
+  "end": 40.48,
   "id": "w92"
  },
  {
   "text": "que",
-  "start": 40.34,
-  "end": 40.43,
+  "start": 40.5,
+  "end": 40.59,
   "id": "w93"
  },
  {
   "text": "reparación.",
-  "start": 40.43,
-  "end": 41.36,
+  "start": 40.59,
+  "end": 41.52,
   "id": "w94"
  },
  {
   "text": "Pero",
-  "start": 41.36,
-  "end": 41.82,
+  "start": 41.52,
+  "end": 41.98,
   "id": "w95"
  },
  {
   "text": "¿sirve",
-  "start": 41.82,
-  "end": 42.39,
+  "start": 41.98,
+  "end": 42.55,
   "id": "w96"
  },
  {
   "text": "realmente",
-  "start": 42.39,
-  "end": 43.44,
+  "start": 42.55,
+  "end": 43.6,
   "id": "w97"
  },
  {
   "text": "para",
-  "start": 43.44,
-  "end": 43.64,
+  "start": 43.6,
+  "end": 43.8,
   "id": "w98"
  },
  {
   "text": "el",
-  "start": 43.69,
-  "end": 43.79,
+  "start": 43.85,
+  "end": 43.95,
   "id": "w99"
  },
  {
   "text": "proceso",
-  "start": 43.79,
-  "end": 44.32,
+  "start": 43.95,
+  "end": 44.48,
   "id": "w100"
  },
  {
   "text": "de",
-  "start": 44.32,
-  "end": 44.46,
+  "start": 44.48,
+  "end": 44.62,
   "id": "w101"
  },
  {
   "text": "hipertrofia",
-  "start": 44.47,
-  "end": 45.3,
+  "start": 44.63,
+  "end": 45.46,
   "id": "w102"
  },
  {
   "text": "muscular?",
-  "start": 45.3,
-  "end": 45.91,
+  "start": 45.46,
+  "end": 46.07,
   "id": "w103"
  },
  {
   "text": "y",
-  "start": 45.91,
-  "end": 45.98,
+  "start": 46.07,
+  "end": 46.14,
   "id": "w104"
  },
  {
   "text": "realmente",
-  "start": 45.98,
-  "end": 46.67,
+  "start": 46.14,
+  "end": 46.83,
   "id": "w105"
  },
  {
   "text": "no",
-  "start": 46.67,
-  "end": 46.75,
+  "start": 46.83,
+  "end": 46.91,
   "id": "w106"
  },
  {
   "text": "hay",
-  "start": 46.96,
-  "end": 47.05,
+  "start": 47.12,
+  "end": 47.21,
   "id": "w107"
  },
  {
   "text": "evidencia",
-  "start": 47.05,
-  "end": 47.74,
+  "start": 47.21,
+  "end": 47.9,
   "id": "w108"
  },
  {
   "text": "científica.",
-  "start": 47.74,
-  "end": 48.73,
+  "start": 47.9,
+  "end": 48.89,
   "id": "w109"
  },
  {
   "text": "¿Sirve",
-  "start": 48.91,
-  "end": 49.01,
+  "start": 49.07,
+  "end": 49.17,
   "id": "w110"
  },
  {
   "text": "ahora",
-  "start": 49.01,
-  "end": 49.24,
+  "start": 49.17,
+  "end": 49.4,
   "id": "w111"
  },
  {
   "text": "para",
-  "start": 49.24,
-  "end": 49.56,
+  "start": 49.4,
+  "end": 49.72,
   "id": "w112"
  },
  {
   "text": "la",
-  "start": 49.61,
-  "end": 49.73,
+  "start": 49.77,
+  "end": 49.89,
   "id": "w113"
  },
  {
   "text": "recuperación",
-  "start": 49.73,
-  "end": 50.76,
+  "start": 49.89,
+  "end": 50.92,
   "id": "w114"
  },
  {
   "text": "muscular?",
-  "start": 50.76,
-  "end": 51.45,
+  "start": 50.92,
+  "end": 51.61,
   "id": "w115"
  },
  {
   "text": "y",
-  "start": 51.45,
-  "end": 51.53,
+  "start": 51.61,
+  "end": 51.69,
   "id": "w116"
  },
  {
   "text": "tampoco",
-  "start": 51.53,
-  "end": 52.13,
+  "start": 51.69,
+  "end": 52.29,
   "id": "w117"
  },
  {
   "text": "hay",
-  "start": 52.13,
-  "end": 52.39,
+  "start": 52.29,
+  "end": 52.55,
   "id": "w118"
  },
  {
   "text": "evidencia",
-  "start": 52.39,
-  "end": 53.15,
+  "start": 52.55,
+  "end": 53.31,
   "id": "w119"
  },
  {
   "text": "científica.",
-  "start": 53.15,
-  "end": 54.32,
+  "start": 53.31,
+  "end": 54.48,
   "id": "w120"
  },
  {
   "text": "Pero,",
-  "start": 54.32,
-  "end": 54.48,
+  "start": 54.48,
+  "end": 54.64,
   "id": "w121"
  },
  {
   "text": "volvamos",
-  "start": 54.53,
-  "end": 54.95,
+  "start": 54.69,
+  "end": 55.11,
   "id": "w122"
  },
  {
   "text": "a",
-  "start": 54.95,
-  "end": 55,
+  "start": 55.11,
+  "end": 55.16,
   "id": "w123"
  },
  {
   "text": "una",
-  "start": 55,
-  "end": 55.16,
+  "start": 55.16,
+  "end": 55.32,
   "id": "w124"
  },
  {
   "text": "institución,",
-  "start": 55.16,
-  "end": 55.84,
+  "start": 55.32,
+  "end": 56.0,
   "id": "w125"
  },
  {
   "text": "la",
-  "start": 55.93,
-  "end": 56.04,
+  "start": 56.09,
+  "end": 56.2,
   "id": "w126"
  },
  {
   "text": "AIS,",
-  "start": 56.04,
-  "end": 56.44,
+  "start": 56.2,
+  "end": 56.6,
   "id": "w127"
  },
  {
   "text": "que",
-  "start": 56.44,
-  "end": 56.68,
+  "start": 56.6,
+  "end": 56.84,
   "id": "w128"
  },
  {
   "text": "acá",
-  "start": 56.68,
-  "end": 56.92,
+  "start": 56.84,
+  "end": 57.08,
   "id": "w129"
  },
  {
   "text": "abajo",
-  "start": 56.92,
-  "end": 57.32,
+  "start": 57.08,
+  "end": 57.48,
   "id": "w130"
  },
  {
   "text": "te",
-  "start": 57.32,
-  "end": 57.48,
+  "start": 57.48,
+  "end": 57.64,
   "id": "w131"
  },
  {
   "text": "vuelvo",
-  "start": 57.48,
-  "end": 57.96,
+  "start": 57.64,
+  "end": 58.12,
   "id": "w132"
  },
  {
   "text": "a",
-  "start": 57.96,
-  "end": 58.04,
+  "start": 58.12,
+  "end": 58.2,
   "id": "w133"
  },
  {
   "text": "dejar,",
-  "start": 58.04,
-  "end": 58.48,
+  "start": 58.2,
+  "end": 58.64,
   "id": "w134"
  },
  {
   "text": "¿qué",
-  "start": 58.48,
-  "end": 58.92,
+  "start": 58.64,
+  "end": 59.08,
   "id": "w134"
  },
  {
   "text": "es",
-  "start": 58.92,
-  "end": 58.99,
+  "start": 59.08,
+  "end": 59.15,
   "id": "w135"
  },
  {
   "text": "lo",
-  "start": 59.2,
-  "end": 59.24,
+  "start": 59.36,
+  "end": 59.4,
   "id": "w136"
  },
  {
   "text": "que",
-  "start": 59.24,
-  "end": 59.48,
+  "start": 59.4,
+  "end": 59.64,
   "id": "w137"
  },
  {
   "text": "significa?",
-  "start": 59.48,
-  "end": 60.22,
+  "start": 59.64,
+  "end": 60.38,
   "id": "w138"
  },
  {
   "text": "¿Dónde",
-  "start": 60.22,
-  "end": 60.96,
+  "start": 60.38,
+  "end": 61.12,
   "id": "w138"
  },
  {
   "text": "la",
-  "start": 61.17,
-  "end": 61.3,
+  "start": 61.33,
+  "end": 61.46,
   "id": "w139"
  },
  {
   "text": "categoriza",
-  "start": 61.3,
-  "end": 62.24,
+  "start": 61.46,
+  "end": 62.4,
   "id": "w140"
  },
  {
   "text": "a",
-  "start": 62.24,
-  "end": 62.4,
+  "start": 62.4,
+  "end": 62.56,
   "id": "w141"
  },
  {
   "text": "la",
-  "start": 62.4,
-  "end": 62.6,
+  "start": 62.56,
+  "end": 62.76,
   "id": "w142"
  },
  {
   "text": "glutamina?",
-  "start": 62.65,
-  "end": 63.4,
+  "start": 62.81,
+  "end": 63.56,
   "id": "w143"
  },
  {
   "text": "Dentro",
-  "start": 63.4,
-  "end": 63.8,
+  "start": 63.56,
+  "end": 63.96,
   "id": "w144"
  },
  {
   "text": "de",
-  "start": 63.8,
-  "end": 63.93,
+  "start": 63.96,
+  "end": 64.09,
   "id": "w145"
  },
  {
   "text": "la",
-  "start": 63.93,
-  "end": 64.06,
+  "start": 64.09,
+  "end": 64.22,
   "id": "w146"
  },
  {
   "text": "calificación",
-  "start": 64.06,
-  "end": 64.86,
+  "start": 64.22,
+  "end": 65.02,
   "id": "w147"
  },
  {
   "text": "A,",
-  "start": 64.86,
-  "end": 65.05,
+  "start": 65.02,
+  "end": 65.21,
   "id": "w148"
  },
  {
   "text": "dentro",
-  "start": 65.05,
-  "end": 65.45,
+  "start": 65.21,
+  "end": 65.61,
   "id": "w149"
  },
  {
   "text": "de",
-  "start": 65.45,
-  "end": 65.58,
+  "start": 65.61,
+  "end": 65.74,
   "id": "w150"
  },
  {
   "text": "la",
-  "start": 65.58,
-  "end": 65.7,
+  "start": 65.74,
+  "end": 65.86,
   "id": "w151"
  },
  {
   "text": "calificación",
-  "start": 65.91,
-  "end": 66.51,
+  "start": 66.07,
+  "end": 66.67,
   "id": "w152"
  },
  {
   "text": "B,",
-  "start": 66.51,
-  "end": 66.7,
+  "start": 66.67,
+  "end": 66.86,
   "id": "w153"
  },
  {
   "text": "no,",
-  "start": 66.7,
-  "end": 67.08,
+  "start": 66.86,
+  "end": 67.24,
   "id": "w154"
  },
  {
   "text": "ninguna",
-  "start": 67.08,
-  "end": 67.68,
+  "start": 67.24,
+  "end": 67.84,
   "id": "w155"
  },
  {
   "text": "de",
-  "start": 67.88,
-  "end": 67.91,
+  "start": 68.04,
+  "end": 68.07,
   "id": "w156"
  },
  {
   "text": "las",
-  "start": 67.91,
-  "end": 68.2,
+  "start": 68.07,
+  "end": 68.36,
   "id": "w157"
  },
  {
   "text": "dos.",
-  "start": 68.2,
-  "end": 68.36,
+  "start": 68.36,
+  "end": 68.52,
   "id": "w158"
  },
  {
   "text": "Entonces,",
-  "start": 68.41,
-  "end": 69.005,
+  "start": 68.57,
+  "end": 69.165,
   "id": "w159"
  },
  {
   "text": "¿vale",
-  "start": 69.005,
-  "end": 69.6,
+  "start": 69.165,
+  "end": 69.76,
   "id": "w159"
  },
  {
   "text": "la",
-  "start": 69.6,
-  "end": 69.76,
+  "start": 69.76,
+  "end": 69.92,
   "id": "w160"
  },
  {
   "text": "pena",
-  "start": 69.76,
-  "end": 70.09,
+  "start": 69.92,
+  "end": 70.25,
   "id": "w161"
  },
  {
   "text": "consumir",
-  "start": 70.09,
-  "end": 70.75,
+  "start": 70.25,
+  "end": 70.91,
   "id": "w162"
  },
  {
   "text": "la",
-  "start": 70.75,
-  "end": 70.91,
+  "start": 70.91,
+  "end": 71.07,
   "id": "w163"
  },
  {
   "text": "glutamina?",
-  "start": 70.91,
-  "end": 71.9,
+  "start": 71.07,
+  "end": 72.06,
   "id": "w164"
  },
  {
   "text": "Si",
-  "start": 71.9,
-  "end": 72.06,
+  "start": 72.06,
+  "end": 72.22,
   "id": "w165"
  },
  {
   "text": "realmente",
-  "start": 72.06,
-  "end": 72.82,
+  "start": 72.22,
+  "end": 72.98,
   "id": "w166"
  },
  {
   "text": "no",
-  "start": 72.82,
-  "end": 72.98,
+  "start": 72.98,
+  "end": 73.14,
   "id": "w167"
  },
  {
   "text": "vale",
-  "start": 72.98,
-  "end": 73.43,
+  "start": 73.14,
+  "end": 73.59,
   "id": "w168"
  },
  {
   "text": "la",
-  "start": 73.43,
-  "end": 73.45,
+  "start": 73.59,
+  "end": 73.61,
   "id": "w169"
  },
  {
   "text": "pena",
-  "start": 73.65,
-  "end": 73.8,
+  "start": 73.81,
+  "end": 73.96,
   "id": "w170"
  },
  {
   "text": "consumir",
-  "start": 73.8,
-  "end": 74.28,
+  "start": 73.96,
+  "end": 74.44,
   "id": "w171"
  },
  {
   "text": "la",
-  "start": 74.28,
-  "end": 74.4,
+  "start": 74.44,
+  "end": 74.56,
   "id": "w172"
  },
  {
   "text": "glutamina",
-  "start": 74.4,
-  "end": 74.88,
+  "start": 74.56,
+  "end": 75.04,
   "id": "w173"
  },
  {
   "text": "para",
-  "start": 74.93,
-  "end": 75.16,
+  "start": 75.09,
+  "end": 75.32,
   "id": "w174"
  },
  {
   "text": "el",
-  "start": 75.17,
-  "end": 75.31,
+  "start": 75.33,
+  "end": 75.47,
   "id": "w175"
  },
  {
   "text": "rendimiento",
-  "start": 75.31,
-  "end": 76.1,
+  "start": 75.47,
+  "end": 76.26,
   "id": "w176"
  },
  {
   "text": "deportivo",
-  "start": 76.1,
-  "end": 76.74,
+  "start": 76.26,
+  "end": 76.9,
   "id": "w177"
  },
  {
   "text": "ni",
-  "start": 76.74,
-  "end": 76.88,
+  "start": 76.9,
+  "end": 77.04,
   "id": "w178"
  },
  {
   "text": "para",
-  "start": 76.88,
-  "end": 77.17,
+  "start": 77.04,
+  "end": 77.33,
   "id": "w179"
  },
  {
   "text": "una",
-  "start": 77.17,
-  "end": 77.38,
+  "start": 77.33,
+  "end": 77.54,
   "id": "w180"
  },
  {
   "text": "mejora",
-  "start": 77.38,
-  "end": 77.8,
+  "start": 77.54,
+  "end": 77.96,
   "id": "w181"
  },
  {
   "text": "de",
-  "start": 77.8,
-  "end": 77.95,
+  "start": 77.96,
+  "end": 78.11,
   "id": "w182"
  },
  {
   "text": "la",
-  "start": 77.95,
-  "end": 78.01,
+  "start": 78.11,
+  "end": 78.17,
   "id": "w183"
  },
  {
   "text": "salud",
-  "start": 78.2,
-  "end": 78.45,
+  "start": 78.36,
+  "end": 78.61,
   "id": "w184"
  },
  {
   "text": "ni",
-  "start": 78.45,
-  "end": 78.59,
+  "start": 78.61,
+  "end": 78.75,
   "id": "w185"
  },
  {
   "text": "para",
-  "start": 78.59,
-  "end": 78.84,
+  "start": 78.75,
+  "end": 79.0,
   "id": "w186"
  },
  {
   "text": "un",
-  "start": 78.94,
-  "end": 79.02,
+  "start": 79.1,
+  "end": 79.18,
   "id": "w187"
  },
  {
   "text": "mejor",
-  "start": 79.02,
-  "end": 79.38,
+  "start": 79.18,
+  "end": 79.54,
   "id": "w188"
  },
  {
   "text": "rendimiento",
-  "start": 79.38,
-  "end": 80.28,
+  "start": 79.54,
+  "end": 80.44,
   "id": "w189"
  },
  {
   "text": "deportivo,",
-  "start": 80.28,
-  "end": 80.8,
+  "start": 80.44,
+  "end": 80.96,
   "id": "w190"
  },
  {
   "text": "ni",
-  "start": 80.85,
-  "end": 80.91,
+  "start": 81.01,
+  "end": 81.07,
   "id": "w191"
  },
  {
   "text": "siquiera",
-  "start": 80.91,
-  "end": 81.36,
+  "start": 81.07,
+  "end": 81.52,
   "id": "w192"
  },
  {
   "text": "para",
-  "start": 81.36,
-  "end": 81.59,
+  "start": 81.52,
+  "end": 81.75,
   "id": "w193"
  },
  {
   "text": "una",
-  "start": 81.59,
-  "end": 81.76,
+  "start": 81.75,
+  "end": 81.92,
   "id": "w194"
  },
  {
   "text": "recuperación.",
-  "start": 81.76,
-  "end": 82.62,
+  "start": 81.92,
+  "end": 82.78,
   "id": "w195"
  },
  {
   "text": "No",
-  "start": 82.62,
-  "end": 82.73,
+  "start": 82.78,
+  "end": 82.89,
   "id": "w196"
  },
  {
   "text": "gastes",
-  "start": 82.73,
-  "end": 83.07,
+  "start": 82.89,
+  "end": 83.23,
   "id": "w197"
  },
  {
   "text": "el",
-  "start": 83.07,
-  "end": 83.17,
+  "start": 83.23,
+  "end": 83.33,
   "id": "w198"
  },
  {
   "text": "tiempo",
-  "start": 83.17,
-  "end": 83.51,
+  "start": 83.33,
+  "end": 83.67,
   "id": "w199"
  },
  {
   "text": "ahí,",
-  "start": 83.52,
-  "end": 83.88,
+  "start": 83.68,
+  "end": 84.04,
   "id": "w200"
  },
  {
   "text": "gastes",
-  "start": 83.88,
-  "end": 84.2,
+  "start": 84.04,
+  "end": 84.36,
   "id": "w201"
  },
  {
   "text": "el",
-  "start": 84.2,
-  "end": 84.31,
+  "start": 84.36,
+  "end": 84.47,
   "id": "w202"
  },
  {
   "text": "tiempo,",
-  "start": 84.31,
-  "end": 84.76,
+  "start": 84.47,
+  "end": 84.92,
   "id": "w203"
  },
  {
   "text": "como",
-  "start": 84.76,
-  "end": 84.97,
+  "start": 84.92,
+  "end": 85.13,
   "id": "w204"
  },
  {
   "text": "ya",
-  "start": 85.08,
-  "end": 85.12,
+  "start": 85.24,
+  "end": 85.28,
   "id": "w205"
  },
  {
   "text": "dije",
-  "start": 85.12,
-  "end": 85.36,
+  "start": 85.28,
+  "end": 85.52,
   "id": "w206"
  },
  {
   "text": "la",
-  "start": 85.36,
-  "end": 85.44,
+  "start": 85.52,
+  "end": 85.6,
   "id": "w207"
  },
  {
   "text": "otra",
-  "start": 85.49,
-  "end": 85.7,
+  "start": 85.65,
+  "end": 85.86,
   "id": "w208"
  },
  {
   "text": "vez,",
-  "start": 85.7,
-  "end": 86.02,
+  "start": 85.86,
+  "end": 86.18,
   "id": "w209"
  },
  {
   "text": "en",
-  "start": 86.02,
-  "end": 86.15,
+  "start": 86.18,
+  "end": 86.31,
   "id": "w210"
  },
  {
   "text": "el",
-  "start": 86.15,
-  "end": 86.28,
+  "start": 86.31,
+  "end": 86.44,
   "id": "w211"
  },
  {
   "text": "gimnasio,",
-  "start": 86.28,
-  "end": 86.92,
+  "start": 86.44,
+  "end": 87.08,
   "id": "w212"
  },
  {
   "text": "en",
-  "start": 86.92,
-  "end": 87.05,
+  "start": 87.08,
+  "end": 87.21,
   "id": "w213"
  },
  {
   "text": "un",
-  "start": 87.05,
-  "end": 87.17,
+  "start": 87.21,
+  "end": 87.33,
   "id": "w214"
  },
  {
   "text": "buen",
-  "start": 87.18,
-  "end": 87.44,
+  "start": 87.34,
+  "end": 87.6,
   "id": "w215"
  },
  {
   "text": "nutricionista,",
-  "start": 87.44,
-  "end": 88.4,
+  "start": 87.6,
+  "end": 88.56,
   "id": "w216"
  },
  {
   "text": "en",
-  "start": 88.4,
-  "end": 88.52,
+  "start": 88.56,
+  "end": 88.68,
   "id": "w217"
  },
  {
   "text": "unas",
-  "start": 88.53,
-  "end": 88.79,
+  "start": 88.69,
+  "end": 88.95,
   "id": "w218"
  },
  {
   "text": "buenas",
-  "start": 88.79,
-  "end": 89.18,
+  "start": 88.95,
+  "end": 89.34,
   "id": "w219"
  },
  {
   "text": "proteínas",
-  "start": 89.18,
-  "end": 89.76,
+  "start": 89.34,
+  "end": 89.92,
   "id": "w220"
  },
  {
   "text": "de",
-  "start": 89.76,
-  "end": 89.89,
+  "start": 89.92,
+  "end": 90.05,
   "id": "w221"
  },
  {
   "text": "calidad",
-  "start": 89.89,
-  "end": 90.35,
+  "start": 90.05,
+  "end": 90.51,
   "id": "w222"
  },
  {
   "text": "que",
-  "start": 90.35,
-  "end": 90.53,
+  "start": 90.51,
+  "end": 90.69,
   "id": "w223"
  },
  {
   "text": "pueden",
-  "start": 90.73,
-  "end": 91.52,
+  "start": 90.89,
+  "end": 91.68,
   "id": "w224"
  },
  {
   "text": "llegar",
-  "start": 91.57,
-  "end": 92.05,
+  "start": 91.73,
+  "end": 92.21,
   "id": "w225"
  },
  {
   "text": "a",
-  "start": 92.05,
-  "end": 92.13,
+  "start": 92.21,
+  "end": 92.29,
   "id": "w226"
  },
  {
   "text": "estar",
-  "start": 92.13,
-  "end": 92.57,
+  "start": 92.29,
+  "end": 92.73,
   "id": "w227"
  },
  {
   "text": "en",
-  "start": 92.57,
-  "end": 92.74,
+  "start": 92.73,
+  "end": 92.9,
   "id": "w228"
  },
  {
   "text": "la",
-  "start": 92.74,
-  "end": 92.91,
+  "start": 92.9,
+  "end": 93.07,
   "id": "w229"
  },
  {
   "text": "alimentación",
-  "start": 92.91,
-  "end": 93.97,
+  "start": 93.07,
+  "end": 94.13,
   "id": "w230"
  },
  {
   "text": "o",
-  "start": 93.97,
-  "end": 94.05,
+  "start": 94.13,
+  "end": 94.21,
   "id": "w231"
  },
  {
   "text": "en",
-  "start": 94.05,
-  "end": 94.22,
+  "start": 94.21,
+  "end": 94.38,
   "id": "w232"
  },
  {
   "text": "un",
-  "start": 94.22,
-  "end": 94.38,
+  "start": 94.38,
+  "end": 94.54,
   "id": "w233"
  },
  {
   "text": "suplemento",
-  "start": 94.39,
-  "end": 95.26,
+  "start": 94.55,
+  "end": 95.42,
   "id": "w234"
  },
  {
   "text": "y",
-  "start": 95.26,
-  "end": 95.34,
+  "start": 95.42,
+  "end": 95.5,
   "id": "w235"
  },
  {
   "text": "en",
-  "start": 95.34,
-  "end": 95.48,
+  "start": 95.5,
+  "end": 95.64,
   "id": "w236"
  },
  {
   "text": "una",
-  "start": 95.58,
-  "end": 95.69,
+  "start": 95.74,
+  "end": 95.85,
   "id": "w237"
  },
  {
   "text": "muy",
-  "start": 95.8,
-  "end": 96.03,
+  "start": 95.96,
+  "end": 96.19,
   "id": "w238"
  },
  {
   "text": "buena",
-  "start": 96.03,
-  "end": 96.44,
+  "start": 96.19,
+  "end": 96.6,
   "id": "w239"
  },
  {
   "text": "alimentación",
-  "start": 96.49,
-  "end": 97.68,
+  "start": 96.65,
+  "end": 97.84,
   "id": "w240"
  },
  {
   "text": "que",
-  "start": 97.68,
-  "end": 98.04,
+  "start": 97.84,
+  "end": 98.2,
   "id": "w241"
  },
  {
   "text": "te",
-  "start": 98.09,
-  "end": 98.2,
+  "start": 98.25,
+  "end": 98.36,
   "id": "w242"
  },
  {
   "text": "complemente",
-  "start": 98.2,
-  "end": 99.1,
+  "start": 98.36,
+  "end": 99.26,
   "id": "w243"
  },
  {
   "text": "este",
-  "start": 99.1,
-  "end": 99.42,
+  "start": 99.26,
+  "end": 99.58,
   "id": "w244"
  },
  {
   "text": "trabajo",
-  "start": 99.42,
-  "end": 99.99,
+  "start": 99.58,
+  "end": 100.15,
   "id": "w245"
  },
  {
   "text": "de",
-  "start": 99.99,
-  "end": 100.14,
+  "start": 100.15,
+  "end": 100.3,
   "id": "w246"
  },
  {
   "text": "entrenar",
-  "start": 100.15,
-  "end": 100.8,
+  "start": 100.31,
+  "end": 100.96,
   "id": "w247"
  },
  {
   "text": "y",
-  "start": 100.8,
-  "end": 100.88,
+  "start": 100.96,
+  "end": 101.04,
   "id": "w248"
  },
  {
   "text": "tener",
-  "start": 100.88,
-  "end": 101.13,
+  "start": 101.04,
+  "end": 101.29,
   "id": "w249"
  },
  {
   "text": "una",
-  "start": 101.36,
-  "end": 101.53,
+  "start": 101.52,
+  "end": 101.69,
   "id": "w250"
  },
  {
   "text": "vida",
-  "start": 101.53,
-  "end": 101.85,
+  "start": 101.69,
+  "end": 102.01,
   "id": "w251"
  },
  {
   "text": "saludable.",
-  "start": 101.85,
-  "end": 102.82,
+  "start": 102.01,
+  "end": 102.98,
   "id": "w252"
  },
  {
   "text": "Nos",
-  "start": 102.82,
-  "end": 103.06,
+  "start": 102.98,
+  "end": 103.22,
   "id": "w253"
  },
  {
   "text": "vemos.",
-  "start": 103.06,
-  "end": 103.56,
+  "start": 103.22,
+  "end": 103.72,
   "id": "w254"
  }
 ]
