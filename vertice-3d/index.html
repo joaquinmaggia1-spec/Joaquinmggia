@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./lib/three/three.module.js", "three/addons/": "./lib/three/addons/" } }
+    </script>
+    <style>
+      :root { --bordo: #65023d; --crema: #f5f0e8; --oliva: #cbd186; --oliva-d: #8a9b4a; --tinta: #141414; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--crema); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--crema); font-family: "Montserrat", sans-serif; }
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .bgc { position: absolute; inset: 0; }
+      #hookv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #hookshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,20,20,0) 45%, rgba(20,20,20,.82) 80%, rgba(20,20,20,.9) 100%); }
+      .svv { position: absolute; left: 0; top: 470px; width: 1080px; height: 1080px; object-fit: cover; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 72%, transparent 100%); }
+      .tint { position: absolute; left: 0; top: 470px; width: 1080px; height: 1080px; mix-blend-mode: multiply; }
+      #gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 20; }
+      .t { position: absolute; left: 120px; width: 768px; text-align: center; z-index: 30; }
+      .w { display: inline-block; }
+      .mont { font-family: "Montserrat", sans-serif; }
+      .pop { font-family: "Poppins", sans-serif; font-weight: 700; }
+      .play { font-family: "Playfair Display", serif; }
+      .hk1 { font-weight: 800; font-size: 62px; line-height: 1.08; color: #fff; }
+      .stk { display: inline-block; background: var(--oliva); color: var(--tinta); font-family: "Poppins", sans-serif; font-weight: 700; font-size: 72px; line-height: 1.05; padding: 10px 30px 14px; border-radius: 18px; transform: rotate(-4deg); }
+      .num { font-weight: 800; font-size: 34px; letter-spacing: .28em; }
+      .ttl { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 108px; line-height: .98; letter-spacing: -0.02em; }
+      .pill { display: inline-block; font-weight: 700; font-size: 40px; line-height: 1.22; padding: 20px 30px; border-radius: 24px; }
+      .tl { text-align: left; }
+      .sp { width: 440px; } .sp .pill { font-size: 38px; }
+      .pill b { font-family: "Poppins", sans-serif; font-weight: 700; }
+      #paper { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; mix-blend-mode: multiply; opacity: .26; pointer-events: none; z-index: 40; }
+      .lg { position: absolute; left: 320px; top: 320px; width: 440px; height: 346px; }
+      .lg svg { width: 100%; height: 100%; display: block; }
+      #cta { display: inline-flex; align-items: center; gap: 20px; background: var(--oliva); color: var(--tinta); font-weight: 800; font-size: 46px; padding: 26px 48px; border-radius: 80px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="31" data-width="1080" data-height="1920">
+      <!-- ===== FONDOS ===== -->
+      <video id="hookv" class="clip" src="assets/video/hook.mp4" data-start="0" data-duration="3.89" data-track-index="0" muted playsinline style="z-index:1"></video>
+      <div id="hookshade" class="clip" data-start="0" data-duration="3.89" data-track-index="1" style="z-index:2"></div>
+      <div id="b-logo" class="clip bgc" data-start="3.89" data-duration="3.85" data-track-index="0" style="background:var(--crema);z-index:1"></div>
+      <div id="b-v0" class="clip bgc" data-start="7.74" data-duration="3.85" data-track-index="0" style="background:var(--bordo);z-index:1"></div>
+      <video id="v0" class="clip svv" src="assets/video/sv3-branding.mp4" data-start="7.74" data-duration="3.85" data-track-index="1" muted playsinline style="opacity:.55;z-index:2"></video>
+      <div id="t-v0" class="clip tint" data-start="7.74" data-duration="3.85" data-track-index="2" style="background:#65023d;opacity:.55;z-index:3"></div>
+      <div id="b-v1" class="clip bgc" data-start="11.59" data-duration="3.84" data-track-index="0" style="background:var(--oliva);z-index:1"></div>
+      <video id="v1" class="clip svv" src="assets/video/sv2-contenido.mp4" data-start="11.59" data-duration="3.84" data-track-index="1" muted playsinline style="opacity:.6;z-index:2"></video>
+      <div id="t-v1" class="clip tint" data-start="11.59" data-duration="3.84" data-track-index="2" style="background:#cbd186;opacity:.6;z-index:3"></div>
+      <div id="b-v2" class="clip bgc" data-start="15.43" data-duration="3.85" data-track-index="0" style="background:var(--crema);z-index:1"></div>
+      <video id="v2" class="clip svv" src="assets/video/sv5-web.mp4" data-start="15.43" data-duration="3.85" data-track-index="1" muted playsinline style="opacity:.5;z-index:2"></video>
+      <div id="b-v3" class="clip bgc" data-start="19.28" data-duration="3.84" data-track-index="0" style="background:var(--tinta);z-index:1"></div>
+      <video id="v3" class="clip svv" src="assets/video/sv4-pauta.mp4" data-start="19.28" data-duration="3.84" data-track-index="1" muted playsinline style="opacity:.55;z-index:2"></video>
+      <div id="b-v4" class="clip bgc" data-start="23.12" data-duration="3.85" data-track-index="0" style="background:var(--crema);z-index:1"></div>
+      <video id="v4" class="clip svv" src="assets/video/sv1-estrategia.mp4" data-start="23.12" data-duration="3.85" data-track-index="1" muted playsinline style="opacity:.16;z-index:2"></video>
+      <div id="b-end" class="clip bgc" data-start="26.97" data-duration="4.03" data-track-index="0" style="background:var(--bordo);z-index:1"></div>
+
+      <!-- ===== 3D (Three.js) ===== -->
+      <canvas id="gl" class="clip" width="1080" height="1920" data-start="0" data-duration="31" data-track-index="2" data-layout-ignore></canvas>
+
+      <!-- ===== TEXTOS ===== -->
+      <!-- Gancho -->
+      <div id="hk" class="clip t" data-start="0" data-duration="3.89" data-track-index="3" style="top:880px">
+        <div class="hk1"><span class="w">¿Tenés</span> <span class="w">una</span> <span class="w">empresa</span><br><span class="w">y</span> <span class="w">tus</span> <span class="w">redes</span></div>
+        <div style="margin-top:26px"><span class="stk" id="hk-stk">no te traen clientes?</span></div>
+      </div>
+      <!-- Logo -->
+      <div id="lo-a" class="clip t" data-start="3.89" data-duration="3.85" data-track-index="3" style="top:880px">
+        <div class="play" style="font-style:italic;font-weight:700;font-size:58px;color:var(--tinta)">Somos</div>
+      </div>
+      <div id="lo-b" class="clip t" data-start="3.89" data-duration="3.85" data-track-index="4" style="top:965px">
+        <div class="play" style="font-weight:800;font-size:100px;color:var(--bordo);line-height:1;letter-spacing:.02em">VÉRTICE <span style="font-style:italic;font-weight:600;font-size:74px;letter-spacing:0">studio</span></div>
+        <div class="mont" style="margin-top:30px;font-weight:700;font-size:28px;letter-spacing:.14em;color:var(--tinta)">AGENCIA DE MARKETING DIGITAL</div>
+      </div>
+      <!-- Servicios -->
+      <div id="sx0" class="clip t tl" data-start="7.74" data-duration="3.85" data-track-index="3" style="top:290px;color:var(--crema)">
+        <div class="num">01 · SERVICIO</div><div class="ttl" style="margin-top:14px;font-size:96px">Branding</div>
+      </div>
+      <div id="sp0" class="clip t tl sp" data-start="7.74" data-duration="3.85" data-track-index="4" style="top:1020px">
+        <span class="pill" style="background:var(--crema);color:var(--tinta)">Una marca que se<br><b style="color:var(--bordo)">reconoce<br>al instante</b></span>
+      </div>
+      <div id="sx1" class="clip t tl" data-start="11.59" data-duration="3.84" data-track-index="3" style="top:290px;color:var(--tinta)">
+        <div class="num">02 · SERVICIO</div><div class="ttl" style="margin-top:14px;font-size:96px">Creación<br>de contenido</div>
+      </div>
+      <div id="sp1" class="clip t tl sp" data-start="11.59" data-duration="3.84" data-track-index="4" style="top:1020px">
+        <span class="pill" style="background:var(--tinta);color:var(--crema)">Fotos, reels y<br>diseños que<br><b style="color:var(--oliva)">frenan el scroll</b></span>
+      </div>
+      <div id="sx2" class="clip t tl" data-start="15.43" data-duration="3.85" data-track-index="3" style="top:290px;color:var(--bordo)">
+        <div class="num" style="color:var(--tinta)">03 · SERVICIO</div><div class="ttl" style="margin-top:14px;font-size:96px">Gestión<br>de redes</div>
+      </div>
+      <div id="sp2" class="clip t tl sp" data-start="15.43" data-duration="3.85" data-track-index="4" style="top:1020px">
+        <span class="pill" style="background:var(--bordo);color:var(--crema)">Planificamos,<br>publicamos y<br><b style="color:var(--oliva)">respondemos</b></span>
+      </div>
+      <div id="sx3" class="clip t tl" data-start="19.28" data-duration="3.84" data-track-index="3" style="top:290px;color:var(--crema)">
+        <div class="num" style="color:var(--oliva)">04 · SERVICIO</div><div class="ttl" style="margin-top:14px;font-size:96px">Pauta<br>en Meta</div>
+      </div>
+      <div id="sp3" class="clip t tl sp" data-start="19.28" data-duration="3.84" data-track-index="4" style="top:1020px">
+        <span class="pill" style="background:var(--oliva);color:var(--tinta)">Anuncios que<br>llegan a<br><b style="color:var(--bordo)">quien te compra</b></span>
+      </div>
+      <!-- Todo junto -->
+      <div id="or-a" class="clip t" data-start="23.12" data-duration="3.85" data-track-index="3" style="top:290px">
+        <div class="mont" style="font-weight:700;font-size:42px;color:var(--tinta)">Todo lo que tu marca necesita,</div>
+        <div class="play" style="font-style:italic;font-weight:800;font-size:84px;color:var(--bordo);line-height:1.05;margin-top:6px">en un solo equipo.</div>
+      </div>
+      <div id="or-b" class="clip t" data-start="23.12" data-duration="3.85" data-track-index="4" style="top:1085px">
+        <span class="pill" style="background:var(--tinta);color:var(--crema)">Vos enfocate en tu negocio.<br>Nosotros, en <b style="color:var(--oliva)">tus redes.</b></span>
+      </div>
+      <!-- Cierre -->
+      <div id="end" class="clip full" data-start="26.97" data-duration="4.03" data-track-index="3" style="z-index:30">
+        <div class="lg" id="lgc" style="color:#cbd186"><svg viewBox="120 210 840 660"><g fill="currentColor" fill-rule="evenodd"><path d="M411 228 H530 Q541 228 546 238 L556 264 Q561 290 539 290 H421 Q409 290 404 279 L395 255 Q389 228 411 228 Z"/><path d="M139 494 L914 241 Q945 234 942 268 L733 826 Q722 852 695 852 L649 852 Q622 852 611 826 L483 486 Q470 456 439 461 L143 505 Q133 505 139 494 Z M633 421 L813 383 Q834 382 830 402 L734 666 Q719 683 704 666 L621 441 Q617 424 633 421 Z"/></g></svg></div>
+        <div class="lg" id="lgr" style="color:#ff3d7f"><svg viewBox="120 210 840 660"><g fill="currentColor" fill-rule="evenodd"><path d="M411 228 H530 Q541 228 546 238 L556 264 Q561 290 539 290 H421 Q409 290 404 279 L395 255 Q389 228 411 228 Z"/><path d="M139 494 L914 241 Q945 234 942 268 L733 826 Q722 852 695 852 L649 852 Q622 852 611 826 L483 486 Q470 456 439 461 L143 505 Q133 505 139 494 Z M633 421 L813 383 Q834 382 830 402 L734 666 Q719 683 704 666 L621 441 Q617 424 633 421 Z"/></g></svg></div>
+        <div class="lg" id="lgm" style="color:#f5f0e8"><svg viewBox="120 210 840 660"><g fill="currentColor" fill-rule="evenodd"><path d="M411 228 H530 Q541 228 546 238 L556 264 Q561 290 539 290 H421 Q409 290 404 279 L395 255 Q389 228 411 228 Z"/><path d="M139 494 L914 241 Q945 234 942 268 L733 826 Q722 852 695 852 L649 852 Q622 852 611 826 L483 486 Q470 456 439 461 L143 505 Q133 505 139 494 Z M633 421 L813 383 Q834 382 830 402 L734 666 Q719 683 704 666 L621 441 Q617 424 633 421 Z"/></g></svg></div>
+        <div class="t" id="en-w" style="top:720px">
+          <div class="play" style="font-weight:800;font-size:100px;color:var(--crema);line-height:1;letter-spacing:.02em">VÉRTICE <span style="font-style:italic;font-weight:600;font-size:74px;letter-spacing:0">studio</span></div>
+        </div>
+        <div class="t" id="en-s" style="top:870px"><div class="mont" style="font-weight:700;font-size:28px;letter-spacing:.08em;color:var(--oliva)">BRANDING · CONTENIDO · REDES · PAUTA</div></div>
+        <div class="t" id="en-c" style="top:970px"><span id="cta">Escribinos por DM <svg width="44" height="44" viewBox="0 0 40 40"><path d="M6 20 L34 6 L26 34 L20 22 Z" fill="#141414"/></svg></span></div>
+        <div class="t" id="en-h" style="top:1150px"><div class="pop" style="font-size:48px;color:var(--crema)">@somos.verticestudio</div></div>
+      </div>
+
+      <img id="paper" class="clip" src="assets/img/papel.jpg" alt="" data-start="0" data-duration="31" data-track-index="5" data-layout-ignore />
+
+      <!-- ===== AUDIO ===== -->
+      <audio id="music" src="assets/music/musica.mp3" data-start="0" data-duration="31" data-track-index="6" data-volume="0.55"></audio>
+      <audio id="fx-pop0" src="assets/sfx/pop.mp3" data-start="0.62" data-duration="0.5" data-track-index="7" data-volume="0.5"></audio>
+      <audio id="fx-stk" src="assets/sfx/pop.mp3" data-start="1.3" data-duration="0.5" data-track-index="7" data-volume="0.7"></audio>
+      <audio id="fx-w1" src="assets/sfx/whoosh.mp3" data-start="3.6" data-duration="0.57" data-track-index="8" data-volume="0.6"></audio>
+      <audio id="fx-imp1" src="assets/sfx/impact-bass-1.mp3" data-start="4.85" data-duration="2" data-track-index="9" data-volume="0.55"></audio>
+      <audio id="fx-w2" src="assets/sfx/whoosh.mp3" data-start="7.3" data-duration="0.57" data-track-index="8" data-volume="0.6"></audio>
+      <audio id="fx-w3" src="assets/sfx/whoosh-short.mp3" data-start="11.35" data-duration="0.57" data-track-index="8" data-volume="0.55"></audio>
+      <audio id="fx-w4" src="assets/sfx/whoosh-short.mp3" data-start="15.19" data-duration="0.57" data-track-index="8" data-volume="0.55"></audio>
+      <audio id="fx-w5" src="assets/sfx/whoosh-short.mp3" data-start="19.04" data-duration="0.57" data-track-index="8" data-volume="0.55"></audio>
+      <audio id="fx-c0" src="assets/sfx/pop.mp3" data-start="8.1" data-duration="0.5" data-track-index="7" data-volume="0.45"></audio>
+      <audio id="fx-c1" src="assets/sfx/pop.mp3" data-start="11.95" data-duration="0.5" data-track-index="7" data-volume="0.45"></audio>
+      <audio id="fx-c2" src="assets/sfx/pop.mp3" data-start="15.79" data-duration="0.5" data-track-index="7" data-volume="0.45"></audio>
+      <audio id="fx-c3" src="assets/sfx/pop.mp3" data-start="19.64" data-duration="0.5" data-track-index="7" data-volume="0.45"></audio>
+      <audio id="fx-dm" src="assets/sfx/click-soft.mp3" data-start="21.3" data-duration="0.36" data-track-index="7" data-volume="0.8"></audio>
+      <audio id="fx-w6" src="assets/sfx/whoosh.mp3" data-start="22.85" data-duration="0.57" data-track-index="8" data-volume="0.6"></audio>
+      <audio id="fx-spk" src="assets/sfx/sparkle.mp3" data-start="23.3" data-duration="1.2" data-track-index="9" data-volume="0.45"></audio>
+      <audio id="fx-w7" src="assets/sfx/whoosh.mp3" data-start="26.7" data-duration="0.57" data-track-index="8" data-volume="0.6"></audio>
+      <audio id="fx-imp2" src="assets/sfx/impact-bass-1.mp3" data-start="27.2" data-duration="2" data-track-index="9" data-volume="0.65"></audio>
+      <audio id="fx-cta" src="assets/sfx/click-soft.mp3" data-start="29.0" data-duration="0.36" data-track-index="7" data-volume="0.9"></audio>
+    </div>
+
+    <script>
+      // promesa de carga de la escena 3D (la resuelve el módulo de Three.js)
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["vertice3d"] = new Promise((r) => { window.__v3dReady = r; });
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const IN = (sel, t, from, d = 0.42, ease = "expo.out") => tl.fromTo(sel, from, { opacity: 1, x: 0, y: 0, scale: 1, rotation: from.rotation !== undefined ? 0 : undefined, filter: "blur(0px)", duration: d, ease }, t);
+      const OUT = (sel, t, d = 0.2) => tl.to(sel, { opacity: 0, y: -30, duration: d, ease: "power2.in" }, t);
+
+      // Gancho
+      tl.fromTo("#hookv", { scale: 1.12 }, { scale: 1, duration: 3.89, ease: "power1.out" }, 0);
+      tl.fromTo("#hk .w", { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out", stagger: 0.09 }, 0.12);
+      tl.fromTo("#hk-stk", { opacity: 0, scale: 1.6, rotation: -14 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.45, ease: "back.out(1.8)" }, 1.3);
+      tl.to("#hk-stk", { scale: 1.06, duration: 0.12, ease: "power2.out", yoyo: true, repeat: 1 }, 2.42);
+      OUT("#hk", 3.68);
+
+      // Logo
+      IN("#lo-a", 4.4, { opacity: 0, y: 30, filter: "blur(8px)" });
+      IN("#lo-b", 4.9, { opacity: 0, y: 50, filter: "blur(10px)" }, 0.5);
+      tl.to(["#lo-a", "#lo-b"], { opacity: 0, scale: 0.9, duration: 0.25, ease: "power2.in" }, 7.25);
+
+      // Servicios
+      [[0, 7.74], [1, 11.59], [2, 15.43], [3, 19.28]].forEach(([k, t]) => {
+        tl.fromTo(`#v${k}`, { scale: 1.12 }, { scale: 1, duration: 3.85, ease: "none" }, t);
+        tl.fromTo(`#sx${k} .num`, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, t + 0.1);
+        tl.fromTo(`#sx${k} .ttl`, { opacity: 0, y: 70, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "expo.out" }, t + 0.18);
+        tl.fromTo(`#sp${k} .pill`, { opacity: 0, y: 50, rotation: -3 }, { opacity: 1, y: 0, rotation: 0, duration: 0.45, ease: "back.out(1.6)" }, t + 0.7);
+        tl.to([`#sx${k}`, `#sp${k}`], { opacity: 0, y: -24, duration: 0.18, ease: "power2.in" }, t + 3.6);
+      });
+
+      // Todo junto
+      IN("#or-a", 23.35, { opacity: 0, y: 40, filter: "blur(8px)" }, 0.45);
+      tl.fromTo("#or-b .pill", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, 24.1);
+      tl.to(["#or-a", "#or-b"], { opacity: 0, duration: 0.2, ease: "power2.in" }, 26.72);
+
+      // Cierre: logo con zoom + glitch
+      const E = 26.97;
+      tl.fromTo(["#lgm", "#lgr", "#lgc"], { scale: 3.2, opacity: 0, filter: "blur(20px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, E + 0.05);
+      const jit = [[18, -6], [-14, 9], [24, 3], [-8, -12], [10, 6], [0, 0]];
+      jit.forEach(([a, b], i) => {
+        tl.set("#lgr", { x: a, y: b * 0.5 }, E + 0.6 + i * 0.06);
+        tl.set("#lgc", { x: -a * 0.8, y: -b * 0.5 }, E + 0.6 + i * 0.06);
+        tl.set("#lgm", { x: i % 2 ? 6 : -6, skewX: i % 2 ? 6 : -4 }, E + 0.6 + i * 0.06);
+      });
+      tl.set("#lgm", { x: 0, skewX: 0 }, E + 0.98);
+      [[22, 4], [-16, -6], [0, 0]].forEach(([a, b], i) => {
+        tl.set("#lgr", { x: a, y: b }, E + 2.5 + i * 0.07);
+        tl.set("#lgc", { x: -a, y: -b }, E + 2.5 + i * 0.07);
+      });
+      IN("#en-w", E + 0.75, { opacity: 0, y: 40, filter: "blur(10px)" }, 0.45);
+      IN("#en-s", E + 1.05, { opacity: 0, y: 24 }, 0.4);
+      tl.fromTo("#cta", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, E + 1.35);
+      IN("#en-h", E + 1.6, { opacity: 0, y: 24 }, 0.4);
+      tl.to("#cta", { scale: 0.9, duration: 0.08, ease: "power2.in" }, 29.0);
+      tl.to("#cta", { scale: 1, duration: 0.2, ease: "back.out(2.5)" }, 29.08);
+
+      window.__timelines["main"] = tl;
+    </script>
+
+    <script type="module">
+      import * as THREE from "three";
+      import { SVGLoader } from "three/addons/loaders/SVGLoader.js";
+      import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+      import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+      const W = 1080, H = 1920;
+      const T1 = 3.89, T2 = 7.74, SD = 3.845, T3 = 23.12, T4 = 26.97;
+      const C = { bordo: "#65023D", crema: "#F5F0E8", oliva: "#CBD186", olivaD: "#8A9B4A", tinta: "#141414" };
+      const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+      const expoOut = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+      const ease3 = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const backOut = (x, s = 1.8) => 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2);
+      const easeIn = (x) => x * x * x;
+
+      const canvas = document.getElementById("gl");
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(W, H, false);
+      renderer.setClearColor(0x000000, 0);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.05;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+      const scene = new THREE.Scene();
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      scene.environmentIntensity = 0.55;
+      const camera = new THREE.PerspectiveCamera(32, W / H, 0.1, 200);
+
+      const key = new THREE.DirectionalLight(0xffdcb4, 2.6); key.position.set(4, 6, 8); scene.add(key);
+      const rim = new THREE.DirectionalLight(0x9fc4ff, 2.2); rim.position.set(-6, 3, -6); scene.add(rim);
+      scene.add(new THREE.HemisphereLight(0xfff4e6, 0x2a1020, 0.35));
+
+      // ---------- Logo V extruido ----------
+      const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="120 210 840 660"><path d="M411 228 H530 Q541 228 546 238 L556 264 Q561 290 539 290 H421 Q409 290 404 279 L395 255 Q389 228 411 228 Z"/><path d="M139 494 L914 241 Q945 234 942 268 L733 826 Q722 852 695 852 L649 852 Q622 852 611 826 L483 486 Q470 456 439 461 L143 505 Q133 505 139 494 Z M633 421 L813 383 Q834 382 830 402 L734 666 Q719 683 704 666 L621 441 Q617 424 633 421 Z"/></svg>`;
+      function makeLogoGeo() {
+        const data = new SVGLoader().parse(LOGO_SVG);
+        const shapes = [];
+        data.paths.forEach((p) => SVGLoader.createShapes(p).forEach((s) => shapes.push(s)));
+        const g = new THREE.ExtrudeGeometry(shapes, { depth: 70, bevelEnabled: true, bevelThickness: 12, bevelSize: 7, bevelSegments: 5, curveSegments: 24 });
+        g.computeBoundingBox();
+        const bb = g.boundingBox, cx = (bb.min.x + bb.max.x) / 2, cy = (bb.min.y + bb.max.y) / 2, cz = (bb.min.z + bb.max.z) / 2;
+        g.translate(-cx, -cy, -cz);
+        const s = 3.2 / (bb.max.x - bb.min.x);
+        g.scale(s, -s, s);
+        g.computeVertexNormals();
+        return g;
+      }
+      const logoGeo = makeLogoGeo();
+      const logoMat = new THREE.MeshPhysicalMaterial({ color: C.bordo, roughness: 0.45, metalness: 0.05, clearcoat: 0.7, clearcoatRoughness: 0.28 });
+      const logo = new THREE.Mesh(logoGeo, logoMat);
+      scene.add(logo);
+
+      // ---------- Celular ----------
+      const phone = new THREE.Group();
+      const body = new THREE.Mesh(new RoundedBoxGeometry(2.0, 4.1, 0.22, 6, 0.28), new THREE.MeshPhysicalMaterial({ color: 0x18181a, roughness: 0.48, metalness: 0.35, clearcoat: 0.5, clearcoatRoughness: 0.35 }));
+      phone.add(body);
+      const SCW = 600, SCH = 1284;
+      const scr = document.createElement("canvas"); scr.width = SCW; scr.height = SCH;
+      const sx = scr.getContext("2d");
+      const scrTex = new THREE.CanvasTexture(scr); scrTex.colorSpace = THREE.SRGBColorSpace; scrTex.anisotropy = 4;
+      const screen = new THREE.Mesh(new THREE.PlaneGeometry(1.84, 3.94), new THREE.MeshBasicMaterial({ map: scrTex, transparent: true, toneMapped: false }));
+      screen.position.z = 0.112; phone.add(screen);
+      const backLogo = new THREE.Mesh(logoGeo, new THREE.MeshPhysicalMaterial({ color: C.oliva, roughness: 0.5, clearcoat: 0.4 }));
+      backLogo.scale.setScalar(0.32); backLogo.position.set(0, 0.6, -0.13); backLogo.rotation.y = Math.PI; phone.add(backLogo);
+      scene.add(phone);
+
+      // ---------- Íconos (fichas 3D) ----------
+      function iconTex(fn, bg, fg) {
+        const c = document.createElement("canvas"); c.width = c.height = 256;
+        const x = c.getContext("2d");
+        x.fillStyle = bg; x.fillRect(0, 0, 256, 256);
+        x.strokeStyle = fg; x.fillStyle = fg; x.lineWidth = 16; x.lineCap = "round"; x.lineJoin = "round";
+        fn(x);
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+      }
+      const ICON = {
+        aa: (x) => { x.font = "italic 800 120px 'Playfair Display'"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("Aa", 128, 134); },
+        palette: (x) => { const cols = [C.bordo, C.oliva, C.tinta, C.olivaD]; [[92, 96], [164, 96], [92, 168], [164, 168]].forEach(([a, b], i) => { x.fillStyle = cols[i]; x.beginPath(); x.arc(a, b, 30, 0, 7); x.fill(); x.lineWidth = 6; x.strokeStyle = "#F5F0E8"; x.stroke(); }); },
+        pen: (x) => { x.beginPath(); x.moveTo(70, 190); x.lineTo(80, 150); x.lineTo(170, 60); x.lineTo(200, 90); x.lineTo(110, 180); x.closePath(); x.stroke(); x.beginPath(); x.moveTo(150, 80); x.lineTo(180, 110); x.stroke(); },
+        play: (x) => { x.beginPath(); x.moveTo(98, 70); x.lineTo(196, 128); x.lineTo(98, 186); x.closePath(); x.fill(); },
+        camera: (x) => { x.beginPath(); x.roundRect(48, 84, 160, 112, 22); x.stroke(); x.beginPath(); x.arc(128, 140, 32, 0, 7); x.stroke(); x.beginPath(); x.moveTo(96, 84); x.lineTo(108, 62); x.lineTo(148, 62); x.lineTo(160, 84); x.stroke(); },
+        heart: (x) => { x.beginPath(); x.moveTo(128, 196); x.bezierCurveTo(40, 136, 52, 64, 100, 64); x.bezierCurveTo(116, 64, 126, 74, 128, 86); x.bezierCurveTo(130, 74, 140, 64, 156, 64); x.bezierCurveTo(204, 64, 216, 136, 128, 196); x.fill(); },
+        cal: (x) => { x.beginPath(); x.roundRect(56, 68, 144, 132, 18); x.stroke(); x.beginPath(); x.moveTo(56, 108); x.lineTo(200, 108); x.stroke(); x.beginPath(); x.moveTo(96, 52); x.lineTo(96, 80); x.moveTo(160, 52); x.lineTo(160, 80); x.stroke(); x.beginPath(); x.moveTo(98, 152); x.lineTo(120, 174); x.lineTo(160, 132); x.stroke(); },
+        chat: (x) => { x.beginPath(); x.roundRect(48, 60, 160, 112, 30); x.fill(); x.beginPath(); x.moveTo(80, 160); x.lineTo(70, 206); x.lineTo(120, 168); x.fill(); x.fillStyle = "#F5F0E8"; [96, 128, 160].forEach((a) => { x.beginPath(); x.arc(a, 116, 11, 0, 7); x.fill(); }); },
+        check: (x) => { x.beginPath(); x.arc(128, 128, 76, 0, 7); x.stroke(); x.beginPath(); x.moveTo(92, 130); x.lineTo(118, 156); x.lineTo(166, 104); x.stroke(); },
+        target: (x) => { [80, 50, 20].forEach((r) => { x.beginPath(); x.arc(128, 128, r, 0, 7); r === 20 ? x.fill() : x.stroke(); }); },
+        chart: (x) => { x.beginPath(); x.moveTo(52, 196); x.lineTo(204, 196); x.stroke(); [[72, 150], [116, 120], [160, 80]].forEach(([a, h]) => { x.fillRect(a - 6, h, 34, 186 - h); }); x.beginPath(); x.moveTo(60, 120); x.lineTo(110, 90); x.lineTo(150, 100); x.lineTo(200, 52); x.stroke(); },
+      };
+      const CHIPS = [
+        [["aa", C.crema, C.bordo], ["palette", C.crema, C.bordo], ["pen", C.oliva, C.bordo]],
+        [["play", C.tinta, C.oliva], ["camera", C.crema, C.tinta], ["heart", C.bordo, C.crema]],
+        [["cal", C.bordo, C.crema], ["chat", C.crema, C.bordo], ["check", C.oliva, C.tinta]],
+        [["target", C.oliva, C.bordo], ["chart", C.crema, C.bordo], ["chat", C.bordo, C.crema]],
+      ];
+      const chipGeo = new RoundedBoxGeometry(0.74, 0.74, 0.2, 4, 0.14);
+      const chipFace = new THREE.PlaneGeometry(0.62, 0.62);
+      const chips = CHIPS.map((row) => row.map(([ic, bg, fg]) => {
+        const g = new THREE.Group();
+        g.add(new THREE.Mesh(chipGeo, new THREE.MeshPhysicalMaterial({ color: bg, roughness: 0.5, clearcoat: 0.5 })));
+        const f = new THREE.Mesh(chipFace, new THREE.MeshBasicMaterial({ map: iconTex(ICON[ic], bg, fg), toneMapped: false }));
+        f.position.z = 0.104; g.add(f); scene.add(g); return g;
+      }));
+      const CHIP_POS = [[-2.0, 0.75, 0.6], [-1.75, -1.75, 1.0], [0.95, 1.6, 1.1]];
+
+      // ---------- Tarjetas en órbita ----------
+      function cardTex(n, a, b, bg, fg, ac) {
+        const c = document.createElement("canvas"); c.width = 512; c.height = 330;
+        const x = c.getContext("2d");
+        x.fillStyle = bg; x.fillRect(0, 0, 512, 330);
+        x.fillStyle = ac; x.font = "800 30px Montserrat"; x.fillText(n, 40, 70);
+        x.fillStyle = fg; x.font = "700 64px Poppins"; x.fillText(a, 40, 170);
+        if (b) x.fillText(b, 40, 245);
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+      }
+      const cardGeo = new RoundedBoxGeometry(1.36, 0.88, 0.07, 4, 0.06);
+      const cardFace = new THREE.PlaneGeometry(1.3, 0.838);
+      const CARDS = [["01", "Branding", "", C.bordo, C.crema, C.oliva], ["02", "Contenido", "", C.oliva, C.tinta, C.bordo], ["03", "Gestión", "de redes", C.tinta, C.crema, C.oliva], ["04", "Pauta", "en Meta", C.crema, C.bordo, C.olivaD]];
+      const cards = CARDS.map((d) => {
+        const g = new THREE.Group();
+        g.add(new THREE.Mesh(cardGeo, new THREE.MeshPhysicalMaterial({ color: d[3], roughness: 0.5, clearcoat: 0.4 })));
+        g.userData.face = new THREE.Mesh(cardFace, new THREE.MeshBasicMaterial({ toneMapped: false }));
+        g.userData.def = d;
+        g.userData.face.position.z = 0.04; g.add(g.userData.face); scene.add(g); return g;
+      });
+
+      // ---------- Pantalla del celular (dibujada según el tiempo) ----------
+      const img = {};
+      function loadImg(k, src) { return new Promise((res) => { const i = new Image(); i.onload = () => { img[k] = i; res(); }; i.onerror = () => res(); i.src = src; }); }
+      const rr = (x, a, b, w, h, r) => { x.beginPath(); x.roundRect(a, b, w, h, r); };
+      function cover(x, im, a, b, w, h, z = 1, ox = 0.5, oy = 0.5) {
+        if (!im) { x.fillStyle = "#444"; x.fillRect(a, b, w, h); return; }
+        const s = Math.max(w / im.width, h / im.height) * z, iw = im.width * s, ih = im.height * s;
+        x.save(); x.beginPath(); x.rect(a, b, w, h); x.clip();
+        x.drawImage(im, a + (w - iw) * ox, b + (h - ih) * oy, iw, ih); x.restore();
+      }
+      const F = (w, s, f = "Montserrat") => `${w} ${s}px ${f}`;
+      function toast(x, lt, t0, y, title, msg) {
+        const p = clamp((lt - t0) / 0.35); if (p <= 0) return;
+        const e = backOut(p, 1.4), yy = -140 + (y + 140) * e;
+        x.save(); x.globalAlpha = clamp(p * 2);
+        x.shadowColor = "rgba(0,0,0,.25)"; x.shadowBlur = 24; x.shadowOffsetY = 8;
+        x.fillStyle = "#fff"; rr(x, 30, yy, 540, 128, 30); x.fill(); x.shadowColor = "transparent";
+        x.fillStyle = C.bordo; x.beginPath(); x.arc(92, yy + 64, 36, 0, 7); x.fill();
+        x.fillStyle = C.oliva; x.font = F(800, 30); x.textAlign = "center"; x.fillText("V", 92, yy + 75); x.textAlign = "left";
+        x.fillStyle = C.tinta; x.font = F(800, 28); x.fillText(title, 146, yy + 52);
+        x.fillStyle = "#555"; x.font = F(500, 26); x.fillText(msg, 146, yy + 94);
+        x.restore();
+      }
+      function drawScreen(k, lt) {
+        const x = sx;
+        x.clearRect(0, 0, SCW, SCH);
+        x.save(); rr(x, 0, 0, SCW, SCH, 78); x.clip();
+        const dark = k === 1;
+        x.fillStyle = k === 0 ? C.crema : dark ? "#0e0e0e" : "#ffffff"; x.fillRect(0, 0, SCW, SCH);
+        if (k === 0) {
+          // Branding: construcción de una marca
+          x.fillStyle = C.tinta; x.font = F(800, 26); x.fillText("MANUAL DE MARCA", 48, 150);
+          x.strokeStyle = "rgba(20,20,20,.15)"; x.lineWidth = 2;
+          for (let i = 1; i < 6; i++) { x.beginPath(); x.moveTo(i * 100, 190); x.lineTo(i * 100, 640); x.stroke(); }
+          for (let i = 0; i < 5; i++) { x.beginPath(); x.moveTo(0, 190 + i * 112); x.lineTo(600, 190 + i * 112); x.stroke(); }
+          const p = expoOut(clamp((lt - 0.35) / 0.7));
+          x.save(); x.translate(300, 415); x.scale(0.6 + 0.4 * p, 0.6 + 0.4 * p); x.globalAlpha = p;
+          x.globalCompositeOperation = "multiply";
+          x.fillStyle = C.bordo; x.beginPath(); x.arc(-60, 0, 130, 0, 7); x.fill();
+          x.fillStyle = C.oliva; x.beginPath(); x.arc(60, 0, 130, 0, 7); x.fill();
+          x.restore();
+          const q = expoOut(clamp((lt - 0.8) / 0.5));
+          x.globalAlpha = q; x.fillStyle = C.bordo; x.font = "italic 800 92px 'Playfair Display'"; x.textAlign = "center"; x.fillText("Tu marca", 300, 760); x.textAlign = "left"; x.globalAlpha = 1;
+          x.fillStyle = C.tinta; x.font = F(800, 24); x.fillText("PALETA", 48, 860);
+          [C.bordo, C.oliva, C.tinta, C.olivaD].forEach((c, i) => { const s = backOut(clamp((lt - 1.1 - i * 0.12) / 0.35)); if (s <= 0) return; x.fillStyle = c; x.beginPath(); x.arc(100 + i * 134, 950, 52 * s, 0, 7); x.fill(); });
+          x.fillStyle = C.tinta; x.font = F(800, 24); x.fillText("TIPOGRAFÍA", 48, 1080);
+          const r = clamp((lt - 1.7) / 0.3);
+          x.globalAlpha = r; x.font = "800 96px 'Playfair Display'"; x.fillText("Aa", 48, 1190); x.font = F(900, 96); x.fillText("Aa", 250, 1190); x.font = "700 96px Poppins"; x.fillText("Aa", 440, 1190); x.globalAlpha = 1;
+        } else if (k === 1) {
+          // Contenido: reel en grabación
+          cover(x, img.sv2, 0, 0, SCW, 980, 1.05 + lt * 0.035, 0.45, 0.5);
+          const g = x.createLinearGradient(0, 700, 0, 980); g.addColorStop(0, "rgba(14,14,14,0)"); g.addColorStop(1, "rgba(14,14,14,1)"); x.fillStyle = g; x.fillRect(0, 700, 600, 280);
+          const on = Math.floor(lt * 2.2) % 2 === 0;
+          x.fillStyle = "rgba(0,0,0,.45)"; rr(x, 40, 110, 180, 56, 28); x.fill();
+          x.fillStyle = on ? "#ff3b4e" : "rgba(255,59,78,.35)"; x.beginPath(); x.arc(72, 138, 12, 0, 7); x.fill();
+          x.fillStyle = "#fff"; x.font = F(800, 26); x.fillText("REC  00:0" + Math.min(9, Math.floor(lt * 2 + 3)), 96, 147);
+          x.fillStyle = "rgba(255,255,255,.3)"; x.fillRect(40, 920, 520, 8); x.fillStyle = C.oliva; x.fillRect(40, 920, 520 * clamp(lt / 3.6), 8);
+          // corazones que suben
+          for (let i = 0; i < 6; i++) {
+            const t0 = 0.6 + i * 0.42, p = clamp((lt - t0) / 1.3); if (p <= 0 || p >= 1) continue;
+            const hx = 520 + Math.sin(i * 2.1 + p * 5) * 22, hy = 860 - p * 520, s = 0.5 + 0.3 * Math.sin(i);
+            x.save(); x.globalAlpha = 1 - p; x.translate(hx, hy); x.scale(s, s); x.translate(-128, -128); x.fillStyle = i % 2 ? C.oliva : "#ff4d6d"; ICON.heart(x); x.restore();
+          }
+          x.fillStyle = "#fff"; x.font = F(800, 34); x.fillText("Nuevo reel", 40, 1040);
+          ["sv3", "hook", "sv1"].forEach((n, i) => { const p = expoOut(clamp((lt - 1.0 - i * 0.18) / 0.45)); x.save(); x.globalAlpha = p; x.translate(0, (1 - p) * 60); x.save(); rr(x, 40 + i * 180, 1070, 160, 170, 18); x.clip(); cover(x, img[n], 40 + i * 180, 1070, 160, 170); x.restore(); x.restore(); });
+        } else if (k === 2) {
+          // Gestión de redes: perfil + calendario + mensajes
+          x.save(); x.beginPath(); x.arc(110, 200, 62, 0, 7); x.clip(); cover(x, img.hook, 48, 138, 124, 124, 1, 0.5, 0.2); x.restore();
+          x.strokeStyle = C.bordo; x.lineWidth = 6; x.beginPath(); x.arc(110, 200, 70, 0, 7); x.stroke();
+          x.fillStyle = C.tinta; x.font = F(800, 34); x.fillText("tu_marca", 204, 190);
+          x.fillStyle = "#666"; x.font = F(500, 24); x.fillText("Perfil de empresa", 204, 228);
+          const D = ["L", "M", "M", "J", "V", "S", "D"], on = [0, 2, 4, 5];
+          D.forEach((d, i) => {
+            const cx = 66 + i * 78; x.fillStyle = "#f1ede6"; rr(x, cx - 32, 300, 64, 92, 16); x.fill();
+            x.fillStyle = "#888"; x.font = F(700, 22); x.textAlign = "center"; x.fillText(d, cx, 334); x.textAlign = "left";
+            const j = on.indexOf(i); if (j < 0) return; const p = backOut(clamp((lt - 0.4 - j * 0.16) / 0.3)); if (p <= 0) return;
+            x.fillStyle = C.oliva; x.beginPath(); x.arc(cx, 366, 18 * p, 0, 7); x.fill();
+            x.strokeStyle = C.tinta; x.lineWidth = 4; x.beginPath(); x.moveTo(cx - 8, 366); x.lineTo(cx - 2, 372); x.lineTo(cx + 9, 360); x.stroke();
+          });
+          const tiles = ["sv2", C.bordo, "sv3", C.oliva, "sv1", "hook", "sv4", C.tinta, "sv5"];
+          tiles.forEach((tt, i) => {
+            const p = expoOut(clamp((lt - 0.7 - i * 0.09) / 0.4)); if (p <= 0) return;
+            const c = i % 3, r = Math.floor(i / 3), a = 24 + c * 186, b = 430 + r * 186;
+            x.save(); x.globalAlpha = p; x.translate(a + 89, b + 89); x.scale(0.7 + 0.3 * p, 0.7 + 0.3 * p); x.translate(-a - 89, -b - 89);
+            if (tt[0] === "#") { x.fillStyle = tt; x.fillRect(a, b, 178, 178); x.fillStyle = tt === C.oliva ? C.bordo : C.crema; x.font = "italic 800 46px 'Playfair Display'"; x.fillText(i === 1 ? "Tips" : i === 3 ? "Promo" : "¡Hola!", a + 18, b + 106); }
+            else cover(x, img[tt], a, b, 178, 178);
+            x.restore();
+          });
+          toast(x, lt, 1.7, 40, "Publicado", "Tu post ya está en el feed");
+          // DM
+          const p = expoOut(clamp((lt - 2.3) / 0.4));
+          if (p > 0) { x.save(); x.globalAlpha = p; x.translate(0, (1 - p) * 80); x.fillStyle = "#f1ede6"; rr(x, 30, 1010, 400, 96, 40); x.fill(); x.fillStyle = C.tinta; x.font = F(600, 28); x.fillText("¡Hola! Quiero info", 60, 1068); x.fillStyle = C.bordo; rr(x, 230, 1124, 340, 96, 40); x.fill(); x.fillStyle = "#fff"; x.fillText("¡Te respondemos!", 258, 1182); x.restore(); }
+        } else {
+          // Pauta: anuncio patrocinado
+          x.fillStyle = C.bordo; x.beginPath(); x.arc(84, 176, 40, 0, 7); x.fill();
+          x.fillStyle = C.oliva; x.font = F(800, 34); x.textAlign = "center"; x.fillText("T", 84, 189); x.textAlign = "left";
+          x.fillStyle = C.tinta; x.font = F(800, 30); x.fillText("tu_marca", 142, 168);
+          x.fillStyle = "#777"; x.font = F(500, 24); x.fillText("Publicidad", 142, 204);
+          cover(x, img.sv1, 0, 240, 600, 600, 1.08 - lt * 0.02, 0.5, 0.4);
+          const pulse = lt > 1.5 && lt < 1.9 ? 1 - 0.06 * Math.sin(((lt - 1.5) / 0.4) * Math.PI) : 1;
+          x.save(); x.translate(300, 900); x.scale(pulse, pulse); x.fillStyle = C.bordo; x.fillRect(-300, -50, 600, 100);
+          x.fillStyle = "#fff"; x.font = F(700, 34); x.fillText("Enviar mensaje", -270, 12); x.font = F(800, 40); x.fillText("›", 254, 14); x.restore();
+          x.fillStyle = C.tinta; x.font = F(800, 26); x.fillText("ALCANCE DE TU CAMPAÑA", 40, 1010);
+          const p = clamp((lt - 0.6) / 1.6), pts = 40;
+          x.strokeStyle = C.olivaD; x.lineWidth = 8; x.beginPath();
+          for (let i = 0; i <= pts * p; i++) { const u = i / pts, X = 40 + u * 520, Y = 1220 - 170 * Math.pow(u, 1.6) - 14 * Math.sin(u * 9); i ? x.lineTo(X, Y) : x.moveTo(X, Y); }
+          x.stroke();
+          toast(x, lt, 1.95, 40, "Nuevo mensaje", "¡Hola! ¿Me pasás precios?");
+        }
+        // isla superior
+        x.fillStyle = "#000"; rr(x, 220, 24, 160, 46, 23); x.fill();
+        x.restore();
+        scrTex.needsUpdate = true;
+      }
+
+      // ---------- Render según el tiempo ----------
+      function hideAll() {
+        logo.visible = phone.visible = false;
+        chips.flat().forEach((c) => (c.visible = false));
+        cards.forEach((c) => (c.visible = false));
+      }
+      function renderAt(t) {
+        hideAll();
+        camera.position.set(0, 0, 14); camera.lookAt(0, 0, 0);
+        logo.material = logoMat; logo.scale.setScalar(1); logo.rotation.set(0, 0, 0); logo.position.set(0, 0, 0);
+        if (t >= T1 - 0.3 && t < T2) {
+          // Logo: entra girando desde el fondo, flota y la cámara se zambulle
+          const p = clamp((t - (T1 - 0.3)) / 1.15), e = expoOut(p);
+          logo.visible = true;
+          logo.position.set(0, 1.5, -45 * (1 - e)); logo.scale.setScalar(0.82);
+          logo.rotation.y = -Math.PI * 2 * (1 - e) + 0.32 * Math.sin((t - T1) * 1.25) * e;
+          logo.rotation.x = 0.1 * Math.sin((t - T1) * 0.9) * e;
+          const d = easeIn(clamp((t - (T2 - 0.6)) / 0.6));
+          camera.position.set(0.1 * d, 1.5 * d, 14 - 13.2 * d); camera.lookAt(0, 1.5 * d, -2 * d);
+        } else if (t >= T2 && t < T3) {
+          const k = Math.min(3, Math.floor((t - T2) / SD)), lt = t - T2 - k * SD;
+          phone.visible = true;
+          let ry = -0.32 + 0.13 * Math.sin(t * 1.3), y = -0.17 + 0.06 * Math.sin(t * 1.7), z = 0, sc = 0.8;
+          if (k === 0) { const e = expoOut(clamp(lt / 0.75)); y += -9 * (1 - e); ry += -Math.PI * 2 * (1 - e); }
+          for (let j = 1; j < 4; j++) { const B = T2 + j * SD, u = clamp((t - (B - 0.32)) / 0.72); ry += Math.PI * 2 * ease3(u); z += -1.2 * Math.sin(u * Math.PI); }
+          const ex = easeIn(clamp((t - (T3 - 0.4)) / 0.4)); y += 10 * ex; ry += 2 * ex;
+          phone.position.set(0.67, y, z); phone.rotation.set(0.06 * Math.sin(t * 0.9), ry, -0.04 + 0.03 * Math.sin(t * 1.1)); phone.scale.setScalar(sc);
+          drawScreen(k, lt);
+          chips[k].forEach((c, i) => {
+            const a = clamp((lt - 0.35 - i * 0.12) / 0.45), b = clamp((SD - 0.28 - lt) / 0.22);
+            const s = Math.max(0, Math.min(backOut(a, 2.2), b)); if (s <= 0.001) return;
+            c.visible = true; const [px, py, pz] = CHIP_POS[i];
+            c.position.set(px + 0.67, py - 0.17 + 0.12 * Math.sin(t * 2 + i * 2), pz); c.scale.setScalar(s * 0.95);
+            c.rotation.set(0.25 * Math.sin(t * 1.4 + i), 0.5 * Math.sin(t * 1.1 + i * 1.7) + (1 - a) * 3, 0.15 * Math.sin(t + i));
+          });
+        } else if (t >= T3 - 0.05 && t < T4) {
+          // Todo junto: el logo al centro y los servicios orbitando
+          const lt = t - T3, e = expoOut(clamp(lt / 0.8));
+          const ex = easeIn(clamp((t - (T4 - 0.45)) / 0.45));
+          logo.visible = true; logo.scale.setScalar(0.85 * backOut(clamp(lt / 0.6), 1.5));
+          logo.position.set(0, 0.84, 0); logo.rotation.set(0.12 * Math.sin(lt * 1.2), -Math.PI * 2 * (1 - e) + 0.4 * Math.sin(lt * 0.9), 0);
+          const R = (1.75 * e) * (1 + 2.2 * ex);
+          cards.forEach((c, i) => {
+            c.visible = true;
+            const ang = lt * 1.05 + (i * Math.PI) / 2;
+            c.position.set(Math.cos(ang) * R, 0.95 + 0.35 * Math.sin(ang + 0.6) * e, Math.sin(ang) * R * 0.9);
+            c.rotation.set(0, 0.35 * Math.cos(ang), 0.06 * Math.sin(ang));
+            c.scale.setScalar(0.3 + 0.7 * e);
+          });
+          camera.position.set(0, 0.84 * ex, 14 - 12.5 * ex); camera.lookAt(0, 0.84 * ex, 0);
+        }
+        renderer.render(scene, camera);
+      }
+
+      let lastT = 0;
+      window.addEventListener("hf-seek", (e) => { lastT = e.detail.time; renderAt(lastT); });
+
+      (async () => {
+        const fams = ["800 40px Montserrat", "900 40px Montserrat", "700 40px Montserrat", "600 40px Montserrat", "500 40px Montserrat", "700 40px Poppins", "800 40px 'Playfair Display'", "italic 800 40px 'Playfair Display'"];
+        try { await Promise.all(fams.map((f) => document.fonts.load(f))); } catch (e) {}
+        await Promise.all([["sv1", "st_sv1"], ["sv2", "st_sv2"], ["sv3", "st_sv3"], ["sv4", "st_sv4"], ["sv5", "st_sv5"], ["hook", "st_hook"]].map(([k, f]) => loadImg(k, `assets/img/${f}.jpg`)));
+        cards.forEach((c) => { const d = c.userData.def; c.userData.face.material.map = cardTex(d[0], d[1], d[2], d[3], d[4], d[5]); c.userData.face.material.needsUpdate = true; });
+        try { await renderer.compileAsync(scene, camera); } catch (e) {}
+        renderAt(lastT);
+        window.__v3dReady();
+      })();
+    </script>
+  </body>
+</html>
