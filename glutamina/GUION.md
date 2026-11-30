@@ -1,6 +1,6 @@
 # Reel: Glutamina — ¿sirve o no sirve?
 
-1:51 min · vertical 1080×1920 · 7 tomas de cámara (MVI_9001–9007), estructura pregunta → respuesta.
+1:47 min · vertical 1080×1920 · 7 tomas de cámara (MVI_9001–9007), estructura pregunta → respuesta.
 
 ## Quién habla (análisis de voz)
 El audio es mono, así que las voces se separaron por timbre, tono y eco de sala:
@@ -14,7 +14,7 @@ El audio es mono, así que las voces se separaron por timbre, tono y eco de sala
 4. ¿Sirve para la hipertrofia? No hay evidencia. ¿Para la recuperación? Tampoco. Volvamos a la AIS… *(9006)*
 5. ¿Dónde la categoriza? ¿Grupo A? ¿Grupo B? Ninguna de las dos. ¿Vale la pena? No: ni rendimiento, ni salud, ni recuperación. Invertí el tiempo en el gimnasio, un buen nutricionista, proteínas de calidad y una buena alimentación. Nos vemos, chau. *(9007)*
 
-**Descartado:** MVI_9002 (frase trunca "…recuperación muy…"), MVI_9005 (toma trabada que termina en "No, para."), el falso comienzo de 9004 ("…que suplemede"), el cierre trabado de 9004 ("…ay, qué chato") y los silencios.
+**Descartado:** MVI_9002 (frase trunca "…recuperación muy…"), MVI_9005 (toma trabada que termina en "No, para."), el falso comienzo de 9004 ("…que suplemede"), el cierre trabado de 9004 ("…ay, qué chato") , las vacilaciones ("Peeero…", "A este sí", el arranque de 9003), el segundo "chau" y los silencios.
 
 ## Edición
 - Color parejo entre tomas: tono de piel medido en cada clip e igualado + LUT `lut/Vertice_Cine.cube` + contraste y nitidez.
