@@ -47,7 +47,12 @@
     .flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
     .endbg { position: absolute; inset: 0; background: #0b0b0c; }
     .disc { margin-top: 40px; font-weight: 600; font-size: 30px; color: rgba(255,255,255,.72); }
-    .endb { position: absolute; left: 120px; width: 768px; top: 600px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+    .logo-wrap { position: absolute; left: 504px; top: 560px; width: 380px; height: 372px; margin: -186px 0 0 -190px; }
+    .lg { position: absolute; left: 0; top: 0; width: 380px; height: 372px; }
+    .lg-r { filter: sepia(1) saturate(9) hue-rotate(-50deg); mix-blend-mode: screen; opacity: 0; }
+    .lg-c { filter: sepia(1) saturate(9) hue-rotate(140deg); mix-blend-mode: screen; opacity: 0; }
+    .lg-s { opacity: 0; }
+    .endb { position: absolute; left: 120px; width: 768px; top: 820px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
   </style>
   <div id="root" data-composition-id="graficos" data-width="1080" data-height="1920">
     <div id="g1" class="clip" data-start="0.0" data-duration="3.2"><div class="gb" style="top:924px; transform: scale(0.996)"><div class="qtag" id="g1a"><svg width="34" height="34" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="13" rx="4" fill="#0b0b0c"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4" stroke="#0b0b0c" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span>PREGUNTA</span></div><div class="neon" id="g1b" style="font-size:96px">¿Qué es la glutamina?</div></div></div>
@@ -63,7 +68,8 @@
     <div id="g11" class="clip" data-start="69.05" data-duration="13.3"><div class="gb" style="top:995px; transform: scale(1.000)"><div class="neon" id="g11a" style="font-size:86px">¿Vale la pena?</div><div class="tags row"><span class="tag bad" id="g11b">✕ Rendimiento</span><span class="tag bad" id="g11c">✕ Salud</span><span class="tag bad" id="g11d">✕ Recuperación</span></div></div></div>
     <div id="g12" class="clip" data-start="82.65" data-duration="19.8"><div class="gb" style="top:1027px; transform: scale(0.820)"><div class="sm" id="g12t" style="font-size:42px">Invertí tu tiempo en:</div><div class="tags small"><span class="tag" id="g12a">✓ Gimnasio</span><span class="tag" id="g12b">✓ Nutricionista</span><span class="tag" id="g12c">✓ Proteína de calidad</span><span class="tag" id="g12d">✓ Buena alimentación</span></div></div></div>
     <div id="g-flash" class="clip" data-start="3" data-duration="72" data-layout-ignore><div class="flash" id="fl"></div></div>
-    <div id="g-end" class="clip" data-start="103.9" data-duration="3.30"><div class="endbg"></div>
+    <div id="g-end" class="clip" data-start="103.9" data-duration="4.30"><div class="endbg"></div>
+      <div class="logo-wrap"><img class="lg lg-c" id="lgc" src="assets/img/logo.png" alt="" /><img class="lg lg-r" id="lgr" src="assets/img/logo.png" alt="" /><img class="lg" id="lgm" src="assets/img/logo.png" alt="" /><img class="lg lg-s" id="lgs" src="assets/img/logo.png" alt="" /></div>
       <div class="endb"><div class="sm" id="ge1" style="font-size:50px">¿Tomás glutamina?</div><div class="neon" id="ge2" style="font-size:116px">Guardalo</div><div class="pill" id="ge3">y compartilo</div><div class="disc" id="ge4">Info general. Consultá siempre con tu nutricionista.</div></div>
     </div>
   </div>
@@ -118,10 +124,41 @@
     tl.to("#g12t, #g12a, #g12b, #g12c, #g12d", OUT, 102.29);
     tl.set("#fl", { opacity: 0 }, 0);
     [3.2, 12.88, 12.92, 25.31, 25.92, 41.31, 41.45, 53.95, 68.51, 69.23, 82.26].forEach((t) => { tl.set("#fl", { opacity: .65 }, t); tl.to("#fl", { opacity: 0, duration: .18, ease: "power2.out" }, t + .01); });
-    FADE("#ge1", 104.00);
-    POP("#ge2", 104.25);
-    UP("#ge3", 104.70);
-    FADE("#ge4", 104.90);
+    tl.fromTo("#lgm", { opacity: 0, scale: 3.2, filter: "blur(24px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: .45, ease: "expo.out" }, 103.95);
+    FADE("#ge1", 104.65);
+    POP("#ge2", 104.90);
+    UP("#ge3", 105.30);
+    FADE("#ge4", 105.50);
+    tl.set("#lgr", { x: -18, opacity: 0.85 }, 104.45); tl.set("#lgc", { x: 14, opacity: 0.85 }, 104.45);
+    tl.set("#lgs", { x: 27, clipPath: "inset(18% 0 52% 0)", opacity: 1 }, 104.45); tl.set("#lgm", { x: 9 }, 104.45);
+    tl.set("#lgr", { x: 12, opacity: 0.85 }, 104.495); tl.set("#lgc", { x: -16, opacity: 0.85 }, 104.495);
+    tl.set("#lgs", { x: -21, clipPath: "inset(55% 0 20% 0)", opacity: 1 }, 104.495); tl.set("#lgm", { x: -7 }, 104.495);
+    tl.set("#lgr", { x: -8, opacity: 0.85 }, 104.54); tl.set("#lgc", { x: 20, opacity: 0.85 }, 104.54);
+    tl.set("#lgs", { x: 15, clipPath: "inset(8% 0 70% 0)", opacity: 1 }, 104.54); tl.set("#lgm", { x: 5 }, 104.54);
+    tl.set("#lgr", { x: 16, opacity: 0.85 }, 104.585); tl.set("#lgc", { x: -10, opacity: 0.85 }, 104.585);
+    tl.set("#lgs", { x: -12, clipPath: "inset(40% 0 35% 0)", opacity: 1 }, 104.585); tl.set("#lgm", { x: -4 }, 104.585);
+    tl.set("#lgr", { x: 0, opacity: 0.0 }, 104.63); tl.set("#lgc", { x: 0, opacity: 0.0 }, 104.63);
+    tl.set("#lgs", { x: 0, clipPath: "inset(0 0 0 0)", opacity: 0 }, 104.63); tl.set("#lgm", { x: 0 }, 104.63);
+    tl.set("#lgr", { x: -18, opacity: 0.85 }, 105.75); tl.set("#lgc", { x: 14, opacity: 0.85 }, 105.75);
+    tl.set("#lgs", { x: 27, clipPath: "inset(18% 0 52% 0)", opacity: 1 }, 105.75); tl.set("#lgm", { x: 9 }, 105.75);
+    tl.set("#lgr", { x: 12, opacity: 0.85 }, 105.795); tl.set("#lgc", { x: -16, opacity: 0.85 }, 105.795);
+    tl.set("#lgs", { x: -21, clipPath: "inset(55% 0 20% 0)", opacity: 1 }, 105.795); tl.set("#lgm", { x: -7 }, 105.795);
+    tl.set("#lgr", { x: -8, opacity: 0.85 }, 105.84); tl.set("#lgc", { x: 20, opacity: 0.85 }, 105.84);
+    tl.set("#lgs", { x: 15, clipPath: "inset(8% 0 70% 0)", opacity: 1 }, 105.84); tl.set("#lgm", { x: 5 }, 105.84);
+    tl.set("#lgr", { x: 16, opacity: 0.85 }, 105.885); tl.set("#lgc", { x: -10, opacity: 0.85 }, 105.885);
+    tl.set("#lgs", { x: -12, clipPath: "inset(40% 0 35% 0)", opacity: 1 }, 105.885); tl.set("#lgm", { x: -4 }, 105.885);
+    tl.set("#lgr", { x: 0, opacity: 0.0 }, 105.93); tl.set("#lgc", { x: 0, opacity: 0.0 }, 105.93);
+    tl.set("#lgs", { x: 0, clipPath: "inset(0 0 0 0)", opacity: 0 }, 105.93); tl.set("#lgm", { x: 0 }, 105.93);
+    tl.set("#lgr", { x: -18, opacity: 0.85 }, 107.1); tl.set("#lgc", { x: 14, opacity: 0.85 }, 107.1);
+    tl.set("#lgs", { x: 27, clipPath: "inset(18% 0 52% 0)", opacity: 1 }, 107.1); tl.set("#lgm", { x: 9 }, 107.1);
+    tl.set("#lgr", { x: 12, opacity: 0.85 }, 107.145); tl.set("#lgc", { x: -16, opacity: 0.85 }, 107.145);
+    tl.set("#lgs", { x: -21, clipPath: "inset(55% 0 20% 0)", opacity: 1 }, 107.145); tl.set("#lgm", { x: -7 }, 107.145);
+    tl.set("#lgr", { x: -8, opacity: 0.85 }, 107.19); tl.set("#lgc", { x: 20, opacity: 0.85 }, 107.19);
+    tl.set("#lgs", { x: 15, clipPath: "inset(8% 0 70% 0)", opacity: 1 }, 107.19); tl.set("#lgm", { x: 5 }, 107.19);
+    tl.set("#lgr", { x: 16, opacity: 0.85 }, 107.235); tl.set("#lgc", { x: -10, opacity: 0.85 }, 107.235);
+    tl.set("#lgs", { x: -12, clipPath: "inset(40% 0 35% 0)", opacity: 1 }, 107.235); tl.set("#lgm", { x: -4 }, 107.235);
+    tl.set("#lgr", { x: 0, opacity: 0.0 }, 107.28); tl.set("#lgc", { x: 0, opacity: 0.0 }, 107.28);
+    tl.set("#lgs", { x: 0, clipPath: "inset(0 0 0 0)", opacity: 0 }, 107.28); tl.set("#lgm", { x: 0 }, 107.28);
     window.__timelines["graficos"] = tl;
   </script>
 </template>
