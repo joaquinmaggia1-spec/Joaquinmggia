@@ -1,0 +1,6 @@
+fuente/
+.hyperframes/
+node_modules/
+work-*/
+.*.hf-transaction-*/
+glutamina-reel.mp4
