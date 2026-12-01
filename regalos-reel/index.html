@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --bordo: #65023d; --crema: #f5f0e8; --oliva: #cbd186; --tinta: #141414; --rojo: #d7263d; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--tinta); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--tinta); font-family: "Montserrat", sans-serif; }
+      .vw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      .vw video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .shade { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      #snow { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 25; }
+      #flash { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #fff; opacity: 0; z-index: 26; }
+      .t { position: absolute; left: 120px; width: 768px; text-align: center; z-index: 30; }
+      .tl { text-align: left; }
+      .slam { position: absolute; left: 60px; width: 960px; top: 880px; text-align: center; z-index: 30; font-family: "Poppins", sans-serif; font-weight: 700; color: var(--crema); line-height: 1; text-shadow: 0 10px 0 var(--bordo), 0 18px 40px rgba(0,0,0,.6); }
+      .stk { display: inline-block; font-family: "Poppins", sans-serif; font-weight: 700; padding: 10px 30px 14px; border-radius: 18px; }
+      .hd { display: flex; align-items: center; gap: 22px; }
+      .nb { flex: none; width: 104px; height: 104px; border-radius: 50%; background: var(--bordo); color: var(--crema); font-family: "Poppins", sans-serif; font-weight: 700; font-size: 64px; display: flex; align-items: center; justify-content: center; border: 5px solid var(--crema); }
+      .ht { font-weight: 800; font-size: 54px; line-height: 1.12; color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,.65); }
+      .ht b { display: inline-block; margin-top: 6px; font-family: "Poppins", sans-serif; font-weight: 700; background: var(--oliva); color: var(--tinta); padding: 2px 16px 6px; border-radius: 12px; text-shadow: none; transform: rotate(-2deg); }
+      .pill { display: inline-block; background: rgba(20,20,20,.82); color: #fff; font-weight: 700; font-size: 38px; line-height: 1.25; padding: 16px 26px; border-radius: 22px; }
+      .pill b { font-family: "Poppins", sans-serif; color: var(--oliva); }
+      .badge { display: inline-flex; align-items: center; gap: 14px; background: var(--tinta); color: #fff; font-weight: 800; font-size: 40px; padding: 12px 24px; border-radius: 16px; border: 4px solid var(--oliva); }
+      .tk { position: absolute; left: 560px; width: 340px; background: #fffdf8; border-radius: 18px; padding: 16px 22px; box-shadow: 0 14px 30px rgba(0,0,0,.35); z-index: 30; border-left: 14px solid var(--bordo); }
+      .tk .a { font-weight: 800; font-size: 28px; letter-spacing: .12em; color: #777; }
+      .tk .b { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 44px; color: var(--tinta); display: flex; justify-content: space-between; align-items: center; }
+      .tk .ok { color: #2f8f46; }
+      .q { position: absolute; left: 200px; width: 680px; z-index: 30; border-radius: 30px; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,.45); background: #fff; text-align: center; }
+      .q .qh { background: linear-gradient(90deg, #65023d, #d7263d); color: #fff; font-weight: 700; font-size: 28px; padding: 12px 10px; }
+      .q .qb { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 40px; color: var(--tinta); padding: 18px 20px 22px; line-height: 1.15; white-space: nowrap; }
+      .chk { font-weight: 700; font-size: 40px; color: var(--crema); line-height: 1.55; }
+      .chk span { display: inline-block; }
+      .chk i { font-style: normal; display: inline-block; width: 48px; height: 48px; border-radius: 50%; background: var(--oliva); color: var(--tinta); font-weight: 900; font-size: 32px; line-height: 48px; text-align: center; margin-right: 16px; }
+      #paper { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; mix-blend-mode: multiply; opacity: .22; z-index: 2; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="27.13" data-width="1080" data-height="1920">
+      <!-- ===== VIDEO (Mixkit) ===== -->
+      <div class="vw" id="w-h1" style="z-index:1"><video id="h1" class="clip" src="assets/video/h1.mp4" data-start="0" data-duration="0.52" data-track-index="0" muted playsinline></video></div>
+      <div class="vw" id="w-h2" style="z-index:1"><video id="h2" class="clip" src="assets/video/h2.mp4" data-start="0.52" data-duration="0.52" data-track-index="0" muted playsinline></video></div>
+      <div class="vw" id="w-h3" style="z-index:1"><video id="h3" class="clip" src="assets/video/h3.mp4" data-start="1.04" data-duration="0.53" data-track-index="0" muted playsinline></video></div>
+      <div class="vw" id="w-h4" style="z-index:1"><video id="h4" class="clip" src="assets/video/h4.mp4" data-start="1.57" data-duration="1.56" data-track-index="0" muted playsinline></video></div>
+      <div class="vw" id="w-i1a" style="z-index:1"><video id="i1a" class="clip" src="assets/video/i1a.mp4" data-start="3.13" data-duration="2.09" data-track-index="0" muted playsinline></video></div>
+      <div class="vw" id="w-i1b" style="z-index:1"><video id="i1b" class="clip" src="assets/video/i1b.mp4" data-start="5.22" data-duration="2.08" data-track-index="0" muted playsinline></video></div>
+      <div class="vw" id="w-i1c" style="z-index:1"><video id="i1c" class="clip" src="assets/video/i1c.mp4" data-start="7.3" data-duration="2.09" data-track-index="0" muted playsinline></video></div>
+      <div class="vw" id="w-i2a" style="z-index:1"><video id="i2a" class="clip" src="assets/video/i2a.mp4" data-start="9.39" data-duration="2.09" data-track-index="0" muted playsinline></video></div>
+      <div class="vw" id="w-i2b" style="z-index:1"><video id="i2b" class="clip" src="assets/video/i2b.mp4" data-start="11.48" data-duration="2.08" data-track-index="0" muted playsinline></video></div>
+      <div class="vw" id="w-i2c" style="z-index:1"><video id="i2c" class="clip" src="assets/video/i2c.mp4" data-start="13.56" data-duration="2.09" data-track-index="0" muted playsinline></video></div>
+      <div class="vw" id="w-i3a" style="z-index:1;top:190px"><video id="i3a" class="clip" src="assets/video/i3a.mp4" data-start="15.65" data-duration="3.13" data-track-index="0" muted playsinline></video></div>
+      <div class="vw" id="w-i3b" style="z-index:1;top:190px"><video id="i3b" class="clip" src="assets/video/i3b.mp4" data-start="18.78" data-duration="3.13" data-track-index="0" muted playsinline></video></div>
+      <div class="vw" id="w-cl" style="z-index:1"><video id="cl" class="clip" src="assets/video/cl.mp4" data-start="21.91" data-duration="5.22" data-track-index="0" muted playsinline></video></div>
+
+      <!-- sombras para leer el texto -->
+      <div id="sh-hook" class="clip shade" data-start="0" data-duration="3.13" data-track-index="1" style="z-index:3;background:linear-gradient(180deg,rgba(20,20,20,.75) 0%,rgba(20,20,20,.25) 40%,rgba(20,20,20,.35) 60%,rgba(20,20,20,.7) 100%)"></div>
+      <div id="sh-i12" class="clip shade" data-start="3.13" data-duration="12.52" data-track-index="1" style="z-index:3;background:linear-gradient(180deg,rgba(20,20,20,.72) 0%,rgba(20,20,20,0) 34%,rgba(20,20,20,0) 50%,rgba(20,20,20,.6) 72%,rgba(20,20,20,.2) 100%)"></div>
+      <div id="sh-i3" class="clip shade" data-start="15.65" data-duration="6.26" data-track-index="1" style="z-index:3;background:linear-gradient(180deg,#65023d 0px,#65023d 500px,rgba(101,2,61,0) 640px,rgba(20,20,20,0) 1000px,rgba(20,20,20,.55) 1250px,rgba(20,20,20,.2) 100%)"></div>
+      <div id="sh-cl" class="clip shade" data-start="21.91" data-duration="5.22" data-track-index="1" style="z-index:3;background:#65023d;opacity:.9"></div>
+
+      <canvas id="snow" class="clip" width="1080" height="1920" data-start="0" data-duration="27.13" data-track-index="2" data-layout-ignore></canvas>
+      <div id="flash" class="clip" data-start="0" data-duration="27.13" data-track-index="3" data-layout-ignore></div>
+
+      <!-- ===== GANCHO ===== -->
+      <div id="s1" class="clip slam" data-start="0" data-duration="0.52" data-track-index="4" style="font-size:420px;top:760px">3</div>
+      <div id="s2" class="clip slam" data-start="0.52" data-duration="0.52" data-track-index="4" style="font-size:190px">REELS</div>
+      <div id="s3" class="clip slam" data-start="1.04" data-duration="0.53" data-track-index="4" style="font-size:150px">NAVIDEÑOS</div>
+      <div id="hk" class="clip t" data-start="1.57" data-duration="1.56" data-track-index="4" style="top:320px">
+        <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:96px;line-height:1;color:#fff"><span class="hw" style="display:inline-block">3 reels</span> <span class="hw" style="display:inline-block">navideños</span></div>
+        <div class="hw2" style="font-weight:800;font-size:52px;color:#fff;margin-top:22px">que tu marca puede grabar</div>
+        <div style="margin-top:26px"><span class="stk" id="hk-stk" style="background:var(--oliva);color:var(--tinta);font-size:96px;transform:rotate(-4deg)">esta semana</span></div>
+      </div>
+
+      <!-- ===== IDEA 1 ===== -->
+      <div id="hd1" class="clip t tl" data-start="3.13" data-duration="6.26" data-track-index="4" style="top:300px">
+        <div class="hd"><div class="nb">1</div><div class="ht">Envolvé un regalo<br><b>en cámara rápida</b></div></div>
+      </div>
+      <div id="bx4" class="clip t tl" data-start="3.13" data-duration="4.17" data-track-index="5" style="top:560px">
+        <span class="badge"><svg width="54" height="34" viewBox="0 0 54 34"><path d="M2 2 L26 17 L2 32 Z M28 2 L52 17 L28 32 Z" fill="#cbd186"/></svg> x4 <span id="rec" style="font-weight:700;color:#ff5b6b;margin-left:8px">● 00:00</span></span>
+      </div>
+      <div id="lst" class="clip t" data-start="7.3" data-duration="2.09" data-track-index="5" style="top:640px"><span class="stk" id="lst-s" style="background:var(--rojo);color:#fff;font-size:120px;transform:rotate(-6deg)">¡Listo!</span></div>
+      <div id="tp1" class="clip t tl" data-start="3.13" data-duration="6.26" data-track-index="6" style="top:1070px"><span class="pill">Tip: grabalo desde arriba<br>y <b>aceleralo en edición</b></span></div>
+
+      <!-- ===== IDEA 2 ===== -->
+      <div id="hd2" class="clip t tl" data-start="9.39" data-duration="6.26" data-track-index="4" style="top:300px">
+        <div class="hd"><div class="nb">2</div><div class="ht">Los pedidos del día<br><b>con sonido real</b></div></div>
+      </div>
+      <div id="snd" class="clip t tl" data-start="9.39" data-duration="6.26" data-track-index="5" style="top:560px">
+        <span class="badge"><svg width="58" height="46" viewBox="0 0 58 46"><path d="M4 16 H14 L28 4 V42 L14 30 H4 Z" fill="#cbd186"/><path id="wv1" d="M36 14 Q42 23 36 32" stroke="#cbd186" stroke-width="5" fill="none" stroke-linecap="round"/><path id="wv2" d="M44 7 Q54 23 44 39" stroke="#cbd186" stroke-width="5" fill="none" stroke-linecap="round"/></svg>SONIDO REAL</span>
+      </div>
+      <div id="tk1" class="clip tk" data-start="9.9" data-duration="5.75" data-track-index="6" style="top:700px"><div class="a">PEDIDO</div><div class="b">#01 <span class="ok">✓</span></div></div>
+      <div id="tk2" class="clip tk" data-start="11.85" data-duration="3.8" data-track-index="7" style="top:830px"><div class="a">PEDIDO</div><div class="b">#02 <span class="ok">✓</span></div></div>
+      <div id="tk3" class="clip tk" data-start="13.85" data-duration="1.8" data-track-index="8" style="top:960px"><div class="a">PEDIDO</div><div class="b">#03 <span class="ok">✓</span></div></div>
+      <div id="tp2" class="clip t tl" data-start="9.39" data-duration="6.26" data-track-index="9" style="top:1100px"><span class="pill">Tip: sin música encima,<br>que se escuche <b>la cinta</b></span></div>
+
+      <!-- ===== IDEA 3 ===== -->
+      <div id="q1" class="clip q" data-start="16.1" data-duration="2.6" data-track-index="5" style="top:1080px"><div class="qh">Hacenos una pregunta</div><div class="qb">¿Llega antes de Navidad?</div></div>
+      <div id="q2" class="clip q" data-start="18.85" data-duration="1.45" data-track-index="5" style="top:1080px"><div class="qh">Hacenos una pregunta</div><div class="qb">¿Lo envuelven para regalo?</div></div>
+      <div id="q3" class="clip q" data-start="20.3" data-duration="1.61" data-track-index="5" style="top:1080px"><div class="qh">Hacenos una pregunta</div><div class="qb">¿Hasta cuándo puedo pedir?</div></div>
+      <div id="hd3" class="clip t tl" data-start="15.65" data-duration="6.26" data-track-index="4" style="top:310px">
+        <div class="hd"><div class="nb">3</div><div class="ht">El equipo con gorros<br><b>respondiendo preguntas</b></div></div>
+      </div>
+
+      <!-- ===== CIERRE ===== -->
+      <div id="bm" class="clip t" data-start="21.91" data-duration="5.22" data-track-index="4" style="top:300px">
+        <svg id="bmi" width="170" height="210" viewBox="0 0 170 210"><path id="bmp" d="M20 14 Q20 6 28 6 H142 Q150 6 150 14 V200 L85 150 L20 200 Z" fill="#f5f0e8" fill-opacity="0" stroke="#f5f0e8" stroke-width="12" stroke-linejoin="round"/></svg>
+      </div>
+      <div id="gd" class="clip t" data-start="21.91" data-duration="5.22" data-track-index="5" style="top:540px">
+        <div id="gd1" style="font-family:'Poppins',sans-serif;font-weight:700;font-size:150px;line-height:1;color:var(--crema)">Guardalo</div>
+        <div id="gd2" style="font-family:'Playfair Display',serif;font-style:italic;font-weight:800;font-size:76px;color:var(--oliva);margin-top:14px">y grabalo esta semana</div>
+      </div>
+      <div id="ck" class="clip t tl" data-start="21.91" data-duration="5.22" data-track-index="6" style="top:840px;left:150px">
+        <div class="chk"><span id="c1"><i>✓</i>Regalo en cámara rápida</span><br><span id="c2"><i>✓</i>Pedidos con sonido real</span><br><span id="c3"><i>✓</i>Equipo con gorros</span></div>
+      </div>
+      <div id="sig" class="clip t" data-start="21.91" data-duration="5.22" data-track-index="7" style="top:1080px">
+        <div style="font-family:'Playfair Display',serif;font-weight:800;font-size:52px;color:var(--crema);letter-spacing:.02em">VÉRTICE <span style="font-style:italic;font-weight:600;font-size:40px">studio</span> <span style="font-family:'Poppins',sans-serif;font-weight:700;font-size:34px;color:var(--oliva);letter-spacing:0">· @somos.verticestudio</span></div>
+      </div>
+
+      <img id="paper" class="clip" src="assets/img/papel.jpg" alt="" data-start="21.91" data-duration="5.22" data-track-index="10" data-layout-ignore style="z-index:4" />
+
+      <!-- ===== AUDIO ===== -->
+      <audio id="music" src="assets/music/musica.mp3" data-start="0" data-duration="27.13" data-track-index="11" data-volume="0.6"></audio>
+      <audio id="a-imp" src="assets/sfx/impact-bass-1.mp3" data-start="0" data-duration="1.5" data-track-index="12" data-volume="0.55"></audio>
+      <audio id="a-w1" src="assets/sfx/whoosh-short.mp3" data-start="0.48" data-duration="0.5" data-track-index="13" data-volume="0.5"></audio>
+      <audio id="a-w2" src="assets/sfx/whoosh-short.mp3" data-start="1.0" data-duration="0.5" data-track-index="14" data-volume="0.5"></audio>
+      <audio id="a-w3" src="assets/sfx/whoosh.mp3" data-start="1.5" data-duration="0.57" data-track-index="13" data-volume="0.5"></audio>
+      <audio id="a-stk" src="assets/sfx/pop.mp3" data-start="2.05" data-duration="0.5" data-track-index="15" data-volume="0.7"></audio>
+      <audio id="a-rw" src="assets/sfx/rebobinado.mp3" data-start="3.05" data-duration="1.9" data-track-index="12" data-volume="0.55"></audio>
+      <audio id="a-tij" src="assets/sfx/tijera.mp3" data-start="3.6" data-duration="1.6" data-track-index="14" data-volume="0.7"></audio>
+      <audio id="a-pap" src="assets/sfx/papel.mp3" data-start="5.2" data-duration="2.1" data-track-index="15" data-volume="0.7" data-fade-out="0.3"></audio>
+      <audio id="a-w4" src="assets/sfx/whoosh-short.mp3" data-start="7.25" data-duration="0.5" data-track-index="13" data-volume="0.5"></audio>
+      <audio id="a-bell" src="assets/sfx/campanas.mp3" data-start="7.45" data-duration="2" data-track-index="12" data-volume="0.6" data-fade-out="0.4"></audio>
+      <audio id="a-w5" src="assets/sfx/whoosh.mp3" data-start="9.3" data-duration="0.57" data-track-index="13" data-volume="0.5"></audio>
+      <audio id="a-cin1" src="assets/sfx/cinta.mp3" data-start="9.5" data-duration="2.0" data-track-index="14" data-volume="1"></audio>
+      <audio id="a-m1" src="assets/sfx/mensaje.mp3" data-start="9.9" data-duration="1" data-track-index="15" data-volume="0.6"></audio>
+      <audio id="a-pap2" src="assets/sfx/papel.mp3" data-start="11.5" data-duration="2.05" data-track-index="12" data-volume="0.9" data-fade-out="0.3"></audio>
+      <audio id="a-m2" src="assets/sfx/mensaje.mp3" data-start="11.85" data-duration="1" data-track-index="15" data-volume="0.6"></audio>
+      <audio id="a-caja" src="assets/sfx/caja.mp3" data-start="13.56" data-duration="1.4" data-track-index="14" data-volume="1"></audio>
+      <audio id="a-cin2" src="assets/sfx/cinta.mp3" data-start="14.3" data-duration="1.3" data-track-index="12" data-volume="0.8" data-fade-out="0.3"></audio>
+      <audio id="a-m3" src="assets/sfx/mensaje.mp3" data-start="13.85" data-duration="1" data-track-index="15" data-volume="0.6"></audio>
+      <audio id="a-w6" src="assets/sfx/whoosh.mp3" data-start="15.58" data-duration="0.57" data-track-index="13" data-volume="0.5"></audio>
+      <audio id="a-q1" src="assets/sfx/burbuja.mp3" data-start="16.1" data-duration="0.42" data-track-index="15" data-volume="0.8"></audio>
+      <audio id="a-w7" src="assets/sfx/whoosh-short.mp3" data-start="18.72" data-duration="0.5" data-track-index="13" data-volume="0.45"></audio>
+      <audio id="a-q2" src="assets/sfx/burbuja.mp3" data-start="18.85" data-duration="0.42" data-track-index="15" data-volume="0.8"></audio>
+      <audio id="a-q3" src="assets/sfx/burbuja.mp3" data-start="20.3" data-duration="0.42" data-track-index="15" data-volume="0.8"></audio>
+      <audio id="a-w8" src="assets/sfx/whoosh.mp3" data-start="21.83" data-duration="0.57" data-track-index="13" data-volume="0.55"></audio>
+      <audio id="a-rev" src="assets/sfx/revelacion.mp3" data-start="22.2" data-duration="2.5" data-track-index="12" data-volume="0.55" data-fade-out="0.4"></audio>
+      <audio id="a-c1" src="assets/sfx/pop.mp3" data-start="23.5" data-duration="0.5" data-track-index="14" data-volume="0.55"></audio>
+      <audio id="a-c2" src="assets/sfx/pop.mp3" data-start="23.85" data-duration="0.5" data-track-index="15" data-volume="0.55"></audio>
+      <audio id="a-c3" src="assets/sfx/pop.mp3" data-start="24.2" data-duration="0.5" data-track-index="14" data-volume="0.55"></audio>
+      <audio id="a-imp2" src="assets/sfx/impact-bass-1.mp3" data-start="24.85" data-duration="1.8" data-track-index="13" data-volume="0.5"></audio>
+      <audio id="a-clk" src="assets/sfx/click-soft.mp3" data-start="25.75" data-duration="0.36" data-track-index="15" data-volume="0.9"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // empuje lento en cada toma + golpe de zoom en el corte
+      [["#w-h1",0,0.52],["#w-h2",0.52,0.52],["#w-h3",1.04,0.53],["#w-h4",1.57,1.56],["#w-i1a",3.13,2.09],["#w-i1b",5.22,2.08],["#w-i1c",7.3,2.09],["#w-i2a",9.39,2.09],["#w-i2b",11.48,2.08],["#w-i2c",13.56,2.09],["#w-i3a",15.65,3.13],["#w-i3b",18.78,3.13],["#w-cl",21.91,5.22]].forEach(([id,t,d]) => {
+        tl.fromTo(id, { scale: 1.16 }, { scale: 1.06, duration: 0.32, ease: "expo.out" }, t);
+        tl.to(id, { scale: 1.0, duration: d - 0.32, ease: "none" }, t + 0.32);
+      });
+      // destellos en los cambios de idea
+      [0, 3.13, 9.39, 15.65, 21.91].forEach((t) => {
+        tl.fromTo("#flash", { opacity: 0.85 }, { opacity: 0, duration: 0.28, ease: "power2.out", immediateRender: false }, t);
+      });
+      tl.set("#flash", { opacity: 0 }, 0.3);
+      // gancho
+      ["#s1", "#s2", "#s3"].forEach((s, i) => tl.fromTo(s, { scale: 2.2, opacity: 0, filter: "blur(16px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "expo.out" }, i * 0.52 + 0.02));
+      tl.fromTo("#hk .hw", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "expo.out", stagger: 0.1 }, 1.6);
+      tl.fromTo("#hk .hw2", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "expo.out" }, 1.85);
+      tl.fromTo("#hk-stk", { scale: 1.8, opacity: 0, rotation: -16 }, { scale: 1, opacity: 1, rotation: -4, duration: 0.45, ease: "back.out(2)" }, 2.05);
+      tl.to("#hk", { opacity: 0, y: -30, duration: 0.15, ease: "power2.in" }, 2.98);
+      // cabeceras de idea
+      [["#hd1", 3.13], ["#hd2", 9.39], ["#hd3", 15.65]].forEach(([id, t]) => {
+        tl.fromTo(`${id} .nb`, { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2)" }, t + 0.08);
+        tl.fromTo(`${id} .ht`, { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "expo.out" }, t + 0.18);
+        tl.fromTo(`${id} .ht b`, { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2)" }, t + 0.42);
+        tl.to(id, { opacity: 0, duration: 0.15, ease: "power2.in" }, t + 6.1);
+      });
+      // idea 1
+      tl.fromTo("#bx4 .badge", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.2)" }, 3.55);
+      for (let i = 0; i < 8; i++) tl.to("#bx4 svg", { opacity: i % 2 ? 1 : 0.35, duration: 0.01 }, 3.9 + i * 0.4);
+      const rec = { s: 0 };
+      tl.fromTo(rec, { s: 0 }, { s: 47, duration: 3.6, ease: "none", onUpdate: () => { const el = document.getElementById("rec"); if (el) el.textContent = "● 00:" + String(Math.floor(rec.s)).padStart(2, "0"); } }, 3.6);
+      tl.fromTo("#lst-s", { scale: 2.4, opacity: 0, rotation: -20 }, { scale: 1, opacity: 1, rotation: -6, duration: 0.45, ease: "back.out(2.2)" }, 7.45);
+      tl.fromTo("#tp1 .pill", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "expo.out" }, 4.1);
+      tl.to("#tp1", { opacity: 0, duration: 0.15 }, 7.25);
+      // idea 2
+      tl.fromTo("#snd .badge", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.2)" }, 9.7);
+      for (let i = 0; i < 14; i++) { tl.to("#wv1", { opacity: i % 2 ? 1 : 0.2, duration: 0.01 }, 9.9 + i * 0.4); tl.to("#wv2", { opacity: i % 2 ? 0.2 : 1, duration: 0.01 }, 9.9 + i * 0.4); }
+      [["#tk1", 9.9], ["#tk2", 11.85], ["#tk3", 13.85]].forEach(([id, t]) => {
+        tl.fromTo(id, { x: 420, rotation: 8 }, { x: 0, rotation: -2, duration: 0.45, ease: "back.out(1.6)" }, t);
+        tl.fromTo(`${id} .ok`, { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, t + 0.4);
+      });
+      tl.to(["#tk1", "#tk2", "#tk3"], { x: 460, duration: 0.2, ease: "power2.in" }, 15.42);
+      tl.fromTo("#tp2 .pill", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "expo.out" }, 10.4);
+      // idea 3: preguntas
+      [["#q1", 16.1], ["#q2", 18.85], ["#q3", 20.3]].forEach(([id, t], i) => {
+        tl.fromTo(id, { scale: 0.3, opacity: 0, rotation: i % 2 ? 8 : -8 }, { scale: 1, opacity: 1, rotation: i % 2 ? 2 : -2, duration: 0.4, ease: "back.out(2)" }, t);
+      });
+      // cierre
+      tl.fromTo("#bmi", { scale: 0, rotation: -25 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2)" }, 22.0);
+      tl.to("#bmp", { attr: { "fill-opacity": 1 }, duration: 0.2, ease: "power2.out" }, 22.55);
+      tl.to("#bmi", { scale: 1.18, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" }, 22.55);
+      tl.fromTo("#gd1", { scale: 1.8, opacity: 0, filter: "blur(14px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 22.3);
+      tl.fromTo("#gd2", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "expo.out" }, 22.75);
+      [["#c1", 23.5], ["#c2", 23.85], ["#c3", 24.2]].forEach(([id, t]) => tl.fromTo(id, { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "back.out(1.8)" }, t));
+      tl.fromTo("#sig", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 24.85);
+      tl.to("#bmi", { scale: 1.15, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out" }, 25.75);
+      window.__timelines["main"] = tl;
+
+      // nieve (determinística, dibujada desde el tiempo)
+      (function () {
+        const c = document.getElementById("snow"), x = c.getContext("2d");
+        const N = 90, F = [];
+        const h = (i, k) => { const s = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return s - Math.floor(s); };
+        for (let i = 0; i < N; i++) F.push({ x: h(i, 1) * 1080, y: h(i, 2) * 1920, r: 2 + h(i, 3) * 6, v: 60 + h(i, 4) * 140, a: 0.35 + h(i, 5) * 0.5, w: h(i, 6) * 6.28 });
+        function draw(t) {
+          x.clearRect(0, 0, 1080, 1920);
+          F.forEach((f) => {
+            const y = (f.y + t * f.v) % 2000 - 40, xx = f.x + Math.sin(t * 1.3 + f.w) * 26;
+            x.globalAlpha = f.a; x.fillStyle = "#ffffff"; x.beginPath(); x.arc(xx, y, f.r, 0, 6.2832); x.fill();
+          });
+        }
+        window.addEventListener("hf-seek", (e) => draw(e.detail.time));
+        draw(0);
+      })();
+    </script>
+  </body>
+</html>
