@@ -1,6 +1,39 @@
 # Reel 1 · Natalia y la composición corporal
 
-## Copy
+## Copy dinámico (versión elegida)
+
+🥏 42 metros ➡️ 47 metros. En UN año. 🤯
+
+Ella es Nati 👋
+🎂 23 años
+💪 Lanzadora de disco y bala
+🎯 Objetivo: los 50 metros y el Sudamericano 🌎
+
+¿El secreto? 👀 No hubo magia. Hubo trabajo 👇
+
+🍽️ Cambió sus hábitos: chau panchos y sanguchitos de apuro 🌭❌, hola tarta integral de verduras 🥧✅
+📊 Plan a medida para cada etapa:
+🏆 En competencia ➡️ sin quedarse corta de calorías ni proteínas
+😴 En receso ➡️ ajustamos calorías y carbohidratos
+🏋️‍♀️ Fuerza + zona media = más firmeza en cada lanzamiento
+
+El resultado, en sus palabras 🗣️
+⚡ "Más rápida"
+🧱 "Más firme"
+🪶 "Más ligera"
+
+Porque en el disco no alcanza con ser fuerte: necesitás velocidad en el giro 🌀 Y la composición corporal también se entrena 💯
+
+¿Y a quién le tiene que ganar? 🤔
+👉 "A mí misma." 🔥
+
+📌 Parte 1 de la serie
+🔜 En la próxima, Nati le enseña a Fer a lanzar 😅🥏
+🔔 Seguinos para no perdértela
+
+#Atletismo #LanzamientoDeDisco #Bala #NutricionDeportiva #ComposicionCorporal #Rendimiento #Atleta #Cordoba
+
+## Copy (primera versión)
 
 5 metros más. Mismo cuerpo, otra versión. 🥏
 
