@@ -1,0 +1,5 @@
+fuente/
+.hyperframes/
+*-render.mp4
+.*.hf-transaction-*/
+work-*/
