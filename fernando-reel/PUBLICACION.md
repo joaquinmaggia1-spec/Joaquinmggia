@@ -78,3 +78,61 @@ De 42 a 47 metros en un año. 🥏
 Nati, 23 años, lanzadora de disco y bala, cambió sus hábitos, ajustó su alimentación a cada etapa de entrenamiento y hoy se siente más rápida, más firme y más ligera.
 Su próximo objetivo: los 50 metros. Su rival: ella misma. 🔥
 Parte 1 de la serie. ¿La seguimos?
+
+---
+
+# Reel 2 · Nati le enseña a Fer (agarre y posición)
+
+## Copy dinámico
+
+🥏 Fer quiso lanzar el disco… y pasó esto 😅
+
+Hoy la profe es Nati 👩‍🏫 y el alumno, Fer.
+Clase express de lanzamiento de disco 👇
+
+✋ Paso 1 · El agarre: mano abierta, y el disco sale por el último dedo
+🦶 Paso 2 · La posición: de costado, un poco cruzado, para que la cadera acompañe
+🌀 El truco: si el disco gira bien en el aire, lo largaste bien. Si no… empujaste 🙈
+
+¿Qué nota le ponés a Fer? Del 1 al 10 👇
+
+📌 Parte 2 de la serie con Nati
+🔜 Parte 3: el giro 🌀
+
+#Atletismo #LanzamientoDeDisco #Tecnica #Entrenamiento #Cordoba
+
+## Copy corto
+
+Fer quiso lanzar el disco y… bueno 😅🥏
+Nati le enseña el agarre y la posición, paso a paso.
+¿Qué nota le ponés? 👇 Del 1 al 10.
+📌 Parte 2 · 🔜 Parte 3: el giro
+
+---
+
+# Reel 3 · El giro
+
+## Copy dinámico
+
+🌀 Lanzar sin giro es fácil. Con giro y medio… otra historia 😅
+
+Nati le muestra a Fer la técnica que usa con los chicos 👇
+1️⃣ Buena posición de arranque
+2️⃣ Giro y medio
+3️⃣ El brazo arriba: el disco sale de abajo hacia arriba
+
+Y después… turno de Fer 🥏 ¿Lo logra? 👀
+
+Del 1 al 10, ¿qué nota le ponés al giro de Fer? 👇
+
+📌 Parte 3 de la serie con Nati
+🔔 Seguinos para la próxima
+
+#Atletismo #LanzamientoDeDisco #Giro #Tecnica #Entrenamiento #Cordoba
+
+## Copy corto
+
+Giro y medio, brazo arriba y… ¿sale? 🌀🥏
+Nati le enseña el giro a Fer. Mirá cómo le fue 👀
+¿Qué nota le ponés? 👇
+📌 Parte 3 de la serie

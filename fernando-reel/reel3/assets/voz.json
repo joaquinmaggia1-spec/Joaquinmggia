@@ -1,0 +1,572 @@
+[
+  {
+    "id": "w0",
+    "text": "Bueno,",
+    "start": 3.36,
+    "end": 4
+  },
+  {
+    "id": "w1",
+    "text": "Nati,",
+    "start": 4.32,
+    "end": 5.04
+  },
+  {
+    "id": "w2",
+    "text": "enséñame",
+    "start": 5.04,
+    "end": 5.44
+  },
+  {
+    "id": "w3",
+    "text": "a",
+    "start": 5.6,
+    "end": 5.68
+  },
+  {
+    "id": "w4",
+    "text": "hacer",
+    "start": 5.76,
+    "end": 5.84
+  },
+  {
+    "id": "w5",
+    "text": "el",
+    "start": 5.92,
+    "end": 6
+  },
+  {
+    "id": "w6",
+    "text": "giro.",
+    "start": 6,
+    "end": 6.32
+  },
+  {
+    "id": "w7",
+    "text": "Dale,",
+    "start": 7.36,
+    "end": 7.68
+  },
+  {
+    "id": "w8",
+    "text": "The",
+    "start": 7.8,
+    "end": 7.88
+  },
+  {
+    "id": "w9",
+    "text": "only",
+    "start": 8.04,
+    "end": 8.2
+  },
+  {
+    "id": "w10",
+    "text": "guy.",
+    "start": 8.36,
+    "end": 11.16
+  },
+  {
+    "id": "w11",
+    "text": "técnica",
+    "start": 10.72,
+    "end": 11.44
+  },
+  {
+    "id": "w12",
+    "text": "primaria,",
+    "start": 12,
+    "end": 12.8
+  },
+  {
+    "id": "w13",
+    "text": "yo",
+    "start": 12.8,
+    "end": 12.96
+  },
+  {
+    "id": "w14",
+    "text": "te",
+    "start": 13.04,
+    "end": 13.2
+  },
+  {
+    "id": "w15",
+    "text": "lo",
+    "start": 13.2,
+    "end": 13.28
+  },
+  {
+    "id": "w16",
+    "text": "muestro.",
+    "start": 13.28,
+    "end": 13.68
+  },
+  {
+    "id": "w17",
+    "text": "cómo",
+    "start": 14.12,
+    "end": 14.28
+  },
+  {
+    "id": "w18",
+    "text": "hago",
+    "start": 14.36,
+    "end": 14.52
+  },
+  {
+    "id": "w19",
+    "text": "con",
+    "start": 14.52,
+    "end": 14.68
+  },
+  {
+    "id": "w20",
+    "text": "los",
+    "start": 14.68,
+    "end": 14.84
+  },
+  {
+    "id": "w21",
+    "text": "chicos",
+    "start": 14.84,
+    "end": 15.32
+  },
+  {
+    "id": "w22",
+    "text": "Y",
+    "start": 15.44,
+    "end": 15.68
+  },
+  {
+    "id": "w23",
+    "text": "lo",
+    "start": 15.92,
+    "end": 16.16
+  },
+  {
+    "id": "w24",
+    "text": "que",
+    "start": 16.16,
+    "end": 16.32
+  },
+  {
+    "id": "w25",
+    "text": "vos",
+    "start": 16.32,
+    "end": 16.56
+  },
+  {
+    "id": "w26",
+    "text": "interpretes",
+    "start": 16.72,
+    "end": 17.2
+  },
+  {
+    "id": "w27",
+    "text": "lo",
+    "start": 17.28,
+    "end": 17.36
+  },
+  {
+    "id": "w28",
+    "text": "vas",
+    "start": 17.36,
+    "end": 17.44
+  },
+  {
+    "id": "w29",
+    "text": "a",
+    "start": 17.44,
+    "end": 17.52
+  },
+  {
+    "id": "w30",
+    "text": "hacer.",
+    "start": 17.52,
+    "end": 17.76
+  },
+  {
+    "id": "w31",
+    "text": "Dale.",
+    "start": 17.92,
+    "end": 18.72
+  },
+  {
+    "id": "w32",
+    "text": "Voy",
+    "start": 20.16,
+    "end": 20.32
+  },
+  {
+    "id": "w33",
+    "text": "a",
+    "start": 20.32,
+    "end": 20.4
+  },
+  {
+    "id": "w34",
+    "text": "hacer",
+    "start": 20.48,
+    "end": 20.56
+  },
+  {
+    "id": "w35",
+    "text": "despacita.",
+    "start": 20.72,
+    "end": 22.24
+  },
+  {
+    "id": "w36",
+    "text": "Complicado.",
+    "start": 31.68,
+    "end": 33.92
+  },
+  {
+    "id": "w37",
+    "text": "Escucha,",
+    "start": 33.92,
+    "end": 34.96
+  },
+  {
+    "id": "w38",
+    "text": "yo",
+    "start": 34.96,
+    "end": 35.12
+  },
+  {
+    "id": "w39",
+    "text": "tengo",
+    "start": 35.28,
+    "end": 35.52
+  },
+  {
+    "id": "w40",
+    "text": "que",
+    "start": 35.52,
+    "end": 35.6
+  },
+  {
+    "id": "w41",
+    "text": "ponerme.",
+    "start": 35.76,
+    "end": 36.72
+  },
+  {
+    "id": "w42",
+    "text": "Ahí",
+    "start": 36.96,
+    "end": 37.28
+  },
+  {
+    "id": "w43",
+    "text": "sería",
+    "start": 37.84,
+    "end": 38.16
+  },
+  {
+    "id": "w44",
+    "text": "una",
+    "start": 38.16,
+    "end": 38.24
+  },
+  {
+    "id": "w45",
+    "text": "buena",
+    "start": 38.32,
+    "end": 38.56
+  },
+  {
+    "id": "w46",
+    "text": "posición.",
+    "start": 38.56,
+    "end": 39.12
+  },
+  {
+    "id": "w47",
+    "text": "Y",
+    "start": 39.76,
+    "end": 40.08
+  },
+  {
+    "id": "w48",
+    "text": "de",
+    "start": 40.08,
+    "end": 40.32
+  },
+  {
+    "id": "w49",
+    "text": "acá",
+    "start": 40.32,
+    "end": 40.96
+  },
+  {
+    "id": "w50",
+    "text": "empezar",
+    "start": 41.36,
+    "end": 41.76
+  },
+  {
+    "id": "w51",
+    "text": "a",
+    "start": 41.76,
+    "end": 41.84
+  },
+  {
+    "id": "w52",
+    "text": "girar.",
+    "start": 41.92,
+    "end": 42.24
+  },
+  {
+    "id": "w53",
+    "text": "Tienes",
+    "start": 42.56,
+    "end": 42.8
+  },
+  {
+    "id": "w54",
+    "text": "que",
+    "start": 42.8,
+    "end": 42.88
+  },
+  {
+    "id": "w55",
+    "text": "hacer",
+    "start": 42.88,
+    "end": 43.04
+  },
+  {
+    "id": "w56",
+    "text": "un",
+    "start": 43.04,
+    "end": 43.2
+  },
+  {
+    "id": "w57",
+    "text": "giro",
+    "start": 43.2,
+    "end": 43.52
+  },
+  {
+    "id": "w58",
+    "text": "y",
+    "start": 43.52,
+    "end": 43.68
+  },
+  {
+    "id": "w59",
+    "text": "medio.",
+    "start": 43.68,
+    "end": 44.24
+  },
+  {
+    "id": "w60",
+    "text": "Ahora",
+    "start": 44.56,
+    "end": 44.88
+  },
+  {
+    "id": "w61",
+    "text": "para",
+    "start": 44.96,
+    "end": 45.12
+  },
+  {
+    "id": "w62",
+    "text": "primero",
+    "start": 45.28,
+    "end": 45.44
+  },
+  {
+    "id": "w63",
+    "text": "voy",
+    "start": 45.6,
+    "end": 45.76
+  },
+  {
+    "id": "w64",
+    "text": "a",
+    "start": 45.76,
+    "end": 45.84
+  },
+  {
+    "id": "w65",
+    "text": "pasar.",
+    "start": 46,
+    "end": 46.48
+  },
+  {
+    "id": "w66",
+    "text": "Ahí",
+    "start": 46.8,
+    "end": 47.04
+  },
+  {
+    "id": "w67",
+    "text": "sería",
+    "start": 47.2,
+    "end": 47.52
+  },
+  {
+    "id": "w68",
+    "text": "un",
+    "start": 47.6,
+    "end": 47.68
+  },
+  {
+    "id": "w69",
+    "text": "giro",
+    "start": 47.68,
+    "end": 48.08
+  },
+  {
+    "id": "w70",
+    "text": "medio",
+    "start": 48.24,
+    "end": 48.56
+  },
+  {
+    "id": "w71",
+    "text": "y",
+    "start": 48.72,
+    "end": 48.88
+  },
+  {
+    "id": "w72",
+    "text": "eso.",
+    "start": 49.44,
+    "end": 49.84
+  },
+  {
+    "id": "w73",
+    "text": "Y",
+    "start": 50.08,
+    "end": 50.32
+  },
+  {
+    "id": "w74",
+    "text": "el",
+    "start": 50.32,
+    "end": 50.48
+  },
+  {
+    "id": "w75",
+    "text": "brazo",
+    "start": 50.48,
+    "end": 50.88
+  },
+  {
+    "id": "w76",
+    "text": "lo",
+    "start": 50.88,
+    "end": 50.96
+  },
+  {
+    "id": "w77",
+    "text": "tengo",
+    "start": 50.96,
+    "end": 51.2
+  },
+  {
+    "id": "w78",
+    "text": "que",
+    "start": 51.2,
+    "end": 51.28
+  },
+  {
+    "id": "w79",
+    "text": "tener",
+    "start": 51.28,
+    "end": 51.52
+  },
+  {
+    "id": "w80",
+    "text": "acá",
+    "start": 51.52,
+    "end": 51.76
+  },
+  {
+    "id": "w81",
+    "text": "arriba.",
+    "start": 51.76,
+    "end": 52.32
+  },
+  {
+    "id": "w82",
+    "text": "Tiene",
+    "start": 52.88,
+    "end": 53.12
+  },
+  {
+    "id": "w83",
+    "text": "que",
+    "start": 53.12,
+    "end": 53.28
+  },
+  {
+    "id": "w84",
+    "text": "salir",
+    "start": 53.28,
+    "end": 53.6
+  },
+  {
+    "id": "w85",
+    "text": "de",
+    "start": 53.6,
+    "end": 53.84
+  },
+  {
+    "id": "w86",
+    "text": "abajo",
+    "start": 53.84,
+    "end": 54.4
+  },
+  {
+    "id": "w87",
+    "text": "hacia",
+    "start": 54.4,
+    "end": 54.8
+  },
+  {
+    "id": "w88",
+    "text": "arriba.",
+    "start": 54.8,
+    "end": 55.76
+  },
+  {
+    "id": "w89",
+    "text": "Vamos.",
+    "start": 57.6,
+    "end": 58.24
+  },
+  {
+    "id": "w90",
+    "text": "de",
+    "start": 64.19,
+    "end": 64.35
+  },
+  {
+    "id": "w91",
+    "text": "nuevo",
+    "start": 64.35,
+    "end": 64.59
+  },
+  {
+    "id": "w92",
+    "text": "revólver",
+    "start": 65.95,
+    "end": 66.51
+  },
+  {
+    "id": "w93",
+    "text": "de",
+    "start": 66.51,
+    "end": 66.67
+  },
+  {
+    "id": "w94",
+    "text": "nuevo",
+    "start": 66.67,
+    "end": 67.15
+  }
+]
