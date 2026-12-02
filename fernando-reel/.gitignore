@@ -5,3 +5,9 @@ fuente/
 work-*/
 .transcode-cache/
 prox/
+assets/seg/
+assets/audio/
+assets/edit.mp4
+assets/voz.wav
+assets/*list.txt
+assets/edit_full.mp4
