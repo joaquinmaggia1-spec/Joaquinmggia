@@ -1,0 +1,10 @@
+.hyperframes/
+*-render.mp4
+.*.hf-transaction-*/
+.transcode-cache/
+assets/seg/
+assets/audio/
+assets/edit.mp4
+assets/edit_full.mp4
+assets/voz.wav
+assets/*list.txt
