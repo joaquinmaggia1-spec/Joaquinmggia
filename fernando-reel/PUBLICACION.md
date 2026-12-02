@@ -1,6 +1,21 @@
 # Reel 1 · Natalia y la composición corporal
 
-## Copy dinámico (versión elegida)
+## Copy corto
+
+🥏 De 42 a 47 metros en UN año 🤯
+
+Ella es Nati 👋 23 años, lanzadora de disco y bala 💪
+🍽️ Mejores hábitos + 📊 plan a medida para cada etapa + 🏋️‍♀️ fuerza
+= ⚡ más rápida, más firme, más ligera
+
+🎯 Próximo objetivo: 50 metros
+🔥 ¿Su rival? Ella misma
+
+📌 Parte 1 · 🔔 Seguinos para la próxima
+
+#Atletismo #LanzamientoDeDisco #NutricionDeportiva #ComposicionCorporal #Cordoba
+
+## Copy dinámico
 
 🥏 42 metros ➡️ 47 metros. En UN año. 🤯
 
