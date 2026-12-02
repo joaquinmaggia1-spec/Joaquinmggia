@@ -1,548 +1,548 @@
 [
   {
-    "text": "hay",
-    "start": 0.12,
-    "end": 0.4,
-    "id": "w0"
+    "id": "w0",
+    "text": "Hay",
+    "start": 0,
+    "end": 0.4
   },
   {
+    "id": "w1",
     "text": "sueños",
     "start": 0.4,
-    "end": 1.04,
-    "id": "w1"
+    "end": 1.04
   },
   {
+    "id": "w2",
     "text": "que",
-    "start": 1.4,
-    "end": 1.42,
-    "id": "w2"
+    "start": 1.04,
+    "end": 1.28
   },
   {
+    "id": "w3",
     "text": "empiezan",
-    "start": 1.44,
-    "end": 2,
-    "id": "w3"
+    "start": 1.28,
+    "end": 1.92
   },
   {
+    "id": "w4",
     "text": "cuando",
-    "start": 2.04,
-    "end": 2.51,
-    "id": "w4"
+    "start": 1.92,
+    "end": 2.16
   },
   {
+    "id": "w5",
     "text": "somos",
-    "start": 2.51,
-    "end": 2.83,
-    "id": "w5"
+    "start": 2.16,
+    "end": 2.48
   },
   {
-    "text": "chicos",
-    "start": 2.9,
-    "end": 3.22,
-    "id": "w6"
+    "id": "w6",
+    "text": "chicos.",
+    "start": 2.48,
+    "end": 3.12
   },
   {
-    "text": "y",
-    "start": 3.55,
-    "end": 3.6,
-    "id": "w7"
+    "id": "w7",
+    "text": "Y",
+    "start": 3.12,
+    "end": 3.28
   },
   {
+    "id": "w8",
     "text": "se",
-    "start": 3.6,
-    "end": 3.76,
-    "id": "w8"
+    "start": 3.28,
+    "end": 3.44
   },
   {
+    "id": "w9",
     "text": "cumplen",
-    "start": 3.76,
-    "end": 4.32,
-    "id": "w9"
+    "start": 3.44,
+    "end": 4.08
   },
   {
+    "id": "w10",
     "text": "en",
+    "start": 4.08,
+    "end": 4.32
+  },
+  {
+    "id": "w11",
+    "text": "familia.",
     "start": 4.32,
-    "end": 4.56,
-    "id": "w10"
+    "end": 4.96
   },
   {
-    "text": "familia",
-    "start": 4.56,
-    "end": 5.21,
-    "id": "w11"
+    "id": "w12",
+    "text": "Que",
+    "start": 5.12,
+    "end": 5.36
   },
   {
-    "text": "que",
-    "start": 5.58,
-    "end": 5.64,
-    "id": "w12"
-  },
-  {
+    "id": "w13",
     "text": "los",
-    "start": 5.64,
-    "end": 5.8,
-    "id": "w13"
+    "start": 5.36,
+    "end": 5.44
   },
   {
+    "id": "w14",
     "text": "chicos",
-    "start": 5.92,
-    "end": 6.23,
-    "id": "w14"
+    "start": 5.44,
+    "end": 5.84
   },
   {
+    "id": "w15",
     "text": "puedan",
-    "start": 6.25,
-    "end": 6.68,
-    "id": "w15"
+    "start": 5.84,
+    "end": 6.16
   },
   {
+    "id": "w16",
     "text": "abrazar",
-    "start": 6.68,
-    "end": 7.19,
-    "id": "w16"
+    "start": 6.16,
+    "end": 6.64
   },
   {
+    "id": "w17",
     "text": "a",
-    "start": 7.2,
-    "end": 7.26,
-    "id": "w17"
+    "start": 6.64,
+    "end": 6.8
   },
   {
+    "id": "w18",
     "text": "sus",
-    "start": 7.26,
-    "end": 7.48,
-    "id": "w18"
+    "start": 6.8,
+    "end": 6.96
   },
   {
-    "text": "personajes",
-    "start": 7.48,
-    "end": 8.22,
-    "id": "w19"
+    "id": "w19",
+    "text": "personajes,",
+    "start": 6.96,
+    "end": 7.84
   },
   {
+    "id": "w20",
     "text": "conocer",
-    "start": 8.22,
-    "end": 8.73,
-    "id": "w20"
+    "start": 7.84,
+    "end": 8.24
   },
   {
+    "id": "w21",
     "text": "a",
-    "start": 8.73,
-    "end": 8.81,
-    "id": "w21"
+    "start": 8.24,
+    "end": 8.4
   },
   {
+    "id": "w22",
     "text": "sus",
-    "start": 8.81,
-    "end": 9.02,
-    "id": "w22"
+    "start": 8.4,
+    "end": 8.64
   },
   {
+    "id": "w23",
     "text": "princesas",
-    "start": 9.35,
-    "end": 9.74,
-    "id": "w23"
+    "start": 8.64,
+    "end": 9.12
   },
   {
+    "id": "w24",
     "text": "favoritas",
-    "start": 9.74,
-    "end": 10.32,
-    "id": "w24"
+    "start": 9.12,
+    "end": 9.68
   },
   {
+    "id": "w25",
     "text": "y",
-    "start": 10.32,
-    "end": 10.8,
-    "id": "w25"
+    "start": 9.92,
+    "end": 10.16
   },
   {
+    "id": "w26",
     "text": "vivir",
-    "start": 10.94,
-    "end": 11.45,
-    "id": "w26"
+    "start": 10.16,
+    "end": 10.56
   },
   {
+    "id": "w27",
     "text": "la",
-    "start": 11.45,
-    "end": 11.71,
-    "id": "w27"
+    "start": 10.56,
+    "end": 10.72
   },
   {
+    "id": "w28",
     "text": "magia",
-    "start": 11.71,
-    "end": 12.36,
-    "id": "w28"
+    "start": 10.72,
+    "end": 11.28
   },
   {
+    "id": "w29",
     "text": "todos",
-    "start": 12.36,
-    "end": 13.01,
-    "id": "w29"
+    "start": 11.28,
+    "end": 11.52
   },
   {
-    "text": "juntos",
-    "start": 13.01,
-    "end": 13.79,
-    "id": "w30"
+    "id": "w30",
+    "text": "juntos.",
+    "start": 11.68,
+    "end": 12.48
   },
   {
-    "text": "y",
-    "start": 13.79,
-    "end": 13.89,
-    "id": "w31"
+    "id": "w31",
+    "text": "Y",
+    "start": 12.72,
+    "end": 12.8
   },
   {
+    "id": "w32",
     "text": "los",
-    "start": 13.89,
-    "end": 14.03,
-    "id": "w32"
+    "start": 13.04,
+    "end": 13.28
   },
   {
+    "id": "w33",
     "text": "grandes",
-    "start": 14.35,
-    "end": 14.84,
-    "id": "w33"
+    "start": 13.28,
+    "end": 13.84
   },
   {
+    "id": "w34",
     "text": "vuelven",
-    "start": 14.9,
-    "end": 15.65,
-    "id": "w34"
+    "start": 14.08,
+    "end": 14.64
   },
   {
+    "id": "w35",
     "text": "a",
-    "start": 15.65,
-    "end": 15.76,
-    "id": "w35"
+    "start": 14.64,
+    "end": 14.8
   },
   {
+    "id": "w36",
     "text": "ser",
-    "start": 15.76,
-    "end": 16.01,
-    "id": "w36"
+    "start": 14.8,
+    "end": 14.96
   },
   {
-    "text": "chicos",
-    "start": 16.38,
-    "end": 16.76,
-    "id": "w37"
+    "id": "w37",
+    "text": "chicos.",
+    "start": 14.96,
+    "end": 15.76
   },
   {
+    "id": "w38",
     "text": "Disney",
-    "start": 16.76,
-    "end": 17.28,
-    "id": "w38"
+    "start": 15.76,
+    "end": 16.24
   },
   {
+    "id": "w39",
     "text": "en",
+    "start": 16.4,
+    "end": 16.56
+  },
+  {
+    "id": "w40",
+    "text": "familia.",
+    "start": 16.56,
+    "end": 17.28
+  },
+  {
+    "id": "w41",
+    "text": "Salida",
     "start": 17.28,
-    "end": 17.41,
-    "id": "w39"
+    "end": 17.76
   },
   {
-    "text": "familia",
-    "start": 17.56,
-    "end": 18.05,
-    "id": "w40"
-  },
-  {
-    "text": "salida",
-    "start": 18.05,
-    "end": 18.46,
-    "id": "w41"
-  },
-  {
+    "id": "w42",
     "text": "el",
-    "start": 18.46,
-    "end": 18.82,
-    "id": "w42"
+    "start": 17.76,
+    "end": 17.92
   },
   {
+    "id": "w43",
     "text": "31",
-    "start": 18.82,
-    "end": 19.31,
-    "id": "w43"
+    "start": 17.92,
+    "end": 18.48
   },
   {
+    "id": "w44",
     "text": "de",
-    "start": 19.31,
-    "end": 19.49,
-    "id": "w44"
+    "start": 18.48,
+    "end": 18.56
   },
   {
-    "text": "enero",
-    "start": 19.49,
-    "end": 19.98,
-    "id": "w45"
+    "id": "w45",
+    "text": "enero.",
+    "start": 18.56,
+    "end": 18.96
   },
   {
-    "text": "orlando",
-    "start": 19.98,
-    "end": 20.51,
-    "id": "w46"
+    "id": "w46",
+    "text": "Orlando",
+    "start": 19.12,
+    "end": 19.52
   },
   {
+    "id": "w47",
     "text": "y",
-    "start": 20.51,
-    "end": 20.6,
-    "id": "w47"
+    "start": 19.52,
+    "end": 19.68
   },
   {
-    "text": "mayami",
-    "start": 20.6,
-    "end": 20.96,
-    "id": "w48"
+    "id": "w48",
+    "text": "Miami,",
+    "start": 19.68,
+    "end": 20.16
   },
   {
+    "id": "w49",
     "text": "14",
-    "start": 20.97,
-    "end": 21.56,
-    "id": "w49"
+    "start": 20.24,
+    "end": 20.72
   },
   {
-    "text": "noches",
-    "start": 21.56,
-    "end": 21.96,
-    "id": "w50"
+    "id": "w50",
+    "text": "noches.",
+    "start": 20.72,
+    "end": 21.28
   },
   {
-    "text": "family",
-    "start": 22.1,
-    "end": 22.44,
-    "id": "w51"
+    "id": "w51",
+    "text": "Family",
+    "start": 21.28,
+    "end": 21.76
   },
   {
-    "text": "plan",
-    "start": 22.44,
-    "end": 22.76,
-    "id": "w52"
+    "id": "w52",
+    "text": "Plan,",
+    "start": 21.84,
+    "end": 22.32
   },
   {
+    "id": "w53",
     "text": "dos",
-    "start": 22.76,
-    "end": 22.99,
-    "id": "w53"
+    "start": 22.32,
+    "end": 22.56
   },
   {
+    "id": "w54",
     "text": "adultos",
-    "start": 22.99,
-    "end": 23.55,
-    "id": "w54"
+    "start": 22.56,
+    "end": 23.04
   },
   {
+    "id": "w55",
     "text": "y",
-    "start": 23.6,
-    "end": 23.64,
-    "id": "w55"
+    "start": 23.04,
+    "end": 23.2
   },
   {
+    "id": "w56",
     "text": "dos",
-    "start": 23.64,
-    "end": 23.88,
-    "id": "w56"
+    "start": 23.2,
+    "end": 23.44
   },
   {
+    "id": "w57",
     "text": "menores",
-    "start": 23.88,
-    "end": 24.44,
-    "id": "w57"
+    "start": 23.44,
+    "end": 23.92
   },
   {
+    "id": "w58",
     "text": "de",
-    "start": 24.44,
-    "end": 24.56,
-    "id": "w58"
+    "start": 23.92,
+    "end": 24.08
   },
   {
+    "id": "w59",
     "text": "hasta",
-    "start": 24.63,
-    "end": 25,
-    "id": "w59"
+    "start": 24.08,
+    "end": 24.32
   },
   {
+    "id": "w60",
     "text": "17",
-    "start": 25,
-    "end": 25.18,
-    "id": "w60"
+    "start": 24.32,
+    "end": 24.88
   },
   {
-    "text": "años",
-    "start": 25.51,
-    "end": 25.88,
-    "id": "w61"
+    "id": "w61",
+    "text": "años.",
+    "start": 24.88,
+    "end": 25.44
   },
   {
-    "text": "vuelo",
-    "start": 25.88,
-    "end": 26.28,
-    "id": "w62"
+    "id": "w62",
+    "text": "Vuelo",
+    "start": 25.44,
+    "end": 25.84
   },
   {
+    "id": "w63",
     "text": "desde",
-    "start": 26.32,
-    "end": 26.6,
-    "id": "w63"
+    "start": 25.84,
+    "end": 26.08
   },
   {
+    "id": "w64",
     "text": "Córdoba",
-    "start": 26.6,
-    "end": 26.99,
-    "id": "w64"
+    "start": 26.08,
+    "end": 26.56
   },
   {
+    "id": "w65",
     "text": "con",
-    "start": 26.99,
-    "end": 27.16,
-    "id": "w65"
+    "start": 26.56,
+    "end": 26.64
   },
   {
+    "id": "w66",
     "text": "la",
+    "start": 26.64,
+    "end": 26.8
+  },
+  {
+    "id": "w67",
+    "text": "TAM.",
+    "start": 26.88,
+    "end": 27.2
+  },
+  {
+    "id": "w68",
+    "text": "Desayuno",
     "start": 27.28,
-    "end": 27.3,
-    "id": "w66"
+    "end": 27.92
   },
   {
-    "text": "tam",
-    "start": 27.3,
-    "end": 27.52,
-    "id": "w67"
-  },
-  {
-    "text": "desayuno",
-    "start": 27.53,
-    "end": 28.1,
-    "id": "w68"
-  },
-  {
+    "id": "w69",
     "text": "y",
-    "start": 28.1,
-    "end": 28.17,
-    "id": "w69"
+    "start": 28,
+    "end": 28.16
   },
   {
+    "id": "w70",
     "text": "22",
-    "start": 28.17,
-    "end": 28.61,
-    "id": "w70"
+    "start": 28.16,
+    "end": 28.64
   },
   {
-    "text": "comidas",
-    "start": 28.61,
-    "end": 29.12,
-    "id": "w71"
+    "id": "w71",
+    "text": "comidas.",
+    "start": 28.64,
+    "end": 29.2
   },
   {
-    "text": "traslados",
-    "start": 29.12,
-    "end": 29.76,
-    "id": "w72"
+    "id": "w72",
+    "text": "Traslados,",
+    "start": 29.2,
+    "end": 29.84
   },
   {
+    "id": "w73",
     "text": "kit",
-    "start": 29.83,
-    "end": 29.99,
-    "id": "w73"
+    "start": 29.84,
+    "end": 30.08
   },
   {
+    "id": "w74",
     "text": "de",
-    "start": 29.99,
-    "end": 30.13,
-    "id": "w74"
+    "start": 30.24,
+    "end": 30.32
   },
   {
+    "id": "w75",
     "text": "viaje",
-    "start": 30.13,
-    "end": 30.39,
-    "id": "w75"
+    "start": 30.32,
+    "end": 30.72
   },
   {
+    "id": "w76",
     "text": "y",
-    "start": 30.39,
-    "end": 30.71,
-    "id": "w76"
+    "start": 30.72,
+    "end": 30.88
   },
   {
+    "id": "w77",
     "text": "asistencia",
-    "start": 30.71,
-    "end": 31.3,
-    "id": "w77"
+    "start": 30.88,
+    "end": 31.36
   },
   {
+    "id": "w78",
     "text": "al",
-    "start": 31.3,
-    "end": 31.56,
-    "id": "w78"
+    "start": 31.36,
+    "end": 31.44
   },
   {
-    "text": "viajero",
-    "start": 31.56,
-    "end": 31.96,
-    "id": "w79"
+    "id": "w79",
+    "text": "viajero.",
+    "start": 31.44,
+    "end": 32.16
   },
   {
-    "text": "porque",
-    "start": 32.1,
-    "end": 32.59,
-    "id": "w80"
+    "id": "w80",
+    "text": "Porque",
+    "start": 32.16,
+    "end": 32.56
   },
   {
+    "id": "w81",
     "text": "la",
-    "start": 32.59,
-    "end": 32.79,
-    "id": "w81"
+    "start": 32.56,
+    "end": 32.64
   },
   {
+    "id": "w82",
     "text": "magia",
-    "start": 32.79,
-    "end": 33.33,
-    "id": "w82"
+    "start": 32.64,
+    "end": 33.2
   },
   {
+    "id": "w83",
     "text": "no",
-    "start": 33.36,
-    "end": 33.54,
-    "id": "w83"
+    "start": 33.2,
+    "end": 33.44
   },
   {
+    "id": "w84",
     "text": "tiene",
-    "start": 33.54,
-    "end": 34.07,
-    "id": "w84"
+    "start": 33.44,
+    "end": 33.76
   },
   {
-    "text": "edad",
-    "start": 34.07,
-    "end": 34.52,
-    "id": "w85"
+    "id": "w85",
+    "text": "edad.",
+    "start": 33.76,
+    "end": 34.32
   },
   {
-    "text": "cabanero",
-    "start": 34.52,
-    "end": 35.05,
-    "id": "w86"
+    "id": "w86",
+    "text": "Cabagnero",
+    "start": 34.32,
+    "end": 35.04
   },
   {
-    "text": "travel",
-    "start": 35.05,
-    "end": 35.18,
-    "id": "w87"
+    "id": "w87",
+    "text": "Travel.",
+    "start": 35.04,
+    "end": 35.44
   },
   {
-    "text": "consultanos",
-    "start": 35.51,
-    "end": 36.23,
-    "id": "w88"
+    "id": "w88",
+    "text": "Consultaros",
+    "start": 35.52,
+    "end": 36.16
   },
   {
+    "id": "w89",
     "text": "por",
-    "start": 36.23,
-    "end": 36.44,
-    "id": "w89"
+    "start": 36.16,
+    "end": 36.32
   },
   {
-    "text": "mensaje",
-    "start": 36.44,
-    "end": 38.68,
-    "id": "w90"
+    "id": "w90",
+    "text": "mensaje.",
+    "start": 36.32,
+    "end": 36.88
   }
 ]
