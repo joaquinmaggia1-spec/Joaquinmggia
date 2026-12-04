@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --sol: #ffba53; --tinta: #0b0f14; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--tinta); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--tinta); font-family: "Montserrat", sans-serif; }
+      #vw { position: absolute; inset: 0; overflow: hidden; z-index: 1; }
+      #vw video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #grad { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+        background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 52%, rgba(0,0,0,.55) 82%, rgba(0,0,0,.35) 100%); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 40; }
+      #hook { position: absolute; left: 120px; top: 330px; width: 840px; z-index: 30; font-family: "Poppins", sans-serif; font-weight: 800; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,.6); }
+      #hook .a { display: block; font-size: 76px; line-height: 1; }
+      #hook .b { display: block; font-size: 104px; line-height: 1; color: var(--sol); }
+      .mark { width: 64px; height: 64px; border: 7px solid var(--sol); border-radius: 50%; position: relative; }
+      .mark::before { content: ""; position: absolute; left: 50%; top: -30px; width: 7px; height: 30px; margin-left: -3.5px; background: var(--sol); border-radius: 4px; }
+      .mark::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; background: #fff; border-radius: 50%; }
+      #logo { position: absolute; left: 0; width: 1080px; top: 860px; z-index: 30; display: flex; flex-direction: column; align-items: center; opacity: 0; }
+      #logo .k { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 30px; letter-spacing: .4em; color: #fff; margin: 26px 0 12px; text-shadow: 0 4px 20px rgba(0,0,0,.7); }
+      #logo .n { font-family: "Poppins", sans-serif; font-weight: 800; font-size: 112px; line-height: .95; color: #fff; letter-spacing: 0; text-shadow: 0 8px 40px rgba(0,0,0,.6); }
+      #logo .n span { color: var(--sol); }
+      #logo .s { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 38px; color: #fff; margin-top: 18px; letter-spacing: .08em; text-shadow: 0 4px 20px rgba(0,0,0,.8); }
+      .sec { position: absolute; left: 120px; width: 840px; top: 960px; z-index: 30; opacity: 0; }
+      .sec .k { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 42px; letter-spacing: .14em; color: var(--sol); text-shadow: 0 4px 20px rgba(0,0,0,.7); }
+      .sec .b { font-family: "Poppins", sans-serif; font-weight: 800; color: #fff; line-height: 1; margin-top: 6px; text-shadow: 0 8px 36px rgba(0,0,0,.65); }
+      .sec .bar { width: 110px; height: 10px; background: var(--sol); border-radius: 6px; margin-top: 22px; }
+      #endbg { position: absolute; inset: 0; z-index: 35; background: rgba(8,11,16,.74); opacity: 0; }
+      #end { position: absolute; left: 170px; width: 740px; top: 560px; z-index: 36; text-align: center; opacity: 0; display: flex; flex-direction: column; align-items: center; }
+      #end .n { font-family: "Poppins", sans-serif; font-weight: 800; font-size: 112px; line-height: .95; color: #fff; margin-top: 34px; }
+      #end .n span { color: var(--sol); }
+      #end .s { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 40px; color: #fff; margin-top: 20px; letter-spacing: .06em; }
+      #end .l { font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 32px; color: rgba(255,255,255,.85); margin-top: 40px; line-height: 1.5; }
+      #end .pill { margin-top: 56px; font-family: "Poppins", sans-serif; font-weight: 800; font-size: 30px; color: var(--tinta); background: var(--sol); padding: 18px 32px 14px; border-radius: 999px; letter-spacing: .04em; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="35.0" data-width="1080" data-height="1920">
+      <div id="vw"><video id="v" class="clip" src="assets/edit_full.mp4" data-start="0" data-duration="35.0" data-track-index="0" muted playsinline></video></div>
+      <div id="grad"></div>
+      <div id="hook"><span class="a">TU MUNDO,</span><span class="b">DESDE ARRIBA</span></div>
+      <div id="logo"><div class="mark"></div><div class="k">PRESENTAMOS</div><div class="n">DRON <span>CENIT</span></div><div class="s">FOTO Y VIDEO AÉREO</div></div>
+      <div class="sec" id="sec0"><div class="k">VUELOS FPV</div><div class="b" style="font-size:108px">INMERSIVOS</div><div class="bar"></div></div>
+      <div class="sec" id="sec1"><div class="k">TURISMO Y</div><div class="b" style="font-size:118px">PAISAJES</div><div class="bar"></div></div>
+      <div class="sec" id="sec2"><div class="k">FOTOGRAFÍA</div><div class="b" style="font-size:130px">AÉREA</div><div class="bar"></div></div>
+      <div class="sec" id="sec3"><div class="k">COBERTURA DE</div><div class="b" style="font-size:124px">EVENTOS</div><div class="bar"></div></div>
+      <div class="sec" id="sec4"><div class="k">EMPRESAS Y</div><div class="b" style="font-size:88px">LANZAMIENTOS</div><div class="bar"></div></div>
+      <div class="sec" id="sec5"><div class="k">ACTOS Y</div><div class="b" style="font-size:118px">DESFILES</div><div class="bar"></div></div>
+      <div class="sec" id="sec6"><div class="k">TOMAS</div><div class="b" style="font-size:112px">CENITALES</div><div class="bar"></div></div>
+      <div id="endbg"></div>
+      <div id="end"><div class="mark"></div><div class="n">DRON <span>CENIT</span></div><div class="s">FOTO Y VIDEO AÉREO</div><div class="l">Eventos · Turismo · Empresas<br/>Actos · Vuelos FPV</div><div class="pill">PEDÍ TU PRESUPUESTO POR DM</div></div>
+      <div id="flash"></div>
+      <audio id="music" src="assets/musica.mp3" data-start="0.000" data-duration="35.000" data-track-index="10" data-volume="0.9"></audio>
+      <audio id="x0" src="assets/sfx/impact-bass-1.mp3" data-start="0.000" data-duration="1.500" data-track-index="11" data-volume="0.5"></audio>
+      <audio id="x1" src="assets/sfx/whoosh.mp3" data-start="3.000" data-duration="0.570" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="x2" src="assets/sfx/impact-bass-1.mp3" data-start="33.400" data-duration="1.500" data-track-index="13" data-volume="0.55"></audio>
+      <audio id="x3" src="assets/sfx/whoosh-short.mp3" data-start="6.000" data-duration="0.600" data-track-index="14" data-volume="0.4"></audio>
+      <audio id="x4" src="assets/sfx/whoosh-short.mp3" data-start="8.000" data-duration="0.600" data-track-index="15" data-volume="0.4"></audio>
+      <audio id="x5" src="assets/sfx/whoosh-short.mp3" data-start="12.200" data-duration="0.600" data-track-index="16" data-volume="0.4"></audio>
+      <audio id="x6" src="assets/sfx/whoosh-short.mp3" data-start="16.200" data-duration="0.600" data-track-index="17" data-volume="0.4"></audio>
+      <audio id="x7" src="assets/sfx/whoosh-short.mp3" data-start="18.400" data-duration="0.600" data-track-index="18" data-volume="0.4"></audio>
+      <audio id="x8" src="assets/sfx/whoosh-short.mp3" data-start="20.400" data-duration="0.600" data-track-index="19" data-volume="0.4"></audio>
+      <audio id="x9" src="assets/sfx/whoosh-short.mp3" data-start="26.600" data-duration="0.600" data-track-index="20" data-volume="0.4"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#v", { scale: 1.08 }, { scale: 1.0, duration: 0.60, ease: "power3.out", immediateRender: false }, 0.00);
+      tl.fromTo("#v", { scale: 1.08 }, { scale: 1.0, duration: 0.60, ease: "power3.out", immediateRender: false }, 3.00);
+      tl.to("#flash", { opacity: 0.18, duration: 0.03 }, 3.00); tl.to("#flash", { opacity: 0, duration: 0.18 }, 3.03);
+      tl.fromTo("#v", { scale: 1.08 }, { scale: 1.0, duration: 0.60, ease: "power3.out", immediateRender: false }, 6.00);
+      tl.to("#flash", { opacity: 0.18, duration: 0.03 }, 6.00); tl.to("#flash", { opacity: 0, duration: 0.18 }, 6.03);
+      tl.fromTo("#v", { scale: 1.08 }, { scale: 1.0, duration: 0.60, ease: "power3.out", immediateRender: false }, 8.00);
+      tl.to("#flash", { opacity: 0.18, duration: 0.03 }, 8.00); tl.to("#flash", { opacity: 0, duration: 0.18 }, 8.03);
+      tl.fromTo("#v", { scale: 1.08 }, { scale: 1.0, duration: 0.60, ease: "power3.out", immediateRender: false }, 10.20);
+      tl.to("#flash", { opacity: 0.18, duration: 0.03 }, 10.20); tl.to("#flash", { opacity: 0, duration: 0.18 }, 10.23);
+      tl.fromTo("#v", { scale: 1.08 }, { scale: 1.0, duration: 0.60, ease: "power3.out", immediateRender: false }, 12.20);
+      tl.to("#flash", { opacity: 0.18, duration: 0.03 }, 12.20); tl.to("#flash", { opacity: 0, duration: 0.18 }, 12.23);
+      tl.fromTo("#v", { scale: 1.08 }, { scale: 1.0, duration: 0.60, ease: "power3.out", immediateRender: false }, 14.20);
+      tl.to("#flash", { opacity: 0.18, duration: 0.03 }, 14.20); tl.to("#flash", { opacity: 0, duration: 0.18 }, 14.23);
+      tl.fromTo("#v", { scale: 1.08 }, { scale: 1.0, duration: 0.60, ease: "power3.out", immediateRender: false }, 16.20);
+      tl.to("#flash", { opacity: 0.18, duration: 0.03 }, 16.20); tl.to("#flash", { opacity: 0, duration: 0.18 }, 16.23);
+      tl.fromTo("#v", { scale: 1.08 }, { scale: 1.0, duration: 0.60, ease: "power3.out", immediateRender: false }, 18.40);
+      tl.to("#flash", { opacity: 0.18, duration: 0.03 }, 18.40); tl.to("#flash", { opacity: 0, duration: 0.18 }, 18.43);
+      tl.fromTo("#v", { scale: 1.08 }, { scale: 1.0, duration: 0.60, ease: "power3.out", immediateRender: false }, 20.40);
+      tl.to("#flash", { opacity: 0.18, duration: 0.03 }, 20.40); tl.to("#flash", { opacity: 0, duration: 0.18 }, 20.43);
+      tl.fromTo("#v", { scale: 1.08 }, { scale: 1.0, duration: 0.60, ease: "power3.out", immediateRender: false }, 22.60);
+      tl.to("#flash", { opacity: 0.18, duration: 0.03 }, 22.60); tl.to("#flash", { opacity: 0, duration: 0.18 }, 22.63);
+      tl.fromTo("#v", { scale: 1.08 }, { scale: 1.0, duration: 0.60, ease: "power3.out", immediateRender: false }, 24.60);
+      tl.to("#flash", { opacity: 0.18, duration: 0.03 }, 24.60); tl.to("#flash", { opacity: 0, duration: 0.18 }, 24.63);
+      tl.fromTo("#v", { scale: 1.08 }, { scale: 1.0, duration: 0.60, ease: "power3.out", immediateRender: false }, 26.60);
+      tl.to("#flash", { opacity: 0.18, duration: 0.03 }, 26.60); tl.to("#flash", { opacity: 0, duration: 0.18 }, 26.63);
+      tl.fromTo("#v", { scale: 1.08 }, { scale: 1.0, duration: 0.60, ease: "power3.out", immediateRender: false }, 28.80);
+      tl.to("#flash", { opacity: 0.18, duration: 0.03 }, 28.80); tl.to("#flash", { opacity: 0, duration: 0.18 }, 28.83);
+      tl.from("#hook .a", { y: 50, opacity: 0, duration: 0.4, ease: "power3.out" }, 0.15);
+      tl.from("#hook .b", { y: 70, opacity: 0, scale: 0.9, transformOrigin: "left center", duration: 0.45, ease: "back.out(2)" }, 0.45);
+      tl.to("#hook", { opacity: 0, y: -30, duration: 0.25, ease: "power2.in" }, 2.7);
+      tl.to("#logo", { opacity: 1, duration: 0.01 }, 3.05);
+      tl.from("#logo .mark", { scale: 0, rotation: -180, duration: 0.5, ease: "back.out(2)" }, 3.05);
+      tl.from("#logo .k", { opacity: 0, y: 20, duration: 0.45, ease: "power3.out" }, 3.2);
+      tl.from("#logo .n", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out" }, 3.35);
+      tl.from("#logo .s", { y: 20, opacity: 0, duration: 0.4, ease: "power3.out" }, 3.7);
+      tl.to("#logo", { opacity: 0, y: -40, duration: 0.3, ease: "power2.in" }, 5.65);
+      tl.to("#sec0", { opacity: 1, duration: 0.01 }, 6.05);
+      tl.from("#sec0 .k", { x: -60, opacity: 0, duration: 0.35, ease: "power3.out" }, 6.05);
+      tl.from("#sec0 .b", { y: 70, opacity: 0, duration: 0.4, ease: "power3.out" }, 6.15);
+      tl.from("#sec0 .bar", { scaleX: 0, transformOrigin: "left center", duration: 0.35, ease: "power3.out" }, 6.35);
+      tl.to("#sec0", { opacity: 0, x: -50, duration: 0.25, ease: "power2.in" }, 7.60);
+      tl.to("#sec1", { opacity: 1, duration: 0.01 }, 8.05);
+      tl.from("#sec1 .k", { x: -60, opacity: 0, duration: 0.35, ease: "power3.out" }, 8.05);
+      tl.from("#sec1 .b", { y: 70, opacity: 0, duration: 0.4, ease: "power3.out" }, 8.15);
+      tl.from("#sec1 .bar", { scaleX: 0, transformOrigin: "left center", duration: 0.35, ease: "power3.out" }, 8.35);
+      tl.to("#sec1", { opacity: 0, x: -50, duration: 0.25, ease: "power2.in" }, 11.80);
+      tl.to("#sec2", { opacity: 1, duration: 0.01 }, 12.25);
+      tl.from("#sec2 .k", { x: -60, opacity: 0, duration: 0.35, ease: "power3.out" }, 12.25);
+      tl.from("#sec2 .b", { y: 70, opacity: 0, duration: 0.4, ease: "power3.out" }, 12.35);
+      tl.from("#sec2 .bar", { scaleX: 0, transformOrigin: "left center", duration: 0.35, ease: "power3.out" }, 12.55);
+      tl.to("#sec2", { opacity: 0, x: -50, duration: 0.25, ease: "power2.in" }, 15.80);
+      tl.to("#sec3", { opacity: 1, duration: 0.01 }, 16.25);
+      tl.from("#sec3 .k", { x: -60, opacity: 0, duration: 0.35, ease: "power3.out" }, 16.25);
+      tl.from("#sec3 .b", { y: 70, opacity: 0, duration: 0.4, ease: "power3.out" }, 16.35);
+      tl.from("#sec3 .bar", { scaleX: 0, transformOrigin: "left center", duration: 0.35, ease: "power3.out" }, 16.55);
+      tl.to("#sec3", { opacity: 0, x: -50, duration: 0.25, ease: "power2.in" }, 18.00);
+      tl.to("#sec4", { opacity: 1, duration: 0.01 }, 18.45);
+      tl.from("#sec4 .k", { x: -60, opacity: 0, duration: 0.35, ease: "power3.out" }, 18.45);
+      tl.from("#sec4 .b", { y: 70, opacity: 0, duration: 0.4, ease: "power3.out" }, 18.55);
+      tl.from("#sec4 .bar", { scaleX: 0, transformOrigin: "left center", duration: 0.35, ease: "power3.out" }, 18.75);
+      tl.to("#sec4", { opacity: 0, x: -50, duration: 0.25, ease: "power2.in" }, 20.00);
+      tl.to("#sec5", { opacity: 1, duration: 0.01 }, 20.45);
+      tl.from("#sec5 .k", { x: -60, opacity: 0, duration: 0.35, ease: "power3.out" }, 20.45);
+      tl.from("#sec5 .b", { y: 70, opacity: 0, duration: 0.4, ease: "power3.out" }, 20.55);
+      tl.from("#sec5 .bar", { scaleX: 0, transformOrigin: "left center", duration: 0.35, ease: "power3.out" }, 20.75);
+      tl.to("#sec5", { opacity: 0, x: -50, duration: 0.25, ease: "power2.in" }, 26.20);
+      tl.to("#sec6", { opacity: 1, duration: 0.01 }, 26.65);
+      tl.from("#sec6 .k", { x: -60, opacity: 0, duration: 0.35, ease: "power3.out" }, 26.65);
+      tl.from("#sec6 .b", { y: 70, opacity: 0, duration: 0.4, ease: "power3.out" }, 26.75);
+      tl.from("#sec6 .bar", { scaleX: 0, transformOrigin: "left center", duration: 0.35, ease: "power3.out" }, 26.95);
+      tl.to("#sec6", { opacity: 0, x: -50, duration: 0.25, ease: "power2.in" }, 28.40);
+      tl.to("#endbg", { opacity: 1, duration: 0.5 }, 29.00);
+      tl.to("#end", { opacity: 1, duration: 0.01 }, 29.15);
+      tl.from("#end .mark", { scale: 0, rotation: -180, duration: 0.5, ease: "back.out(2)" }, 29.15);
+      tl.from("#end .n", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out" }, 29.30);
+      tl.from("#end .s", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 29.60);
+      tl.from("#end .l", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 29.80);
+      tl.from("#end .pill", { scale: 0.6, opacity: 0, duration: 0.45, ease: "back.out(2.5)" }, 30.10);
+      tl.to("#end .pill", { scale: 1.05, duration: 0.35, yoyo: true, repeat: 5, ease: "sine.inOut" }, 30.70);
+      tl.to("#root", { opacity: 1, duration: 0.01 }, 34.95);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
