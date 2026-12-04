@@ -7,3 +7,6 @@ assets/edit_full.mp4
 .hyperframes/
 raw.mp4
 *.log
+.*.hf-transaction-*/
+work-*/
+render.log
