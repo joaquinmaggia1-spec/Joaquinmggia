@@ -46,7 +46,7 @@ h=f'''<!doctype html>
       #hud .c3 {{ left: 70px; top: 1610px; border-left-width: 5px; border-bottom-width: 5px; }}
       #hud .c4 {{ right: 70px; top: 1610px; border-right-width: 5px; border-bottom-width: 5px; }}
       #logo {{ position: absolute; left: 0; width: 1080px; top: 860px; z-index: 30; display: flex; flex-direction: column; align-items: center; opacity: 0; }}
-      #logo .k {{ font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 30px; letter-spacing: .4em; color: #fff; margin: 26px 0 12px; text-shadow: 0 4px 20px rgba(0,0,0,.7); }}
+      #logo .k {{ font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 30px; letter-spacing: .4em; color: #fff; margin: 0 0 12px; text-shadow: 0 4px 20px rgba(0,0,0,.7); }}
       #logo .n {{ font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 170px; line-height: .9; color: #fff; letter-spacing: -.02em; text-shadow: 0 8px 40px rgba(0,0,0,.6); }}
       #logo .n span {{ color: var(--sol); }}
       #logo .s {{ font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 32px; color: #fff; margin-top: 18px; letter-spacing: .08em; text-shadow: 0 4px 20px rgba(0,0,0,.8); }}
@@ -56,7 +56,7 @@ h=f'''<!doctype html>
       .sec .bar {{ width: 110px; height: 10px; background: var(--sol); border-radius: 6px; margin-top: 22px; }}
       #endbg {{ position: absolute; inset: 0; z-index: 35; background: rgba(31,76,255,.88); opacity: 0; }}
       #end {{ position: absolute; left: 170px; width: 740px; top: 560px; z-index: 36; text-align: center; opacity: 0; display: flex; flex-direction: column; align-items: center; }}
-      #end .n {{ font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 170px; letter-spacing: -.02em; line-height: .95; color: #fff; margin-top: 34px; }}
+      #end .n {{ font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 170px; letter-spacing: -.02em; line-height: .95; color: #fff; }}
       #end .n span {{ color: var(--sol); }}
       #end .s {{ font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 32px; color: #fff; margin-top: 20px; letter-spacing: .06em; }}
       #end .l {{ font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 32px; color: rgba(255,255,255,.85); margin-top: 40px; line-height: 1.5; }}
@@ -69,12 +69,12 @@ h=f'''<!doctype html>
       <div id="grad"></div>
       <div id="hud" data-layout-ignore data-layout-allow-safe-zone><div class="c c1"></div><div class="c c2"></div><div class="c c3"></div><div class="c c4"></div><div class="tl"><div class="dot"></div>REC</div><div class="tr">4K · 60 FPS</div><div class="bl">ALT 118 M · CENIT</div></div>
       <div id="hook"><span class="a">TU MUNDO,</span><span class="b">DESDE ARRIBA</span></div>
-      <div id="logo"><div class="mark"></div><div class="k">PRESENTAMOS</div><div class="n">CENIT</div><div class="s">SERVICIOS DE DRON</div></div>
+      <div id="logo"><div class="k">PRESENTAMOS</div><div class="n">CENIT</div><div class="s">SERVICIOS DE DRON</div></div>
 '''
 for i,(a,b,k,big,sz) in enumerate(SEC):
     h+=f'      <div class="sec" id="sec{i}"><div class="k">{k}</div><div class="b" style="font-size:{sz}px">{big}</div><div class="bar"></div></div>\n'
 h+='''      <div id="endbg"></div>
-      <div id="end"><div class="mark"></div><div class="n">CENIT</div><div class="s">SERVICIOS DE DRON</div><div class="l">Eventos, contenido e industria</div><div class="pill">PEDÍ TU PRESUPUESTO POR DM</div></div>
+      <div id="end"><div class="n">CENIT</div><div class="s">SERVICIOS DE DRON</div><div class="l">Eventos, contenido e industria</div><div class="pill">PEDÍ TU PRESUPUESTO POR DM</div></div>
       <div id="flash"></div>
 '''
 A=[('music','assets/musica.mp3',0,END,0.9)]
@@ -96,7 +96,6 @@ h+='''      tl.from("#hud", { opacity: 0, duration: 0.4 }, 0.1);
       tl.from("#hook .b", { y: 70, opacity: 0, scale: 0.9, transformOrigin: "left center", duration: 0.45, ease: "back.out(2)" }, 0.45);
       tl.to("#hook", { opacity: 0, y: -30, duration: 0.25, ease: "power2.in" }, 2.7);
       tl.to("#logo", { opacity: 1, duration: 0.01 }, 3.05);
-      tl.from("#logo .mark", { scale: 0, rotation: -180, duration: 0.5, ease: "back.out(2)" }, 3.05);
       tl.from("#logo .k", { opacity: 0, y: 20, duration: 0.45, ease: "power3.out" }, 3.2);
       tl.from("#logo .n", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out" }, 3.35);
       tl.from("#logo .s", { y: 20, opacity: 0, duration: 0.4, ease: "power3.out" }, 3.7);
@@ -113,7 +112,6 @@ L=cuts[-1]
 h+=f'''      tl.to("#hud", {{ opacity: 0, duration: 0.3 }}, {L+0.1:.2f});
       tl.to("#endbg", {{ opacity: 1, duration: 0.5 }}, {L+0.2:.2f});
       tl.to("#end", {{ opacity: 1, duration: 0.01 }}, {L+0.35:.2f});
-      tl.from("#end .mark", {{ scale: 0, rotation: -180, duration: 0.5, ease: "back.out(2)" }}, {L+0.35:.2f});
       tl.from("#end .n", {{ y: 60, opacity: 0, duration: 0.5, ease: "power3.out" }}, {L+0.5:.2f});
       tl.from("#end .s", {{ y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }}, {L+0.8:.2f});
       tl.from("#end .l", {{ y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }}, {L+1.0:.2f});
