@@ -1,28 +1,29 @@
-# Dron Cenit · Video de presentación
+# CENIT · Video de presentación
 
 ## Copy dinámico
 
 🚁 Tu mundo, desde arriba.
 
-Somos Dron Cenit 👋 Fotografía y video aéreo para que tu lugar, tu evento o tu marca se vean como nunca 📸🎥
+Somos CENIT 👋 Servicios de dron para eventos, contenido e industria 📸🎥
 
 ¿Qué hacemos? 👇
-🏞️ Turismo y paisajes
-🎉 Cobertura de eventos
-🏭 Empresas y lanzamientos
-🇦🇷 Actos y desfiles
-⚡ Vuelos FPV inmersivos
-🎯 Tomas cenitales: el punto más alto, la mejor vista
+⚡ 01 · Vuelos FPV inmersivos
+🏞️ 02 · Turismo y paisajes
+📷 03 · Fotografía aérea
+🎉 04 · Cobertura de eventos
+🏭 05 · Contenido para empresas
+🇦🇷 06 · Actos y desfiles
+🎯 07 · Tomas cenitales: el punto más alto, la mejor vista
 
 📩 Pedí tu presupuesto por DM
 🔔 Seguinos para ver nuestros próximos vuelos
 
-#Dron #FotografiaAerea #VideoAereo #FPV #DronCenit #Eventos #Turismo #Cordoba
+#Dron #FotografiaAerea #VideoAereo #FPV #Cenit #Eventos #Turismo #Industria
 
 ## Copy corto
 
 🚁 Tu mundo, desde arriba.
-Somos Dron Cenit: foto y video aéreo para eventos, turismo, empresas y actos.
+Somos CENIT: servicios de dron para eventos, contenido e industria.
 📩 Pedí tu presupuesto por DM
 
-#Dron #FotografiaAerea #FPV #DronCenit
+#Dron #FotografiaAerea #FPV #Cenit
