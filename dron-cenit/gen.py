@@ -77,9 +77,9 @@ h+='''      <div id="endbg"></div>
       <div id="end"><div class="n">CENIT</div><div class="s">SERVICIOS DE DRON</div><div class="l">Eventos, contenido e industria</div><div class="pill">PEDÍ TU PRESUPUESTO POR DM</div></div>
       <div id="flash"></div>
 '''
-A=[('music','assets/musica.mp3',0,END,0.9)]
+A=[('voz','assets/voz.mp3',0,END,1),('music','assets/musica_duck.mp3',0,END,0.38)]
 sfx=[(0.0,'impact-bass-1',0.5),(3.0,'whoosh',0.5),(LAST,'impact-bass-1',0.55)]
-for a,_,_,_,_ in SEC: sfx.append((a-0.05,'whoosh-short',0.4))
+for a,_,_,_,_ in SEC: sfx.append((a-0.05,'whoosh-short',0.3))
 dur={'impact-bass-1':1.5,'whoosh-short':0.6,'pop':0.4,'whoosh':0.57}
 for i,(t,n,v) in enumerate(sfx): A.append((f'x{i}',f'assets/sfx/{n}.mp3',max(0,t),dur[n],v))
 for i,(id_,src,s,d,v) in enumerate(A):

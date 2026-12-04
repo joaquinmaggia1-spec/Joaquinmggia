@@ -10,3 +10,5 @@ raw.mp4
 .*.hf-transaction-*/
 work-*/
 render.log
+assets/voz.wav
+assets/voz_placed.wav

@@ -1,0 +1,332 @@
+[
+  {
+    "id": "w0",
+    "text": "¿Alguna",
+    "start": 0,
+    "end": 0.48
+  },
+  {
+    "id": "w1",
+    "text": "vez",
+    "start": 0.48,
+    "end": 0.64
+  },
+  {
+    "id": "w2",
+    "text": "viste",
+    "start": 0.8,
+    "end": 1.2
+  },
+  {
+    "id": "w3",
+    "text": "tu",
+    "start": 1.2,
+    "end": 1.44
+  },
+  {
+    "id": "w4",
+    "text": "mundo",
+    "start": 1.44,
+    "end": 1.68
+  },
+  {
+    "id": "w5",
+    "text": "desde",
+    "start": 2.16,
+    "end": 2.4
+  },
+  {
+    "id": "w6",
+    "text": "arriba?",
+    "start": 2.56,
+    "end": 3.44
+  },
+  {
+    "id": "w7",
+    "text": "Somos",
+    "start": 3.44,
+    "end": 3.92
+  },
+  {
+    "id": "w8",
+    "text": "Zenit,",
+    "start": 3.92,
+    "end": 4.88
+  },
+  {
+    "id": "w9",
+    "text": "servicios",
+    "start": 4.88,
+    "end": 5.44
+  },
+  {
+    "id": "w10",
+    "text": "de",
+    "start": 5.44,
+    "end": 5.6
+  },
+  {
+    "id": "w11",
+    "text": "drone.",
+    "start": 5.6,
+    "end": 6
+  },
+  {
+    "id": "w12",
+    "text": "Vuelos",
+    "start": 6.24,
+    "end": 6.8
+  },
+  {
+    "id": "w13",
+    "text": "FPV",
+    "start": 6.8,
+    "end": 7.6
+  },
+  {
+    "id": "w14",
+    "text": "inmersivos.",
+    "start": 7.76,
+    "end": 8.88
+  },
+  {
+    "id": "w15",
+    "text": "Paisajes",
+    "start": 8.88,
+    "end": 9.52
+  },
+  {
+    "id": "w16",
+    "text": "y",
+    "start": 9.52,
+    "end": 9.68
+  },
+  {
+    "id": "w17",
+    "text": "turismo",
+    "start": 9.68,
+    "end": 10.16
+  },
+  {
+    "id": "w18",
+    "text": "que",
+    "start": 10.16,
+    "end": 10.4
+  },
+  {
+    "id": "w19",
+    "text": "enamoran.",
+    "start": 10.4,
+    "end": 11.28
+  },
+  {
+    "id": "w20",
+    "text": "Fotografía",
+    "start": 11.28,
+    "end": 12.08
+  },
+  {
+    "id": "w21",
+    "text": "aérea,",
+    "start": 12.08,
+    "end": 12.8
+  },
+  {
+    "id": "w22",
+    "text": "en",
+    "start": 12.8,
+    "end": 13.04
+  },
+  {
+    "id": "w23",
+    "text": "alta",
+    "start": 13.04,
+    "end": 13.36
+  },
+  {
+    "id": "w24",
+    "text": "calidad.",
+    "start": 13.36,
+    "end": 14.08
+  },
+  {
+    "id": "w25",
+    "text": "Eventos,",
+    "start": 14.08,
+    "end": 14.72
+  },
+  {
+    "id": "w26",
+    "text": "contenido",
+    "start": 14.96,
+    "end": 15.6
+  },
+  {
+    "id": "w27",
+    "text": "para",
+    "start": 15.6,
+    "end": 15.84
+  },
+  {
+    "id": "w28",
+    "text": "empresas.",
+    "start": 15.84,
+    "end": 16.56
+  },
+  {
+    "id": "w29",
+    "text": "Actos",
+    "start": 16.56,
+    "end": 17.04
+  },
+  {
+    "id": "w30",
+    "text": "y",
+    "start": 17.04,
+    "end": 17.2
+  },
+  {
+    "id": "w31",
+    "text": "desfiles.",
+    "start": 17.2,
+    "end": 17.84
+  },
+  {
+    "id": "w32",
+    "text": "Capturamos",
+    "start": 18,
+    "end": 18.8
+  },
+  {
+    "id": "w33",
+    "text": "cada",
+    "start": 18.8,
+    "end": 19.12
+  },
+  {
+    "id": "w34",
+    "text": "momento",
+    "start": 19.12,
+    "end": 19.44
+  },
+  {
+    "id": "w35",
+    "text": "desde",
+    "start": 19.68,
+    "end": 19.92
+  },
+  {
+    "id": "w36",
+    "text": "el",
+    "start": 19.92,
+    "end": 20.08
+  },
+  {
+    "id": "w37",
+    "text": "mejor",
+    "start": 20.08,
+    "end": 20.32
+  },
+  {
+    "id": "w38",
+    "text": "ángulo.",
+    "start": 20.48,
+    "end": 21.12
+  },
+  {
+    "id": "w39",
+    "text": "Desde",
+    "start": 21.12,
+    "end": 21.44
+  },
+  {
+    "id": "w40",
+    "text": "el",
+    "start": 21.44,
+    "end": 21.68
+  },
+  {
+    "id": "w41",
+    "text": "punto",
+    "start": 21.68,
+    "end": 22.08
+  },
+  {
+    "id": "w42",
+    "text": "más",
+    "start": 22.08,
+    "end": 22.4
+  },
+  {
+    "id": "w43",
+    "text": "alto.",
+    "start": 22.4,
+    "end": 23.04
+  },
+  {
+    "id": "w44",
+    "text": "Zenit.",
+    "start": 23.04,
+    "end": 24
+  },
+  {
+    "id": "w45",
+    "text": "Eventos,",
+    "start": 24,
+    "end": 24.56
+  },
+  {
+    "id": "w46",
+    "text": "contenido",
+    "start": 24.72,
+    "end": 25.36
+  },
+  {
+    "id": "w47",
+    "text": "e",
+    "start": 25.36,
+    "end": 25.6
+  },
+  {
+    "id": "w48",
+    "text": "industria.",
+    "start": 25.6,
+    "end": 26.32
+  },
+  {
+    "id": "w49",
+    "text": "Pedí",
+    "start": 26.32,
+    "end": 26.72
+  },
+  {
+    "id": "w50",
+    "text": "tu",
+    "start": 26.72,
+    "end": 26.88
+  },
+  {
+    "id": "w51",
+    "text": "presupuesto",
+    "start": 26.88,
+    "end": 27.52
+  },
+  {
+    "id": "w52",
+    "text": "por",
+    "start": 27.52,
+    "end": 27.68
+  },
+  {
+    "id": "w53",
+    "text": "mensaje",
+    "start": 27.68,
+    "end": 28.16
+  },
+  {
+    "id": "w54",
+    "text": "directo.",
+    "start": 28.16,
+    "end": 28.72
+  }
+]
