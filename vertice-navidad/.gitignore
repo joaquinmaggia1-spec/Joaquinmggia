@@ -1,0 +1,6 @@
+musica/
+.hyperframes/
+.*.hf-transaction-*/
+work-*/
+raw.mp4
+render.log
