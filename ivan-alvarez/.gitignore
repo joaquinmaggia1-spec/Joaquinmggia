@@ -6,3 +6,6 @@ raw.mp4
 work-*/
 render.log
 prox/*.mp4
+prox/tm_*/
+prox/tr*/
+*.wav
