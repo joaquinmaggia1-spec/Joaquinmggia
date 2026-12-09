@@ -141,29 +141,13 @@ Nati le enseña el giro a Fer. Mirá cómo le fue 👀
 
 # Reel 4 · Cómo empezó Nati
 
-## Copy dinámico
+## Copy
 
-🥏 Nati no quería ir a su primera clase. Literal 😅
+Nati no quería ir a su primera clase 😅
+Hoy lanza disco 🥏
 
-Todo arrancó en un cumple de 15 🎉
-Los entrenadores de atletismo la conocían del vóley, la invitaron a probar… y fue con su papá y los más chiquitos.
-
-¿Lo que pasó? Le salió natural desde el primer día 💥
-
-Y hoy, cuando le preguntan si es buena, dice:
-"Todavía no lo sé. Hay un montón de cosas para mejorar" 🙌
-Su entrenador tiene mucha fe. Ella también 💪
-
-¿Y vos? ¿Cómo empezaste en tu deporte? Contanos 👇
+¿Cómo empezaste vos en tu deporte? 👇
 
 📌 Parte 4 de la serie con Nati
-🔜 Parte 5: la cabeza también lanza
 
-#Atletismo #LanzamientoDeDisco #Historias #Deporte #Atleta #Cordoba
-
-## Copy corto
-
-Fue a un cumple de 15, la invitaron a una clase y no quería ir 😅
-Hoy lanza disco y todo le salió natural 🥏
-¿Cómo empezaste vos en tu deporte? 👇
-📌 Parte 4 de la serie
+#Atletismo #LanzamientoDeDisco #Cordoba
