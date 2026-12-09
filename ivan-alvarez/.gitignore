@@ -1,0 +1,8 @@
+fuente/
+*edit*.mp4
+raw.mp4
+.hyperframes/
+.*.hf-transaction-*/
+work-*/
+render.log
+prox/*.mp4
