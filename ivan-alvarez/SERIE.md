@@ -14,14 +14,12 @@ Material: 4 videos, unos 17 minutos en total (IMG_7469 11:29, IMG_7471 3:50, IMG
 
 ## Copy · Reel 1 · ¿Hay que desayunar?
 
-Iván juega Prefederal, trabaja todo el día… y no desayuna 🏀☕
-
-¿Está mal? Depende.
-No hay una regla que sirva para todos: depende de tu rutina, tu entrenamiento y tu momento 🙌
+Iván juega Prefederal y no desayuna 🏀☕
+¿Está mal? Depende de cada uno.
 
 ¿Vos desayunás antes de entrenar? 👇
 
-#Basquet #NutricionDeportiva #Desayuno #Deportistas #Prefederal
+#Basquet #NutricionDeportiva #Desayuno
 
 ## Copy · Reel 2 · Trabajo + Prefederal
 
