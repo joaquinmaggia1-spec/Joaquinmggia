@@ -1,0 +1,60 @@
+<template>
+  <style>
+  :root{--paper:#F5F0E8;--paper2:#EDE7D9;--paper3:#E4DDD0;--ink:#1E1A17;--bordo:#6B1A3A;--olive:#8A9B4A;--oliveL:#A3B55E;}
+  #root{position:absolute;inset:0;overflow:hidden;background:var(--paper);color:var(--ink);font-family:'League Gothic',sans-serif;}
+  .abs{position:absolute;}
+  .cam,.boil{position:absolute;inset:0;}
+  .disp{font-family:'League Gothic',sans-serif;line-height:.88;text-transform:uppercase;white-space:nowrap;}
+  .serif{font-family:'EB Garamond',serif;font-style:italic;}
+  .mono{font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.08em;}
+  .news{position:absolute;inset:0;background-image:repeating-linear-gradient(180deg,rgba(30,26,23,.06) 0 6px,transparent 6px 14px);}
+  .ht{background-image:radial-gradient(circle,var(--htc,var(--ink)) 0 42%,transparent 46%);background-size:var(--hts,12px) var(--hts,12px);}
+  .st{filter:drop-shadow(0 14px 18px rgba(30,26,23,.35));}
+  img{display:block;}
+  .w{display:inline-block;}
+
+  #s3-band{left:-50px;top:620px;width:1180px;height:900px;clip-path:polygon(0.0% 0.78%,3.8% 2.06%,7.7% 2.05%,11.5% 2.55%,15.4% 0.56%,19.2% 0.69%,23.1% 0.44%,26.9% 0.68%,30.8% 2.20%,34.6% 0.39%,38.5% 1.59%,42.3% 0.64%,46.2% 0.88%,50.0% 1.29%,53.8% 2.51%,57.7% 1.83%,61.5% 0.04%,65.4% 0.83%,69.2% 0.44%,73.1% 2.61%,76.9% 2.43%,80.8% 2.42%,84.6% 2.48%,88.5% 2.23%,92.3% 2.85%,96.2% 2.38%,100.0% 0.77%,100.0% 97.45%,96.2% 98.54%,92.3% 97.73%,88.5% 98.31%,84.6% 98.71%,80.8% 98.91%,76.9% 98.71%,73.1% 99.06%,69.2% 99.65%,65.4% 97.54%,61.5% 97.61%,57.7% 97.04%,53.8% 97.93%,50.0% 98.34%,46.2% 97.75%,42.3% 99.60%,38.5% 97.97%,34.6% 98.67%,30.8% 99.47%,26.9% 99.39%,23.1% 98.43%,19.2% 99.24%,15.4% 98.62%,11.5% 98.18%,7.7% 98.81%,3.8% 99.61%,0.0% 98.53%);overflow:hidden;}
+  #s3-band img{width:1180px;height:900px;object-fit:cover;}
+  #s3-strip{left:90px;top:280px;width:900px;height:330px;background:var(--paper);clip-path:polygon(0.0% 2.09%,3.8% 3.23%,7.7% 3.84%,11.5% 1.16%,15.4% 3.06%,19.2% 2.82%,23.1% 2.65%,26.9% 0.44%,30.8% 0.11%,34.6% 1.54%,38.5% 2.99%,42.3% 1.01%,46.2% 2.01%,50.0% 1.27%,53.8% 3.39%,57.7% 3.78%,61.5% 1.61%,65.4% 3.99%,69.2% 0.25%,73.1% 3.25%,76.9% 3.50%,80.8% 0.60%,84.6% 2.82%,88.5% 2.24%,92.3% 3.82%,96.2% 0.84%,100.0% 2.16%,100.0% 96.47%,96.2% 97.44%,92.3% 98.76%,88.5% 99.67%,84.6% 96.24%,80.8% 98.10%,76.9% 96.01%,73.1% 99.43%,69.2% 96.75%,65.4% 96.75%,61.5% 96.32%,57.7% 99.93%,53.8% 98.51%,50.0% 99.79%,46.2% 96.99%,42.3% 98.58%,38.5% 96.16%,34.6% 98.50%,30.8% 96.90%,26.9% 96.53%,23.1% 99.04%,19.2% 97.77%,15.4% 96.17%,11.5% 97.89%,7.7% 98.56%,3.8% 98.93%,0.0% 96.85%);}
+  #s3-t1{left:140px;top:300px;font-size:130px;}
+  #s3-t2{left:140px;top:420px;font-size:130px;color:var(--bordo);}
+  .s3-m{position:absolute;}
+  #s3-m1{left:-40px;top:1160px;width:440px;} #s3-m3{left:330px;top:1080px;width:420px;} #s3-m2{left:720px;top:1130px;width:380px;}
+
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <div class="cam" id="s3-cam">
+      <div class="boil" id="s3-boil">
+        <div class="news"></div>
+        <div id="s3-band" class="abs st"><img id="s3-img" src="assets/img/crowd_ht.jpg"></div>
+        <div id="s3-strip" class="abs st"></div>
+        <div id="s3-t1" class="abs disp"><span class="w">todas</span> <span class="w">las</span> <span class="w">marcas</span></div>
+        <div id="s3-t2" class="abs disp"><span class="w">quieren</span> <span class="w">su</span> <span class="w">atención.</span></div>
+        <img id="s3-m1" class="s3-m st" src="assets/img/man1_cut.png">
+        <img id="s3-m3" class="s3-m st" src="assets/img/man3_cut.png">
+        <img id="s3-m2" class="s3-m st" src="assets/img/man2_cut.png">
+      </div>
+    </div>
+  </div>
+  <script>
+    var tl = gsap.timeline({ paused: true });
+
+    function slam(sel,t,rot){ tl.fromTo(sel,{scale:1.7,opacity:0,rotation:(rot||0)-9},{scale:1,opacity:1,rotation:rot||0,duration:.2,ease:"steps(3)"},t); }
+    function pop(sel,t,gap){ tl.fromTo(sel,{scale:0,opacity:0},{scale:1,opacity:1,duration:.2,ease:"steps(3)",stagger:gap||0},t); }
+    function words(sel,t,gap){ tl.fromTo(sel,{opacity:0,y:50},{opacity:1,y:0,duration:.13,ease:"steps(2)",stagger:gap||.1},t); }
+    function shake(sel,t,amp){ var o=[[1,-1],[-1,1],[1,1],[-1,-1],[.5,-.5],[0,0]]; o.forEach(function(p,i){ tl.set(sel,{x:p[0]*(amp||14),y:p[1]*(amp||14)},t+i/30); }); }
+    function boil(sel,start,end,amp){ var s=9301; function r(){ s=(s*16807)%2147483647; return s/2147483647; }
+      for(var t=start;t<end;t+=2/15){ tl.set(sel,{rotation:(r()-.5)*2*amp},t); } }
+
+    boil("#s3-boil",0,3.5,.3);
+
+    tl.fromTo("#s3-img",{scale:1},{scale:1.12,duration:3.5,ease:"none"},0);
+    tl.fromTo("#s3-band",{x:1200},{x:0,duration:.3,ease:"steps(5)"},0);
+    tl.fromTo("#s3-strip",{x:-1200},{x:0,duration:.3,ease:"steps(5)"},.1);
+    words("#s3-t1 .w",.35,.1); words("#s3-t2 .w",.8,.1);
+    tl.fromTo(".s3-m",{y:900,rotation:-6},{y:0,rotation:0,duration:.27,ease:"steps(4)",stagger:.25},1.2);
+    tl.to("#s3-cam",{x:-1200,duration:.3,ease:"power3.in"},3.2);
+
+    window.__timelines["s3"] = tl;
+  </script>
+</template>

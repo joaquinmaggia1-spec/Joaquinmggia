@@ -1,0 +1,56 @@
+<template>
+  <style>
+  :root{--paper:#F5F0E8;--paper2:#EDE7D9;--paper3:#E4DDD0;--ink:#1E1A17;--bordo:#6B1A3A;--olive:#8A9B4A;--oliveL:#A3B55E;}
+  #root{position:absolute;inset:0;overflow:hidden;background:var(--paper);color:var(--ink);font-family:'League Gothic',sans-serif;}
+  .abs{position:absolute;}
+  .cam,.boil{position:absolute;inset:0;}
+  .disp{font-family:'League Gothic',sans-serif;line-height:.88;text-transform:uppercase;white-space:nowrap;}
+  .serif{font-family:'EB Garamond',serif;font-style:italic;}
+  .mono{font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.08em;}
+  .news{position:absolute;inset:0;background-image:repeating-linear-gradient(180deg,rgba(30,26,23,.06) 0 6px,transparent 6px 14px);}
+  .ht{background-image:radial-gradient(circle,var(--htc,var(--ink)) 0 42%,transparent 46%);background-size:var(--hts,12px) var(--hts,12px);}
+  .st{filter:drop-shadow(0 14px 18px rgba(30,26,23,.35));}
+  img{display:block;}
+  .w{display:inline-block;}
+
+  #s12-bg{left:-60px;top:1060px;width:1200px;height:980px;opacity:.28;mix-blend-mode:multiply;}
+  #s12-bg img{width:1200px;height:980px;object-fit:cover;}
+  #s12-logo{left:100px;top:420px;width:880px;text-align:center;font-size:300px;color:var(--paper);}
+  #s12-sub{left:100px;top:700px;width:880px;text-align:center;font-size:76px;color:var(--oliveL);}
+  #s12-strip{left:120px;top:870px;width:840px;height:180px;background:var(--paper);clip-path:polygon(0.0% 3.54%,3.8% 3.17%,7.7% 3.91%,11.5% 2.69%,15.4% 5.84%,19.2% 1.12%,23.1% 3.15%,26.9% 5.34%,30.8% 4.24%,34.6% 6.34%,38.5% 2.02%,42.3% 2.51%,46.2% 2.13%,50.0% 0.93%,53.8% 0.53%,57.7% 3.60%,61.5% 2.09%,65.4% 4.06%,69.2% 6.73%,73.1% 6.96%,76.9% 5.45%,80.8% 2.32%,84.6% 2.69%,88.5% 6.29%,92.3% 1.64%,96.2% 5.77%,100.0% 1.72%,100.0% 96.86%,96.2% 96.10%,92.3% 93.28%,88.5% 94.88%,84.6% 94.12%,80.8% 97.55%,76.9% 97.55%,73.1% 93.91%,69.2% 95.90%,65.4% 94.96%,61.5% 99.31%,57.7% 99.57%,53.8% 97.01%,50.0% 97.85%,46.2% 98.14%,42.3% 94.29%,38.5% 93.56%,34.6% 98.43%,30.8% 99.30%,26.9% 98.68%,23.1% 98.71%,19.2% 94.93%,15.4% 97.33%,11.5% 93.15%,7.7% 99.87%,3.8% 96.25%,0.0% 99.07%);}
+  #s12-claim{left:150px;top:902px;width:780px;text-align:center;font-size:118px;}
+  #s12-cta{left:120px;top:1130px;width:840px;text-align:center;font-size:34px;color:var(--paper);}
+
+  </style>
+  <div id="root" data-composition-id="s12" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap style="background:#6B1A3A">
+    <div class="cam" id="s12-cam">
+      <div class="boil" id="s12-boil">
+        <div id="s12-bg" class="abs"><img src="assets/img/crowd_ht.jpg"></div>
+        <div id="s12-logo" class="abs disp">Vértice</div>
+        <div id="s12-sub" class="abs serif">Studio Creativo</div>
+        <div id="s12-cw" class="abs" style="left:0;top:0;width:1080px;height:1920px;"><div id="s12-strip" class="abs st"></div><div id="s12-claim" class="abs disp">Pauta que se nota.</div></div>
+        <div id="s12-cta" class="abs mono">Escribinos y hablemos de tu marca</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    var tl = gsap.timeline({ paused: true });
+
+    function slam(sel,t,rot){ tl.fromTo(sel,{scale:1.7,opacity:0,rotation:(rot||0)-9},{scale:1,opacity:1,rotation:rot||0,duration:.2,ease:"steps(3)"},t); }
+    function pop(sel,t,gap){ tl.fromTo(sel,{scale:0,opacity:0},{scale:1,opacity:1,duration:.2,ease:"steps(3)",stagger:gap||0},t); }
+    function words(sel,t,gap){ tl.fromTo(sel,{opacity:0,y:50},{opacity:1,y:0,duration:.13,ease:"steps(2)",stagger:gap||.1},t); }
+    function shake(sel,t,amp){ var o=[[1,-1],[-1,1],[1,1],[-1,-1],[.5,-.5],[0,0]]; o.forEach(function(p,i){ tl.set(sel,{x:p[0]*(amp||14),y:p[1]*(amp||14)},t+i/30); }); }
+    function boil(sel,start,end,amp){ var s=9301; function r(){ s=(s*16807)%2147483647; return s/2147483647; }
+      for(var t=start;t<end;t+=2/15){ tl.set(sel,{rotation:(r()-.5)*2*amp},t); } }
+
+    boil("#s12-boil",0,4.5,.3);
+
+    tl.fromTo("#s12-logo",{scale:1.3,opacity:0},{scale:1,opacity:1,duration:.27,ease:"steps(4)"},0);
+    tl.fromTo("#s12-sub",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.2,ease:"steps(3)"},.45);
+    slam("#s12-cw",.9,-2); shake("#s12-cam",1.0,10);
+    tl.fromTo("#s12-cta",{opacity:0},{opacity:1,duration:.2,ease:"steps(3)"},1.5);
+    tl.fromTo("#s12-bg",{y:0},{y:-80,duration:4.5,ease:"none"},0);
+
+    window.__timelines["s12"] = tl;
+  </script>
+</template>

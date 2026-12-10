@@ -1,0 +1,61 @@
+<template>
+  <style>
+  :root{--paper:#F5F0E8;--paper2:#EDE7D9;--paper3:#E4DDD0;--ink:#1E1A17;--bordo:#6B1A3A;--olive:#8A9B4A;--oliveL:#A3B55E;}
+  #root{position:absolute;inset:0;overflow:hidden;background:var(--paper);color:var(--ink);font-family:'League Gothic',sans-serif;}
+  .abs{position:absolute;}
+  .cam,.boil{position:absolute;inset:0;}
+  .disp{font-family:'League Gothic',sans-serif;line-height:.88;text-transform:uppercase;white-space:nowrap;}
+  .serif{font-family:'EB Garamond',serif;font-style:italic;}
+  .mono{font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.08em;}
+  .news{position:absolute;inset:0;background-image:repeating-linear-gradient(180deg,rgba(30,26,23,.06) 0 6px,transparent 6px 14px);}
+  .ht{background-image:radial-gradient(circle,var(--htc,var(--ink)) 0 42%,transparent 46%);background-size:var(--hts,12px) var(--hts,12px);}
+  .st{filter:drop-shadow(0 14px 18px rgba(30,26,23,.35));}
+  img{display:block;}
+  .w{display:inline-block;}
+
+  #s7-mega{left:-140px;top:1000px;width:720px;transform-origin:20% 80%;}
+  .s7-tag{position:absolute;background:var(--ink);color:var(--paper);padding:18px 34px 20px;}
+  .s7-tag .disp{font-size:130px;}
+  .s7-tag .mono{font-size:30px;color:var(--oliveL);margin-top:8px;}
+  #s7-g1{left:150px;top:560px;} #s7-g2{left:260px;top:790px;background:var(--bordo);}
+  #s7-t1{left:140px;top:290px;font-size:120px;}
+  #s7-t1 span.b{color:var(--bordo);}
+  .s7-wave{position:absolute;left:430px;top:820px;width:420px;height:420px;border-radius:50%;border:12px solid var(--bordo);clip-path:polygon(50% 50%,100% 0,100% 100%);}
+
+  </style>
+  <div id="root" data-composition-id="s7" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <div class="cam" id="s7-cam">
+      <div class="boil" id="s7-boil">
+        <div class="news"></div>
+        <div id="s7-t1" class="abs disp"><span class="w">tu</span> <span class="w">mensaje,</span><br><span class="w b">amplificado.</span></div>
+        <div class="s7-wave" id="s7-w1"></div><div class="s7-wave" id="s7-w2" style="transform:scale(1.5)"></div>
+        <img id="s7-mega" class="abs st" src="assets/img/megaphone_sil.png">
+        <div id="s7-g1" class="s7-tag st"><div class="disp">Meta Ads</div><div class="mono">Facebook · Instagram</div></div>
+        <div id="s7-g2" class="s7-tag st"><div class="disp">Google Ads</div><div class="mono">Búsqueda · Performance Max</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    var tl = gsap.timeline({ paused: true });
+
+    function slam(sel,t,rot){ tl.fromTo(sel,{scale:1.7,opacity:0,rotation:(rot||0)-9},{scale:1,opacity:1,rotation:rot||0,duration:.2,ease:"steps(3)"},t); }
+    function pop(sel,t,gap){ tl.fromTo(sel,{scale:0,opacity:0},{scale:1,opacity:1,duration:.2,ease:"steps(3)",stagger:gap||0},t); }
+    function words(sel,t,gap){ tl.fromTo(sel,{opacity:0,y:50},{opacity:1,y:0,duration:.13,ease:"steps(2)",stagger:gap||.1},t); }
+    function shake(sel,t,amp){ var o=[[1,-1],[-1,1],[1,1],[-1,-1],[.5,-.5],[0,0]]; o.forEach(function(p,i){ tl.set(sel,{x:p[0]*(amp||14),y:p[1]*(amp||14)},t+i/30); }); }
+    function boil(sel,start,end,amp){ var s=9301; function r(){ s=(s*16807)%2147483647; return s/2147483647; }
+      for(var t=start;t<end;t+=2/15){ tl.set(sel,{rotation:(r()-.5)*2*amp},t); } }
+
+    boil("#s7-boil",0,4.0,.3);
+
+    tl.fromTo("#s7-mega",{x:-900,rotation:20},{x:0,rotation:-6,duration:.3,ease:"steps(5)"},0);
+    words("#s7-t1 .w",.25,.12);
+    tl.fromTo(".s7-wave",{opacity:0,scale:.4},{opacity:1,scale:1.2,duration:.4,ease:"steps(6)",stagger:.15,repeat:3},.6);
+    tl.fromTo("#s7-g1",{x:-200,y:500,scale:.2,rotation:-30,opacity:0},{x:0,y:0,scale:1,rotation:-4,opacity:1,duration:.27,ease:"steps(4)"},1.0);
+    tl.fromTo("#s7-g2",{x:-300,y:300,scale:.2,rotation:-30,opacity:0},{x:0,y:0,scale:1,rotation:3,opacity:1,duration:.27,ease:"steps(4)"},1.7);
+    shake("#s7-cam",1.05,10); shake("#s7-cam",1.75,10);
+    tl.to("#s7-mega",{rotation:-2,duration:2,ease:"steps(10)"},1.0);
+    tl.to("#s7-cam",{y:-1920,duration:.3,ease:"power3.in"},3.7);
+
+    window.__timelines["s7"] = tl;
+  </script>
+</template>

@@ -1,0 +1,70 @@
+<template>
+  <style>
+  :root{--paper:#F5F0E8;--paper2:#EDE7D9;--paper3:#E4DDD0;--ink:#1E1A17;--bordo:#6B1A3A;--olive:#8A9B4A;--oliveL:#A3B55E;}
+  #root{position:absolute;inset:0;overflow:hidden;background:var(--paper);color:var(--ink);font-family:'League Gothic',sans-serif;}
+  .abs{position:absolute;}
+  .cam,.boil{position:absolute;inset:0;}
+  .disp{font-family:'League Gothic',sans-serif;line-height:.88;text-transform:uppercase;white-space:nowrap;}
+  .serif{font-family:'EB Garamond',serif;font-style:italic;}
+  .mono{font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.08em;}
+  .news{position:absolute;inset:0;background-image:repeating-linear-gradient(180deg,rgba(30,26,23,.06) 0 6px,transparent 6px 14px);}
+  .ht{background-image:radial-gradient(circle,var(--htc,var(--ink)) 0 42%,transparent 46%);background-size:var(--hts,12px) var(--hts,12px);}
+  .st{filter:drop-shadow(0 14px 18px rgba(30,26,23,.35));}
+  img{display:block;}
+  .w{display:inline-block;}
+
+  #s2-phone{left:388px;top:700px;width:477px;height:980px;background:var(--ink);border-radius:62px;padding:18px;}
+  #s2-screen{position:absolute;inset:18px;border-radius:46px;overflow:hidden;background:var(--paper2);}
+  #s2-feed{position:absolute;left:0;top:0;width:100%;}
+  .s2-c{position:absolute;left:16px;right:16px;height:284px;background:var(--paper);border-radius:10px;overflow:hidden;}
+  .s2-c img{position:absolute;left:12px;top:12px;width:calc(100% - 24px);height:200px;background:var(--paper3);}
+  .s2-c i{position:absolute;left:12px;top:228px;height:14px;background:var(--ink);opacity:.8;}
+  #s2-hand{left:70px;top:1000px;width:900px;}
+  #s2-a{left:140px;top:300px;font-size:150px;}
+  #s2-b{left:140px;top:440px;font-size:150px;color:var(--bordo);}
+
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <div class="cam" id="s2-cam">
+      <div class="boil" id="s2-boil">
+        <div class="news"></div>
+        <div id="s2-a" class="abs disp"><span class="w">o</span> <span class="w">se</span> <span class="w">pierde</span></div>
+        <div id="s2-b" class="abs disp"><span class="w">en</span> <span class="w">el</span> <span class="w">scroll.</span></div>
+        <div id="s2-grp" class="abs" style="left:0;top:0;width:1080px;height:1920px;">
+          <div id="s2-phone" class="abs st"><div id="s2-screen"><div id="s2-feed">
+            <div class="s2-c" style="top:0px"><img src="assets/img/crowd_bw.jpg" style="object-fit:cover"><i style="width:300px"></i><i style="width:180px;top:262px;opacity:.5"></i></div>
+            <div class="s2-c" style="top:300px"><img src="assets/img/traffic_bw.jpg" style="object-fit:cover"><i style="width:240px"></i><i style="width:260px;top:262px;opacity:.5"></i></div>
+            <div class="s2-c" style="top:600px"><img src="assets/img/man1_cut.png" style="object-fit:contain"><i style="width:330px"></i><i style="width:150px;top:262px;opacity:.5"></i></div>
+            <div class="s2-c" style="top:900px"><img src="assets/img/crowd_ht.jpg" style="object-fit:cover"><i style="width:210px"></i><i style="width:230px;top:262px;opacity:.5"></i></div>
+            <div class="s2-c" style="top:1200px"><img src="assets/img/man3_cut.png" style="object-fit:contain"><i style="width:300px"></i><i style="width:180px;top:262px;opacity:.5"></i></div>
+            <div class="s2-c" style="top:1500px"><img src="assets/img/traffic_ht.jpg" style="object-fit:cover"><i style="width:240px"></i><i style="width:260px;top:262px;opacity:.5"></i></div>
+            <div class="s2-c" style="top:1800px"><img src="assets/img/man2_cut.png" style="object-fit:contain"><i style="width:330px"></i><i style="width:150px;top:262px;opacity:.5"></i></div>
+            <div class="s2-c" style="top:2100px"><img src="assets/img/crowd_bw.jpg" style="object-fit:cover"><i style="width:210px"></i><i style="width:230px;top:262px;opacity:.5"></i></div>
+            <div class="s2-c" style="top:2400px"><img src="assets/img/traffic_bw.jpg" style="object-fit:cover"><i style="width:300px"></i><i style="width:180px;top:262px;opacity:.5"></i></div>
+            <div class="s2-c" style="top:2700px"><img src="assets/img/money_cut.png" style="object-fit:contain"><i style="width:240px"></i><i style="width:260px;top:262px;opacity:.5"></i></div>
+          </div></div></div>
+          <img id="s2-hand" class="abs" src="assets/img/phonehand_cut.png">
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    var tl = gsap.timeline({ paused: true });
+
+    function slam(sel,t,rot){ tl.fromTo(sel,{scale:1.7,opacity:0,rotation:(rot||0)-9},{scale:1,opacity:1,rotation:rot||0,duration:.2,ease:"steps(3)"},t); }
+    function pop(sel,t,gap){ tl.fromTo(sel,{scale:0,opacity:0},{scale:1,opacity:1,duration:.2,ease:"steps(3)",stagger:gap||0},t); }
+    function words(sel,t,gap){ tl.fromTo(sel,{opacity:0,y:50},{opacity:1,y:0,duration:.13,ease:"steps(2)",stagger:gap||.1},t); }
+    function shake(sel,t,amp){ var o=[[1,-1],[-1,1],[1,1],[-1,-1],[.5,-.5],[0,0]]; o.forEach(function(p,i){ tl.set(sel,{x:p[0]*(amp||14),y:p[1]*(amp||14)},t+i/30); }); }
+    function boil(sel,start,end,amp){ var s=9301; function r(){ s=(s*16807)%2147483647; return s/2147483647; }
+      for(var t=start;t<end;t+=2/15){ tl.set(sel,{rotation:(r()-.5)*2*amp},t); } }
+
+    boil("#s2-boil",0,3.5,.3);
+
+    tl.fromTo("#s2-grp",{y:1100,rotation:8},{y:0,rotation:-3,duration:.33,ease:"steps(5)"},0);
+    words("#s2-a .w",.25,.1); words("#s2-b .w",.6,.1);
+    tl.fromTo("#s2-feed",{y:0},{y:-2350,duration:2.9,ease:"power1.in"},.3);
+    tl.to("#s2-cam",{scale:4,transformOrigin:"626px 1180px",duration:.35,ease:"power3.in"},3.15);
+
+    window.__timelines["s2"] = tl;
+  </script>
+</template>

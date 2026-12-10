@@ -1,0 +1,72 @@
+<template>
+  <style>
+  :root{--paper:#F5F0E8;--paper2:#EDE7D9;--paper3:#E4DDD0;--ink:#1E1A17;--bordo:#6B1A3A;--olive:#8A9B4A;--oliveL:#A3B55E;}
+  #root{position:absolute;inset:0;overflow:hidden;background:var(--paper);color:var(--ink);font-family:'League Gothic',sans-serif;}
+  .abs{position:absolute;}
+  .cam,.boil{position:absolute;inset:0;}
+  .disp{font-family:'League Gothic',sans-serif;line-height:.88;text-transform:uppercase;white-space:nowrap;}
+  .serif{font-family:'EB Garamond',serif;font-style:italic;}
+  .mono{font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.08em;}
+  .news{position:absolute;inset:0;background-image:repeating-linear-gradient(180deg,rgba(30,26,23,.06) 0 6px,transparent 6px 14px);}
+  .ht{background-image:radial-gradient(circle,var(--htc,var(--ink)) 0 42%,transparent 46%);background-size:var(--hts,12px) var(--hts,12px);}
+  .st{filter:drop-shadow(0 14px 18px rgba(30,26,23,.35));}
+  img{display:block;}
+  .w{display:inline-block;}
+
+  #s6-band{left:-50px;top:600px;width:1180px;height:960px;clip-path:polygon(0.0% 1.71%,3.8% 1.90%,7.7% 2.45%,11.5% 0.83%,15.4% 1.96%,19.2% 2.67%,23.1% 2.73%,26.9% 0.56%,30.8% 1.96%,34.6% 1.85%,38.5% 1.51%,42.3% 2.90%,46.2% 1.58%,50.0% 1.34%,53.8% 2.83%,57.7% 1.91%,61.5% 0.90%,65.4% 0.93%,69.2% 1.49%,73.1% 0.16%,76.9% 1.82%,80.8% 2.21%,84.6% 1.28%,88.5% 2.54%,92.3% 2.78%,96.2% 1.67%,100.0% 2.04%,100.0% 99.65%,96.2% 99.83%,92.3% 97.06%,88.5% 99.15%,84.6% 99.36%,80.8% 97.31%,76.9% 97.75%,73.1% 99.63%,69.2% 99.03%,65.4% 99.27%,61.5% 99.18%,57.7% 99.98%,53.8% 98.43%,50.0% 99.09%,46.2% 98.82%,42.3% 99.44%,38.5% 99.67%,34.6% 99.90%,30.8% 97.38%,26.9% 97.76%,23.1% 98.32%,19.2% 99.63%,15.4% 99.55%,11.5% 99.64%,7.7% 99.05%,3.8% 99.83%,0.0% 99.17%);overflow:hidden;}
+  .s6-img{position:absolute;left:0;top:0;width:1180px;height:960px;object-fit:cover;}
+  #s6-lensimg{clip-path:circle(170px at 380px 300px);}
+  #s6-lens{left:-50px;top:600px;width:1180px;height:960px;}
+  #s6-ring{left:190px;top:110px;width:380px;height:380px;border-radius:50%;border:26px solid var(--ink);}
+  #s6-handle{left:500px;top:430px;width:60px;height:300px;background:var(--ink);border-radius:20px;transform-origin:50% 0;}
+  #s6-strip{left:80px;top:270px;width:920px;height:300px;background:var(--paper);clip-path:polygon(0.0% 2.73%,3.8% 0.37%,7.7% 2.47%,11.5% 3.37%,15.4% 3.34%,19.2% 2.06%,23.1% 2.52%,26.9% 1.48%,30.8% 2.11%,34.6% 0.43%,38.5% 2.73%,42.3% 2.40%,46.2% 1.13%,50.0% 1.51%,53.8% 2.94%,57.7% 1.78%,61.5% 3.84%,65.4% 3.89%,69.2% 3.35%,73.1% 0.36%,76.9% 0.30%,80.8% 1.15%,84.6% 1.44%,88.5% 2.82%,92.3% 3.31%,96.2% 2.25%,100.0% 2.56%,100.0% 97.71%,96.2% 99.86%,92.3% 97.89%,88.5% 99.15%,84.6% 98.33%,80.8% 99.96%,76.9% 97.38%,73.1% 96.36%,69.2% 99.73%,65.4% 97.68%,61.5% 99.91%,57.7% 98.59%,53.8% 99.36%,50.0% 96.56%,46.2% 97.09%,42.3% 96.41%,38.5% 99.13%,34.6% 97.12%,30.8% 97.20%,26.9% 97.96%,23.1% 96.34%,19.2% 97.50%,15.4% 98.87%,11.5% 97.13%,7.7% 98.08%,3.8% 99.15%,0.0% 97.53%);}
+  #s6-t1{left:140px;top:290px;font-size:160px;}
+  #s6-t2{left:140px;top:450px;font-size:68px;}
+  #s6-t2 b{font-weight:400;color:var(--bordo);}
+
+  </style>
+  <div id="root" data-composition-id="s6" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <div class="cam" id="s6-cam">
+      <div class="boil" id="s6-boil">
+        <div class="news"></div>
+        <div id="s6-band" class="abs st">
+          <img class="s6-img" src="assets/img/crowd_ht.jpg">
+          <img id="s6-lensimg" class="s6-img" src="assets/img/crowd_htb.jpg">
+        </div>
+        <div id="s6-lens" class="abs"><div id="s6-lg" class="abs" style="left:0;top:0;width:1180px;height:960px;">
+          <div id="s6-ring" class="abs st"></div><div id="s6-handle" class="abs st" style="transform:rotate(-40deg)"></div>
+        </div></div>
+        <div id="s6-strip" class="abs st"></div>
+        <div id="s6-t1" class="abs disp"><span class="w">segmentamos</span></div>
+        <div id="s6-t2" class="abs serif">para llegar a <b>quien compra.</b></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    var tl = gsap.timeline({ paused: true });
+
+    function slam(sel,t,rot){ tl.fromTo(sel,{scale:1.7,opacity:0,rotation:(rot||0)-9},{scale:1,opacity:1,rotation:rot||0,duration:.2,ease:"steps(3)"},t); }
+    function pop(sel,t,gap){ tl.fromTo(sel,{scale:0,opacity:0},{scale:1,opacity:1,duration:.2,ease:"steps(3)",stagger:gap||0},t); }
+    function words(sel,t,gap){ tl.fromTo(sel,{opacity:0,y:50},{opacity:1,y:0,duration:.13,ease:"steps(2)",stagger:gap||.1},t); }
+    function shake(sel,t,amp){ var o=[[1,-1],[-1,1],[1,1],[-1,-1],[.5,-.5],[0,0]]; o.forEach(function(p,i){ tl.set(sel,{x:p[0]*(amp||14),y:p[1]*(amp||14)},t+i/30); }); }
+    function boil(sel,start,end,amp){ var s=9301; function r(){ s=(s*16807)%2147483647; return s/2147483647; }
+      for(var t=start;t<end;t+=2/15){ tl.set(sel,{rotation:(r()-.5)*2*amp},t); } }
+
+    boil("#s6-boil",0,4.5,.3);
+
+    tl.fromTo("#s6-band",{y:1200},{y:0,duration:.3,ease:"steps(5)"},0);
+    tl.fromTo("#s6-strip",{x:-1200},{x:0,duration:.27,ease:"steps(4)"},.15);
+    words("#s6-t1 .w",.35,.1);
+    tl.fromTo("#s6-t2",{opacity:0},{opacity:1,duration:.2,ease:"steps(3)"},1.0);
+    var path=[[380,300,0],[760,420,.9],[300,620,1.9],[600,520,2.9]];
+    tl.fromTo("#s6-lg",{x:-1200},{x:0,duration:.3,ease:"steps(5)"},.3);
+    for(var i=1;i<path.length;i++){
+      var p=path[i], q=path[i-1];
+      tl.fromTo("#s6-lg",{x:q[0]-380,y:q[1]-300},{x:p[0]-380,y:p[1]-300,duration:.7,ease:"steps(10)"},p[2]-0.1+.4);
+      tl.fromTo("#s6-lensimg",{clipPath:"circle(170px at "+q[0]+"px "+q[1]+"px)"},{clipPath:"circle(170px at "+p[0]+"px "+p[1]+"px)",duration:.7,ease:"steps(10)"},p[2]-0.1+.4);
+    }
+    tl.to("#s6-cam",{scale:2.2,opacity:0,transformOrigin:"650px 1120px",duration:.35,ease:"power3.in"},4.15);
+
+    window.__timelines["s6"] = tl;
+  </script>
+</template>
