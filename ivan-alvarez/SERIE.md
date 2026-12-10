@@ -1,4 +1,4 @@
-# Serie Iván Álvarez (con Lic. Fernando Cardoso)
+# Serie Iván Álvarez (con Lic. Fernando Cardozo)
 
 Material: 4 videos, unos 17 minutos en total (IMG_7469 11:29, IMG_7471 3:50, IMG_7472 0:49, IMG_7473 0:50).
 
