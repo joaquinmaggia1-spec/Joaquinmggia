@@ -1,0 +1,71 @@
+<template>
+  <style>
+  :root{--paper:#F5F0E8;--paper2:#EDE7D9;--paper3:#E4DDD0;--ink:#1E1A17;--bordo:#6B1A3A;--bordoL:#8C2B50;--olive:#8A9B4A;--oliveL:#A3B55E;}
+  #root{position:absolute;inset:0;overflow:hidden;background:var(--paper);font-family:'League Gothic',sans-serif;color:var(--ink);}
+  .abs{position:absolute;}
+  .disp{font-family:'League Gothic',sans-serif;line-height:.86;text-transform:uppercase;letter-spacing:.005em;}
+  .serif{font-family:'EB Garamond',serif;font-style:italic;}
+  .mono{font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.08em;}
+  .ht{background-image:radial-gradient(circle,var(--htc,var(--ink)) 0 42%,transparent 46%);background-size:var(--hts,12px) var(--hts,12px);}
+  .news{background-image:repeating-linear-gradient(180deg,rgba(30,26,23,.07) 0 6px,transparent 6px 14px);}
+  .shadow{filter:drop-shadow(0 10px 14px rgba(30,26,23,.28));}
+  .boil{position:absolute;inset:0;}
+
+  #s4-news{left:0;top:0;width:1080px;height:1920px;}
+  #s4-a{left:150px;top:310px;width:720px;font-size:64px;}
+  #s4-b{left:150px;top:400px;width:620px;font-size:118px;}
+  #s4-b span{color:var(--bordo);}
+  .s4-tile{position:absolute;width:138px;height:138px;background:var(--paper3);}
+  .s4-p{position:absolute;inset:8px;--hts:8px;-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='34' r='19' fill='black'/><path d='M12 100 C12 70 30 58 50 58 C70 58 88 70 88 100 Z' fill='black'/></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='34' r='19' fill='black'/><path d='M12 100 C12 70 30 58 50 58 C70 58 88 70 88 100 Z' fill='black'/></svg>");-webkit-mask-size:contain;mask-size:contain;}
+  #s4-t9{z-index:2;}
+  #s4-ring{left:265px;top:905px;width:208px;height:208px;z-index:3;}
+  #s4-label{left:150px;top:1250px;width:700px;font-size:34px;color:var(--bordo);}
+
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div class="boil" id="s4-boil">
+      <div id="s4-news" class="abs news"></div>
+      <div id="s4-a" class="abs serif">No es llegar a todos.</div>
+      <div id="s4-b" class="abs disp">Es llegar a <span>quien compra.</span></div>
+        <div class="s4-tile" id="s4-t0" style="left:150px;top:640px;"><div class="s4-p ht"></div></div>
+        <div class="s4-tile" id="s4-t1" style="left:300px;top:640px;"><div class="s4-p ht"></div></div>
+        <div class="s4-tile" id="s4-t2" style="left:450px;top:640px;"><div class="s4-p ht"></div></div>
+        <div class="s4-tile" id="s4-t3" style="left:600px;top:640px;"><div class="s4-p ht"></div></div>
+        <div class="s4-tile" id="s4-t4" style="left:150px;top:790px;"><div class="s4-p ht"></div></div>
+        <div class="s4-tile" id="s4-t5" style="left:300px;top:790px;"><div class="s4-p ht"></div></div>
+        <div class="s4-tile" id="s4-t6" style="left:450px;top:790px;"><div class="s4-p ht"></div></div>
+        <div class="s4-tile" id="s4-t7" style="left:600px;top:790px;"><div class="s4-p ht"></div></div>
+        <div class="s4-tile" id="s4-t8" style="left:150px;top:940px;"><div class="s4-p ht"></div></div>
+        <div class="s4-tile" id="s4-t9" style="left:300px;top:940px;"><div class="s4-p ht"></div></div>
+        <div class="s4-tile" id="s4-t10" style="left:450px;top:940px;"><div class="s4-p ht"></div></div>
+        <div class="s4-tile" id="s4-t11" style="left:600px;top:940px;"><div class="s4-p ht"></div></div>
+        <div class="s4-tile" id="s4-t12" style="left:150px;top:1090px;"><div class="s4-p ht"></div></div>
+        <div class="s4-tile" id="s4-t13" style="left:300px;top:1090px;"><div class="s4-p ht"></div></div>
+        <div class="s4-tile" id="s4-t14" style="left:450px;top:1090px;"><div class="s4-p ht"></div></div>
+        <div class="s4-tile" id="s4-t15" style="left:600px;top:1090px;"><div class="s4-p ht"></div></div>
+      <svg id="s4-ring" class="abs" viewBox="0 0 230 230"><path id="s4-ringp" d="M115 12 C178 10 220 55 218 116 C216 180 170 220 112 218 C50 216 10 172 14 110 C18 52 60 16 122 20" fill="none" stroke="#6B1A3A" stroke-width="12" stroke-linecap="butt" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+      <div id="s4-label" class="abs mono">↑ tu cliente ideal</div>
+    </div>
+  </div>
+  <script>
+    var tl = gsap.timeline({ paused: true });
+
+    function boil(tl, sel, start, end, amp){
+      var s = 9301; function r(){ s = (s*16807) % 2147483647; return s/2147483647; }
+      for (var t = start; t < end; t += 2/15){ tl.set(sel,{rotation:(r()-.5)*2*amp, x:(r()-.5)*3, y:(r()-.5)*3}, t); }
+    }
+
+    boil(tl, "#s4-boil", 0, 7, 0.35);
+    tl.fromTo("#s4-a",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.2,ease:"steps(3)"},.1);
+    tl.fromTo(".s4-tile",{scale:0,rotation:-10},{scale:1,rotation:0,duration:.2,ease:"steps(3)",stagger:.05},.4);
+    tl.to(".s4-tile:not(#s4-t9)",{opacity:.28,duration:.2,ease:"steps(3)"},2.4);
+    tl.to("#s4-t9 .s4-p",{"--htc":"#6B1A3A",duration:.01},2.4);
+    tl.fromTo("#s4-t9",{scale:1},{scale:1.18,duration:.2,ease:"steps(3)"},2.4);
+    tl.to("#s4-ringp",{strokeDashoffset:0,duration:.5,ease:"steps(8)"},2.6);
+    tl.fromTo("#s4-b",{opacity:0},{opacity:1,duration:.13,ease:"steps(2)"},1.6);
+    tl.fromTo("#s4-label",{opacity:0},{opacity:1,duration:.2,ease:"steps(3)"},3.2);
+    tl.to("#s4-boil",{scale:1.6,opacity:0,transformOrigin:"50% 62%",duration:.35,ease:"power3.in"},6.65);
+
+    window.__timelines["s4"] = tl;
+  </script>
+</template>

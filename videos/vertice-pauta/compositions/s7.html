@@ -1,0 +1,50 @@
+<template>
+  <style>
+  :root{--paper:#F5F0E8;--paper2:#EDE7D9;--paper3:#E4DDD0;--ink:#1E1A17;--bordo:#6B1A3A;--bordoL:#8C2B50;--olive:#8A9B4A;--oliveL:#A3B55E;}
+  #root{position:absolute;inset:0;overflow:hidden;background:var(--paper);font-family:'League Gothic',sans-serif;color:var(--ink);}
+  .abs{position:absolute;}
+  .disp{font-family:'League Gothic',sans-serif;line-height:.86;text-transform:uppercase;letter-spacing:.005em;}
+  .serif{font-family:'EB Garamond',serif;font-style:italic;}
+  .mono{font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.08em;}
+  .ht{background-image:radial-gradient(circle,var(--htc,var(--ink)) 0 42%,transparent 46%);background-size:var(--hts,12px) var(--hts,12px);}
+  .news{background-image:repeating-linear-gradient(180deg,rgba(30,26,23,.07) 0 6px,transparent 6px 14px);}
+  .shadow{filter:drop-shadow(0 10px 14px rgba(30,26,23,.28));}
+  .boil{position:absolute;inset:0;}
+
+  .s7-w{position:absolute;left:150px;width:700px;font-size:140px;}
+  #s7-w0{top:320px;} #s7-w1{top:445px;} #s7-w2{top:570px;color:var(--bordo);}
+  .s7-bar{position:absolute;width:140px;transform-origin:50% 100%;}
+  .s7-bg{position:absolute;inset:0;background:#FBF7EE;clip-path:polygon(5.46% 0.0%,1.76% 5.6%,2.76% 11.1%,0.82% 16.7%,5.97% 22.2%,0.93% 27.8%,4.04% 33.3%,3.59% 38.9%,4.29% 44.4%,2.46% 50.0%,2.28% 55.6%,2.40% 61.1%,0.44% 66.7%,1.92% 72.2%,1.65% 77.8%,4.68% 83.3%,2.68% 88.9%,0.58% 94.4%,0.19% 100.0%,97.92% 100.0%,94.09% 94.4%,99.85% 88.9%,97.30% 83.3%,95.39% 77.8%,99.27% 72.2%,95.18% 66.7%,94.70% 61.1%,95.04% 55.6%,99.20% 50.0%,94.41% 44.4%,98.63% 38.9%,95.20% 33.3%,95.22% 27.8%,96.86% 22.2%,95.49% 16.7%,95.36% 11.1%,95.19% 5.6%,98.14% 0.0%);}
+  .s7-ht{position:absolute;inset:10px;--hts:11px;}
+  #s7-base{left:110px;top:1250px;width:700px;height:10px;background:var(--ink);}
+
+  </style>
+  <div id="root" data-composition-id="s7" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div class="boil" id="s7-boil">
+      <div class="abs news" style="left:0;top:0;width:1080px;height:1920px;"></div>
+      <div id="s7-w0" class="s7-w disp">Medimos.</div>
+      <div id="s7-w1" class="s7-w disp">Ajustamos.</div>
+      <div id="s7-w2" class="s7-w disp">Escalamos.</div>
+      <div class="s7-bar" id="s7-b0" style="left:150px;height:150px;top:1100px;"><div class="s7-bg"></div><div class="s7-ht ht" style="--htc:var(--ink)"></div></div>
+      <div class="s7-bar" id="s7-b1" style="left:320px;height:240px;top:1010px;"><div class="s7-bg"></div><div class="s7-ht ht" style="--htc:var(--ink)"></div></div>
+      <div class="s7-bar" id="s7-b2" style="left:490px;height:340px;top:910px;"><div class="s7-bg"></div><div class="s7-ht ht" style="--htc:var(--ink)"></div></div>
+      <div class="s7-bar" id="s7-b3" style="left:660px;height:470px;top:780px;"><div class="s7-bg"></div><div class="s7-ht ht" style="--htc:var(--bordo)"></div></div>
+      <div id="s7-base" class="abs"></div>
+    </div>
+  </div>
+  <script>
+    var tl = gsap.timeline({ paused: true });
+
+    function boil(tl, sel, start, end, amp){
+      var s = 9301; function r(){ s = (s*16807) % 2147483647; return s/2147483647; }
+      for (var t = start; t < end; t += 2/15){ tl.set(sel,{rotation:(r()-.5)*2*amp, x:(r()-.5)*3, y:(r()-.5)*3}, t); }
+    }
+
+    boil(tl, "#s7-boil", 0, 5, 0.35);
+    [0,1,2].forEach(function(i){ tl.fromTo("#s7-w"+i,{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:.17,ease:"steps(3)"},.2+i*.9); });
+    tl.fromTo("#s7-base",{scaleX:0,transformOrigin:"0 50%"},{scaleX:1,duration:.27,ease:"steps(4)"},.1);
+    [0,1,2,3].forEach(function(i){ tl.fromTo("#s7-b"+i,{scaleY:0},{scaleY:1,duration:.4,ease:"steps(6)"},.4+i*.55); });
+
+    window.__timelines["s7"] = tl;
+  </script>
+</template>

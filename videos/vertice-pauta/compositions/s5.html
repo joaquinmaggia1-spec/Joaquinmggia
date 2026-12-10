@@ -1,0 +1,51 @@
+<template>
+  <style>
+  :root{--paper:#F5F0E8;--paper2:#EDE7D9;--paper3:#E4DDD0;--ink:#1E1A17;--bordo:#6B1A3A;--bordoL:#8C2B50;--olive:#8A9B4A;--oliveL:#A3B55E;}
+  #root{position:absolute;inset:0;overflow:hidden;background:var(--paper);font-family:'League Gothic',sans-serif;color:var(--ink);}
+  .abs{position:absolute;}
+  .disp{font-family:'League Gothic',sans-serif;line-height:.86;text-transform:uppercase;letter-spacing:.005em;}
+  .serif{font-family:'EB Garamond',serif;font-style:italic;}
+  .mono{font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.08em;}
+  .ht{background-image:radial-gradient(circle,var(--htc,var(--ink)) 0 42%,transparent 46%);background-size:var(--hts,12px) var(--hts,12px);}
+  .news{background-image:repeating-linear-gradient(180deg,rgba(30,26,23,.07) 0 6px,transparent 6px 14px);}
+  .shadow{filter:drop-shadow(0 10px 14px rgba(30,26,23,.28));}
+  .boil{position:absolute;inset:0;}
+
+  #s5-t{left:150px;top:330px;width:700px;font-size:124px;}
+  #s5-t span{color:var(--bordo);}
+  .s5-card{position:absolute;left:130px;width:740px;height:290px;}
+  .s5-bg{position:absolute;inset:0;background:#FBF7EE;}
+  .s5-band{position:absolute;left:0;top:0;width:34px;height:100%;}
+  .s5-name{position:absolute;left:76px;top:44px;font-size:160px;}
+  .s5-sub{position:absolute;left:84px;top:226px;font-size:30px;}
+  #s5-a{top:620px;} #s5-b{top:940px;}
+  #s5-a .s5-bg{clip-path:polygon(0.0% 0.97%,3.8% 2.01%,7.7% 0.65%,11.5% 3.28%,15.4% 0.93%,19.2% 2.21%,23.1% 3.71%,26.9% 1.59%,30.8% 3.87%,34.6% 2.93%,38.5% 2.19%,42.3% 2.52%,46.2% 2.34%,50.0% 1.44%,53.8% 3.99%,57.7% 1.62%,61.5% 3.94%,65.4% 3.41%,69.2% 0.11%,73.1% 1.03%,76.9% 1.91%,80.8% 3.26%,84.6% 0.71%,88.5% 2.46%,92.3% 1.47%,96.2% 3.14%,100.0% 3.71%,100.0% 96.95%,96.2% 99.23%,92.3% 96.96%,88.5% 98.25%,84.6% 96.65%,80.8% 98.12%,76.9% 96.37%,73.1% 96.06%,69.2% 96.70%,65.4% 96.70%,61.5% 96.72%,57.7% 97.63%,53.8% 99.30%,50.0% 96.06%,46.2% 98.14%,42.3% 99.94%,38.5% 98.26%,34.6% 98.34%,30.8% 99.20%,26.9% 96.16%,23.1% 99.55%,19.2% 96.38%,15.4% 97.80%,11.5% 99.29%,7.7% 98.57%,3.8% 98.20%,0.0% 99.53%);} #s5-b .s5-bg{clip-path:polygon(0.0% 3.91%,3.8% 0.22%,7.7% 2.90%,11.5% 1.94%,15.4% 3.77%,19.2% 1.63%,23.1% 3.68%,26.9% 0.64%,30.8% 3.98%,34.6% 1.65%,38.5% 0.73%,42.3% 1.38%,46.2% 2.52%,50.0% 0.14%,53.8% 1.55%,57.7% 0.04%,61.5% 0.28%,65.4% 0.68%,69.2% 0.92%,73.1% 1.10%,76.9% 3.11%,80.8% 1.66%,84.6% 3.43%,88.5% 3.59%,92.3% 3.58%,96.2% 3.79%,100.0% 2.30%,100.0% 97.32%,96.2% 96.47%,92.3% 97.83%,88.5% 99.43%,84.6% 97.92%,80.8% 97.88%,76.9% 99.28%,73.1% 99.63%,69.2% 99.26%,65.4% 97.21%,61.5% 96.75%,57.7% 97.37%,53.8% 98.29%,50.0% 99.89%,46.2% 99.98%,42.3% 97.38%,38.5% 97.88%,34.6% 98.17%,30.8% 99.31%,26.9% 99.51%,23.1% 99.28%,19.2% 99.49%,15.4% 97.60%,11.5% 98.77%,7.7% 97.78%,3.8% 98.28%,0.0% 97.81%);}
+
+  </style>
+  <div id="root" data-composition-id="s5" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div class="boil" id="s5-boil">
+      <div class="abs news" style="left:0;top:0;width:1080px;height:1920px;"></div>
+      <div id="s5-t" class="abs disp">Donde está <span>tu cliente.</span></div>
+      <div id="s5-a" class="s5-card shadow"><div class="s5-bg"></div><div class="s5-band" style="background:var(--bordo)"></div>
+        <div class="s5-name disp">Meta Ads</div><div class="s5-sub mono">Facebook · Instagram</div></div>
+      <div id="s5-b" class="s5-card shadow"><div class="s5-bg"></div><div class="s5-band" style="background:var(--olive)"></div>
+        <div class="s5-name disp">Google Ads</div><div class="s5-sub mono">Búsqueda · Performance Max</div></div>
+    </div>
+  </div>
+  <script>
+    var tl = gsap.timeline({ paused: true });
+
+    function boil(tl, sel, start, end, amp){
+      var s = 9301; function r(){ s = (s*16807) % 2147483647; return s/2147483647; }
+      for (var t = start; t < end; t += 2/15){ tl.set(sel,{rotation:(r()-.5)*2*amp, x:(r()-.5)*3, y:(r()-.5)*3}, t); }
+    }
+
+    boil(tl, "#s5-boil", 0, 6, 0.35);
+    tl.fromTo("#s5-t",{opacity:0,y:30},{opacity:1,y:0,duration:.2,ease:"steps(3)"},.15);
+    tl.fromTo("#s5-a",{y:-1100,rotation:-12},{y:0,rotation:-2.5,duration:.4,ease:"steps(6)"},.8);
+    tl.fromTo("#s5-b",{y:1100,rotation:10},{y:0,rotation:2,duration:.4,ease:"steps(6)"},1.7);
+    tl.to(["#s5-t","#s5-a","#s5-b"],{x:1200,duration:.3,ease:"power3.in",stagger:.03},5.6);
+
+    window.__timelines["s5"] = tl;
+  </script>
+</template>

@@ -1,0 +1,55 @@
+<template>
+  <style>
+  :root{--paper:#F5F0E8;--paper2:#EDE7D9;--paper3:#E4DDD0;--ink:#1E1A17;--bordo:#6B1A3A;--bordoL:#8C2B50;--olive:#8A9B4A;--oliveL:#A3B55E;}
+  #root{position:absolute;inset:0;overflow:hidden;background:var(--paper);font-family:'League Gothic',sans-serif;color:var(--ink);}
+  .abs{position:absolute;}
+  .disp{font-family:'League Gothic',sans-serif;line-height:.86;text-transform:uppercase;letter-spacing:.005em;}
+  .serif{font-family:'EB Garamond',serif;font-style:italic;}
+  .mono{font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.08em;}
+  .ht{background-image:radial-gradient(circle,var(--htc,var(--ink)) 0 42%,transparent 46%);background-size:var(--hts,12px) var(--hts,12px);}
+  .news{background-image:repeating-linear-gradient(180deg,rgba(30,26,23,.07) 0 6px,transparent 6px 14px);}
+  .shadow{filter:drop-shadow(0 10px 14px rgba(30,26,23,.28));}
+  .boil{position:absolute;inset:0;}
+
+  #s3-card{left:90px;top:360px;width:900px;height:560px;background:#FBF7EE;clip-path:polygon(0.0% 0.04%,3.8% 0.34%,7.7% 1.18%,11.5% 2.05%,15.4% 0.42%,19.2% 0.34%,23.1% 0.70%,26.9% 2.27%,30.8% 0.44%,34.6% 2.22%,38.5% 1.99%,42.3% 0.41%,46.2% 1.61%,50.0% 1.34%,53.8% 1.24%,57.7% 2.99%,61.5% 0.28%,65.4% 0.06%,69.2% 2.82%,73.1% 1.21%,76.9% 0.60%,80.8% 0.99%,84.6% 1.09%,88.5% 2.87%,92.3% 0.63%,96.2% 0.65%,100.0% 1.75%,100.0% 98.36%,96.2% 97.14%,92.3% 97.48%,88.5% 98.93%,84.6% 99.39%,80.8% 97.49%,76.9% 97.03%,73.1% 99.91%,69.2% 97.79%,65.4% 97.39%,61.5% 98.05%,57.7% 99.34%,53.8% 97.61%,50.0% 97.81%,46.2% 99.42%,42.3% 98.08%,38.5% 99.34%,34.6% 99.88%,30.8% 98.99%,26.9% 99.00%,23.1% 98.81%,19.2% 98.06%,15.4% 97.49%,11.5% 97.12%,7.7% 97.07%,3.8% 97.02%,0.0% 97.63%);}
+  #s3-card-ht{left:90px;top:360px;width:900px;height:560px;--hts:16px;opacity:.06;}
+  #s3-pub{left:150px;top:430px;font-size:230px;}
+  #s3-strike{left:130px;top:520px;width:800px;height:34px;background:var(--bordo);transform-origin:0 50%;}
+  #s3-no{left:160px;top:700px;font-size:96px;}
+  #s3-stamp{left:150px;top:990px;width:760px;height:250px;border:14px solid var(--bordo);color:var(--bordo);}
+  #s3-stamp .disp{position:absolute;left:0;width:732px;top:18px;text-align:center;font-size:220px;}
+  #s3-sub{left:150px;top:1280px;width:760px;font-size:36px;text-align:center;}
+
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div class="boil" id="s3-boil">
+      <div id="s3-cardw" class="abs" style="left:0;top:0;width:1080px;height:1920px;">
+        <div id="s3-card" class="abs shadow"></div>
+        <div id="s3-card-ht" class="abs ht"></div>
+        <div id="s3-pub" class="abs disp">Publicar</div>
+        <div id="s3-strike" class="abs"></div>
+        <div id="s3-no" class="abs serif">no alcanza.</div>
+      </div>
+      <div id="s3-stamp" class="abs"><div class="disp">Pautar</div></div>
+      <div id="s3-sub" class="abs mono">con estrategia y presupuesto</div>
+    </div>
+  </div>
+  <script>
+    var tl = gsap.timeline({ paused: true });
+
+    function boil(tl, sel, start, end, amp){
+      var s = 9301; function r(){ s = (s*16807) % 2147483647; return s/2147483647; }
+      for (var t = start; t < end; t += 2/15){ tl.set(sel,{rotation:(r()-.5)*2*amp, x:(r()-.5)*3, y:(r()-.5)*3}, t); }
+    }
+
+    boil(tl, "#s3-boil", 0, 6, 0.35);
+    tl.fromTo("#s3-cardw",{x:1200,rotation:8},{x:0,rotation:-1.5,duration:.4,ease:"steps(6)"},0);
+    tl.fromTo("#s3-strike",{scaleX:0},{scaleX:1,duration:.4,ease:"steps(6)"},1.2);
+    tl.fromTo("#s3-no",{opacity:0},{opacity:1,duration:.13,ease:"steps(2)"},1.8);
+    tl.fromTo("#s3-stamp",{scale:1.8,opacity:0,rotation:-14},{scale:1,opacity:1,rotation:-6,duration:.2,ease:"steps(3)"},2.8);
+    tl.fromTo("#s3-sub",{opacity:0},{opacity:1,duration:.2,ease:"steps(3)"},3.5);
+    tl.to(["#s3-cardw","#s3-stamp","#s3-sub"],{y:-1400,duration:.3,ease:"power3.in"},5.7);
+
+    window.__timelines["s3"] = tl;
+  </script>
+</template>
