@@ -14,12 +14,13 @@ Material: 4 videos, unos 17 minutos en total (IMG_7469 11:29, IMG_7471 3:50, IMG
 
 ## Copy · Reel 1 · ¿Hay que desayunar?
 
-Iván juega Prefederal y no desayuna 🏀☕
-¿Está mal? Depende de cada uno.
+Les presentamos a Iván Álvarez 🏀
+Basquetbolista de Almafuerte, campeón del Prefederal y hace 5 años en el club.
+Trabaja todo el día… y no desayuna ☕
 
 ¿Vos desayunás antes de entrenar? 👇
 
-#Basquet #NutricionDeportiva #Desayuno
+#Basquet #NutricionDeportiva #Almafuerte
 
 ## Copy · Reel 2 · Trabajo + Prefederal
 
