@@ -32,3 +32,17 @@ Trabaja todo el día desde su casa y a la noche entrena en el club 🏀💻
 ¿Vos cómo organizás tu día para entrenar? 👇
 
 #Basquet #NutricionDeportiva #Deportistas #Prefederal
+
+## Copy · Reel 3 · El año del clic
+
+Iván jugaba en Morteros, con calor y humedad, y se quedaba sin energía 🥵
+8 meses con nutricionista y todo cambió 🏀
+
+¿Tuviste tu año del clic? 👇
+
+#Basquet #NutricionDeportiva #Deportistas
+
+## Criterio de planos (pedido de Joaquín)
+- Primeros planos de Iván solo cuando se le ve bien la cara (de frente o 3/4).
+- Primer plano de Fernando cuando pregunta.
+- El resto, planos de a dos.
