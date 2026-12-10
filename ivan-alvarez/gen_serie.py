@@ -49,6 +49,8 @@ html=f'''<!doctype html>
       #vw video {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }}
       #grad {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 2; pointer-events: none;
         background: linear-gradient(180deg, rgba(0,0,0,.38) 0%, rgba(0,0,0,0) 16%, rgba(0,0,0,0) 58%, rgba(0,0,0,.5) 100%); }}
+      #bo {{ position: absolute; inset: 0; background: #000; opacity: 0; z-index: 45; display: flex; align-items: center; justify-content: center; }}
+      #bot {{ font-family: "Poppins", sans-serif; font-weight: 900; font-size: 128px; line-height: 1.0; color: #c8f53c; text-align: center; width: 940px; text-transform: uppercase; }}
       #flash {{ position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 40; }}
       .cap {{ position: absolute; left: 90px; width: 900px; top: 1170px; z-index: 30; text-align: center; opacity: 0;
         font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 64px; line-height: 1.12; color: #fff; text-transform: uppercase;
@@ -95,6 +97,8 @@ for i,(t,txt,_) in enumerate(TAGS):
     html+=f'      <div class="{cls}" id="tag{i}">{txt}</div>\n'
 for i,(s,e,sp) in enumerate(caps):
     html+=f'      <div class="cap" id="c{i}">{sp}</div>\n'
+BO=C.get('blackout')
+if BO: html+=f'      <div id="bo"><div id="bot">{BO[2]}</div></div>\n'
 html+=f'''      <div id="endbg"></div>
       <div id="end"><div class="k">{C["endc"][0]}</div><div class="t1">{C["endc"][1]}</div><div class="t2">{C["endc"][2]}</div><div class="pill">{C["endc"][3]}</div></div>
       <div id="flash"></div>
@@ -108,6 +112,7 @@ for t,txt,_ in TAGS: sfx.append((t,'pop' if txt.startswith('SE LE TRAB') else 'w
 for t in C['throws']: sfx.append((t,'whoosh',0.55))
 sfx.append((C['title_t'],'whoosh-short',0.5)); sfx.append((C['no_t'],'pop',0.6))
 sfx.append((LAST,'impact-bass-1',0.5))
+if BO: sfx.append((BO[0],'impact-bass-1',0.6))
 dur={'impact-bass-1':1.5,'whoosh-short':0.6,'pop':0.4,'whoosh':0.57,'click-soft':0.3}
 for i,(t,n,v) in enumerate(sfx): A.append((f'x{i}',f'assets/sfx/{n}.mp3',t,dur[n],v))
 for i,(id_,src,s,d,v) in enumerate(A):
@@ -150,6 +155,11 @@ for i,(st,e,sp) in enumerate(caps):
         html+=f'      tl.fromTo("#c{i} .w:nth-child({j+1})", {{ color: "#ffffff", scale: 1 }}, {{ color: "#c8f53c", scale: 1, duration: 0.08, ease: "power1.out", immediateRender: false }}, {t:.2f});\n'
         if j+1<len(ts): html+=f'      tl.to("#c{i} .w:nth-child({j+1})", {{ color: "#ffffff", scale: 1, duration: 0.08 }}, {off:.2f});\n'
 L=LAST
+if BO:
+    a,b=BO[0],BO[1]
+    html+=f'      tl.set("#bo", {{ opacity: 1 }}, {a:.2f}); tl.set("#bo", {{ opacity: 0 }}, {b:.2f});\n'
+    html+=f'      tl.fromTo("#bot", {{ scale: 0.5, rotation: -6 }}, {{ scale: 1, rotation: -3, duration: 0.35, ease: "back.out(3)", immediateRender: false }}, {a:.2f});\n'
+    html+=f'      tl.to("#bot", {{ x: 10, duration: 0.05, repeat: 5, yoyo: true }}, {a+0.4:.2f});\n'
 html+=f'''      tl.to("#endbg", {{ opacity: 1, duration: 0.45 }}, {L:.2f});
       tl.to("#end", {{ opacity: 1, duration: 0.01 }}, {L+0.17:.2f});
       tl.from("#end .k", {{ y: 30, opacity: 0, duration: 0.35, ease: "power3.out" }}, {L+0.17:.2f});
