@@ -1,0 +1,62 @@
+<template>
+  <style>
+  :root{--paper:#F5F0E8;--paper2:#EDE7D9;--paper3:#E4DDD0;--ink:#1E1A17;--bordo:#6B1A3A;--olive:#8A9B4A;--oliveL:#A3B55E;}
+  #root{position:absolute;inset:0;overflow:hidden;background:var(--paper);color:var(--ink);font-family:'League Gothic',sans-serif;}
+  .abs{position:absolute;}
+  .cam,.boil{position:absolute;inset:0;}
+  .disp{font-family:'League Gothic',sans-serif;line-height:.88;text-transform:uppercase;white-space:nowrap;}
+  .serif{font-family:'EB Garamond',serif;font-style:italic;}
+  .mono{font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.08em;}
+  .news{position:absolute;inset:0;background-image:repeating-linear-gradient(180deg,rgba(30,26,23,.06) 0 6px,transparent 6px 14px);}
+  .ht{background-image:radial-gradient(circle,var(--htc,var(--ink)) 0 42%,transparent 46%);background-size:var(--hts,12px) var(--hts,12px);}
+  .st{filter:drop-shadow(0 14px 18px rgba(30,26,23,.35));}
+  img{display:block;}
+  .w{display:inline-block;}
+
+  #s4-circle{left:140px;top:600px;width:800px;height:800px;border-radius:50%;--htc:var(--bordo);--hts:16px;}
+  #s4-money{left:250px;top:640px;width:600px;}
+  #s4-strip{left:80px;top:280px;width:920px;height:300px;background:var(--ink);clip-path:polygon(0.0% 4.62%,3.8% 4.74%,7.7% 4.46%,11.5% 0.42%,15.4% 2.96%,19.2% 2.12%,23.1% 2.65%,26.9% 0.65%,30.8% 0.96%,34.6% 2.22%,38.5% 1.11%,42.3% 2.28%,46.2% 0.12%,50.0% 0.43%,53.8% 3.55%,57.7% 2.11%,61.5% 2.56%,65.4% 3.67%,69.2% 1.79%,73.1% 0.29%,76.9% 3.92%,80.8% 2.95%,84.6% 3.29%,88.5% 3.10%,92.3% 4.85%,96.2% 1.81%,100.0% 3.80%,100.0% 98.16%,96.2% 97.14%,92.3% 96.70%,88.5% 98.43%,84.6% 99.57%,80.8% 97.63%,76.9% 96.41%,73.1% 97.05%,69.2% 97.76%,65.4% 96.79%,61.5% 99.09%,57.7% 99.11%,53.8% 98.38%,50.0% 95.92%,46.2% 99.02%,42.3% 99.43%,38.5% 99.51%,34.6% 99.81%,30.8% 98.62%,26.9% 97.14%,23.1% 95.90%,19.2% 98.35%,15.4% 98.15%,11.5% 98.56%,7.7% 98.48%,3.8% 96.11%,0.0% 97.26%);}
+  #s4-t1{left:140px;top:305px;font-size:130px;color:var(--paper);}
+  #s4-t2{left:140px;top:425px;font-size:130px;color:var(--paper);}
+  #s4-stamp{left:170px;top:960px;width:740px;height:220px;border:14px solid var(--bordo);background:rgba(245,240,232,.92);color:var(--bordo);}
+  #s4-stamp .disp{position:absolute;left:0;width:712px;top:22px;text-align:center;font-size:180px;}
+
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <div class="cam" id="s4-cam">
+      <div class="boil" id="s4-boil">
+        <div class="news"></div>
+        <div id="s4-circle" class="abs ht"></div>
+        <img id="s4-money" class="abs st" src="assets/img/money_cut.png">
+        <div id="s4-sw" class="abs" style="left:0;top:0;width:1080px;height:1920px;">
+          <div id="s4-strip" class="abs st"></div>
+          <div id="s4-t1" class="abs disp"><span class="w">publicar</span> <span class="w">sin</span></div>
+          <div id="s4-t2" class="abs disp"><span class="w">estrategia</span></div>
+        </div>
+        <div id="s4-stamp" class="abs"><div class="disp">= tirar plata</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    var tl = gsap.timeline({ paused: true });
+
+    function slam(sel,t,rot){ tl.fromTo(sel,{scale:1.7,opacity:0,rotation:(rot||0)-9},{scale:1,opacity:1,rotation:rot||0,duration:.2,ease:"steps(3)"},t); }
+    function pop(sel,t,gap){ tl.fromTo(sel,{scale:0,opacity:0},{scale:1,opacity:1,duration:.2,ease:"steps(3)",stagger:gap||0},t); }
+    function words(sel,t,gap){ tl.fromTo(sel,{opacity:0,y:50},{opacity:1,y:0,duration:.13,ease:"steps(2)",stagger:gap||.1},t); }
+    function shake(sel,t,amp){ var o=[[1,-1],[-1,1],[1,1],[-1,-1],[.5,-.5],[0,0]]; o.forEach(function(p,i){ tl.set(sel,{x:p[0]*(amp||14),y:p[1]*(amp||14)},t+i/30); }); }
+    function boil(sel,start,end,amp){ var s=9301; function r(){ s=(s*16807)%2147483647; return s/2147483647; }
+      for(var t=start;t<end;t+=2/15){ tl.set(sel,{rotation:(r()-.5)*2*amp},t); } }
+
+    boil("#s4-boil",0,3.5,.3);
+
+    tl.fromTo("#s4-circle",{scale:0},{scale:1,duration:.27,ease:"steps(4)"},0);
+    tl.fromTo("#s4-money",{y:1200,rotation:20},{y:0,rotation:6,duration:.33,ease:"steps(5)"},.15);
+    tl.to("#s4-money",{rotation:-4,duration:2.4,ease:"steps(12)"},.6);
+    tl.fromTo("#s4-sw",{x:-1200},{x:0,duration:.27,ease:"steps(4)"},.3);
+    words("#s4-t1 .w",.5,.1); words("#s4-t2 .w",.75,.1);
+    slam("#s4-stamp",1.6,-7); shake("#s4-cam",1.75,14);
+    tl.to("#s4-cam",{y:1920,duration:.3,ease:"power3.in"},3.2);
+
+    window.__timelines["s4"] = tl;
+  </script>
+</template>

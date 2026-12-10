@@ -1,0 +1,82 @@
+{
+ "crowd": {
+  "id": "075dc683-b7ba-4a11-84d0-dafed905e2d3",
+  "title": "Street scene runners footrace",
+  "license": "cc0",
+  "creator": "libraryofcongress",
+  "source": "rawpixel",
+  "url": "https://www.rawpixel.com/image/6936635/street-scene-with-runners-footrace"
+ },
+ "traffic": {
+  "id": "33d7caf0-a31a-425f-b35c-7954f0b8c605",
+  "title": "Black Diamond Corner, Port Adelaide, South Australia - circa 1963",
+  "license": "pdm",
+  "creator": "Aussie~mobs",
+  "source": "flickr",
+  "url": "https://www.flickr.com/photos/70994841@N07/53575700906"
+ },
+ "phonehand": {
+  "id": "ad657496-0f57-447f-9507-c6eb49b25c43",
+  "title": "Female Hand Holding Smartphone With Blank Screen",
+  "license": "cc0",
+  "creator": "personalgraphic.official",
+  "source": "flickr",
+  "url": "https://www.flickr.com/photos/198895458@N04/53097224746"
+ },
+ "money": {
+  "id": "b94fba07-beb1-47b4-bac6-2853f8647fca",
+  "title": "A close-up of a person’s hand holding a stack of Nepal note, mainly featuring green currency, with visible denominations and a design that includes elements like mountains",
+  "license": "cc0",
+  "creator": "appealdahal",
+  "source": "wordpress",
+  "url": "https://wordpress.org/photos/photo/974690f01f/"
+ },
+ "man1": {
+  "id": "f0774bd7-2a18-4901-81a0-0dd1de3e4ec6",
+  "title": "Joseph S. Frelinghuysen, half-length portrait",
+  "license": "cc0",
+  "creator": "libraryofcongress",
+  "source": "rawpixel",
+  "url": "https://www.rawpixel.com/image/7007467/photo-image-papers-people-vintage"
+ },
+ "man2": {
+  "id": "1e61cc68-57cb-4088-a37d-480eaa994a04",
+  "title": "A.E. Sartain, Warden Atlanta Pen",
+  "license": "cc0",
+  "creator": "libraryofcongress",
+  "source": "rawpixel",
+  "url": "https://www.rawpixel.com/image/6975319/ae-sartain-warden-atlanta-pen"
+ },
+ "man3": {
+  "id": "c5492966-8bae-4616-b4d7-de88671e7061",
+  "title": "Richard O'Toole, 7/13/27",
+  "license": "cc0",
+  "creator": "libraryofcongress",
+  "source": "rawpixel",
+  "url": "https://www.rawpixel.com/image/6973775/richard-otoole-71327"
+ },
+ "camera": {
+  "id": "a6765df4-e8a4-47e3-ac7a-5112145ad095",
+  "title": "Kodak Brownie Flash B Vintage Camera",
+  "license": "cc0",
+  "creator": "Image Catalog",
+  "source": "flickr",
+  "url": "https://www.flickr.com/photos/132795455@N08/22521673122"
+ },
+ "rocket": {
+  "id": "dd07a745-c337-49a2-8691-8097d8087d75",
+  "title": "This Week in NASA History: First Saturn I Block II Rocket Launches -- Jan. 29, 1964",
+  "license": "pdm",
+  "creator": "aeroman3",
+  "source": "flickr",
+  "url": "https://www.flickr.com/photos/47430793@N08/35147337672"
+ },
+ "megaphone": {
+  "id": "0228f683-194e-47dc-a1b8-f15229316c9c",
+  "title": "shouting",
+  "license": "cc0",
+  "creator": null,
+  "source": "svgsilh",
+  "url": "https://svgsilh.com/image/150254.html"
+ }
+}
