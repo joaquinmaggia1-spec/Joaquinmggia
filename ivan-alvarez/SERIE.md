@@ -22,3 +22,14 @@ No hay una regla que sirva para todos: depende de tu rutina, tu entrenamiento y 
 ¿Vos desayunás antes de entrenar? 👇
 
 #Basquet #NutricionDeportiva #Desayuno #Deportistas #Prefederal
+
+## Copy · Reel 2 · Trabajo + Prefederal
+
+Trabaja todo el día desde su casa y a la noche entrena en el club 🏀💻
+
+¿Cómo se organiza para comer?
+2 comidas fuertes, cena liviana y siempre ensalada con carbohidratos 🥗
+
+¿Vos cómo organizás tu día para entrenar? 👇
+
+#Basquet #NutricionDeportiva #Deportistas #Prefederal
