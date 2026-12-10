@@ -57,6 +57,7 @@ html=f'''<!doctype html>
       .cap .w.on {{ color: var(--lima); }}
       .chip {{ position: absolute; left: 70px; top: 260px; z-index: 31; opacity: 0; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 34px;
         letter-spacing: .08em; color: var(--tinta); background: var(--lima); padding: 12px 26px 10px; border-radius: 999px; }}
+      .chip.fun {{ background: #fff; color: #111; font-size: 40px; top: 250px; box-shadow: 0 6px 24px rgba(0,0,0,.35); }}
       #hook {{ position: absolute; left: 70px; width: 640px; top: 290px; z-index: 31; font-family: "Poppins", sans-serif; font-weight: 800; color: #fff; text-align: left;
         text-shadow: 0 6px 30px rgba(0,0,0,.6); }}
       #hook .l1 {{ font-size: 50px; line-height: 1.05; display:block; }}
@@ -90,7 +91,8 @@ html=f'''<!doctype html>
       <div id="name" style="opacity:0"><div class="d k2">{C["title"][0]}</div><div class="n">{C["title"][1]}</div><div class="bar"></div></div>
 '''
 for i,(t,txt,_) in enumerate(TAGS):
-    html+=f'      <div class="chip" id="tag{i}">{txt}</div>\n'
+    cls='chip fun' if txt.startswith('SE LE TRAB') else 'chip'
+    html+=f'      <div class="{cls}" id="tag{i}">{txt}</div>\n'
 for i,(s,e,sp) in enumerate(caps):
     html+=f'      <div class="cap" id="c{i}">{sp}</div>\n'
 html+=f'''      <div id="endbg"></div>
@@ -102,7 +104,7 @@ A=[]
 A.append(('voz','assets/voz.mp3',0,LAST,1))
 A.append(('music','assets/music/musica.mp3',0,END,0.32))
 sfx=[(0.0,'impact-bass-1',0.45)]
-for t,_,_ in TAGS: sfx.append((t,'whoosh-short',0.4))
+for t,txt,_ in TAGS: sfx.append((t,'pop' if txt.startswith('SE LE TRAB') else 'whoosh-short',0.5 if txt.startswith('SE LE TRAB') else 0.4))
 for t in C['throws']: sfx.append((t,'whoosh',0.55))
 sfx.append((C['title_t'],'whoosh-short',0.5)); sfx.append((C['no_t'],'pop',0.6))
 sfx.append((LAST,'impact-bass-1',0.5))
@@ -131,6 +133,10 @@ html+=f'''      tl.from("#hook .l1", {{ y: 40, opacity: 0, duration: 0.3, ease: 
       tl.to("#name", {{ opacity: 0, x: -40, duration: 0.3, ease: "power2.in" }}, {TE:.2f});
 '''
 for i,(t,_,hold) in enumerate(TAGS):
+    if TAGS[i][1].startswith('SE LE TRAB'):
+        html+=f'      tl.fromTo("#tag{i}", {{ opacity: 0, scale: 0.4, rotation: -4 }}, {{ opacity: 1, scale: 1, rotation: -4, duration: 0.4, ease: "back.out(2.5)", immediateRender: false }}, {t+0.05:.2f});\n'
+        html+=f'      tl.to("#tag{i}", {{ opacity: 0, duration: 0.3 }}, {t+hold:.2f});\n'
+        continue
     html+=f'      tl.fromTo("#tag{i}", {{ opacity: 0, x: -50 }}, {{ opacity: 1, x: 0, duration: 0.35, ease: "power3.out", immediateRender: false }}, {t+0.05:.2f});\n'
     html+=f'      tl.to("#tag{i}", {{ opacity: 0, duration: 0.3 }}, {t+hold:.2f});\n'
 for i,(s,e,sp) in enumerate(caps):
