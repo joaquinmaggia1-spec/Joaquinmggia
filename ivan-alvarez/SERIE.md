@@ -44,3 +44,12 @@ Iván jugaba en Morteros, con calor y humedad, y se quedaba sin energía 🥵
 - Primeros planos de Iván solo cuando se le ve bien la cara (de frente o 3/4).
 - Primer plano de Fernando cuando pregunta.
 - El resto, planos de a dos.
+
+## Historieta cómica — "Fer vs. el aro"
+
+Fer contra el aro: 0 – Aro: 2 🏀😅
+Y en la entrevista también hubo trabas…
+
+¿Quién gana, el nutri o el aro? 👇
+
+#Basquet #Humor #Almafuerte #NutricionDeportiva
