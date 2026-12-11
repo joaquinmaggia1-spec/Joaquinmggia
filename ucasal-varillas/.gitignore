@@ -1,0 +1,7 @@
+fuente/*.MOV
+raw.mp4
+render.log
+.hyperframes/
+.*.hf-transaction-*/
+clips/
+musica/
