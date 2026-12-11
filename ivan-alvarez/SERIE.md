@@ -24,14 +24,12 @@ Trabaja todo el día… y no desayuna ☕
 
 ## Copy · Reel 2 · Trabajo + Prefederal
 
-Trabaja todo el día desde su casa y a la noche entrena en el club 🏀💻
+Iván trabaja todo el día y a la noche entrena 🏀
+¿Cómo come? Dos comidas fuertes y cena liviana 🥗
 
-¿Cómo se organiza para comer?
-2 comidas fuertes, cena liviana y siempre ensalada con carbohidratos 🥗
+¿Vos cómo te organizás? 👇
 
-¿Vos cómo organizás tu día para entrenar? 👇
-
-#Basquet #NutricionDeportiva #Deportistas #Prefederal
+#Basquet #NutricionDeportiva #Almafuerte
 
 ## Copy · Reel 3 · El año del clic
 
