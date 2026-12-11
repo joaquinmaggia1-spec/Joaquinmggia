@@ -22,4 +22,4 @@ for q in sys.argv[2:]:
         print(f'{tag}_{n}\t{ii["width"]}x{ii["height"]}\t{lic}\t{pg["title"][5:60]}',flush=True)
         n+=1
         if n>=6: break
-    time.sleep(4)
+    time.sleep(12)
