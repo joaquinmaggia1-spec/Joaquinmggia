@@ -1,0 +1,4 @@
+@font-face {{ font-family: "JetBrains Mono"; font-weight: 500; src: url("assets/fonts/JetBrainsMono-500.woff2") format("woff2"); }}
+      @font-face {{ font-family: "JetBrains Mono"; font-weight: 600; src: url("assets/fonts/JetBrainsMono-600.woff2") format("woff2"); }}
+      @font-face {{ font-family: "Space Grotesk"; font-weight: 500; src: url("assets/fonts/SpaceGrotesk-500.woff2") format("woff2"); }}
+      @font-face {{ font-family: "Space Grotesk"; font-weight: 700; src: url("assets/fonts/SpaceGrotesk-700.woff2") format("woff2"); }}
