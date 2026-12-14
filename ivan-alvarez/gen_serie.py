@@ -60,7 +60,7 @@ html=f'''<!doctype html>
       .chip {{ position: absolute; left: 70px; top: 260px; z-index: 31; opacity: 0; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 34px;
         letter-spacing: .08em; color: var(--tinta); background: var(--lima); padding: 12px 26px 10px; border-radius: 999px; }}
       .chip.fun {{ background: #fff; color: #111; font-size: 40px; top: 250px; box-shadow: 0 6px 24px rgba(0,0,0,.35); }}
-      #hook {{ position: absolute; left: 70px; width: 640px; top: 290px; z-index: 31; font-family: "Poppins", sans-serif; font-weight: 800; color: #fff; text-align: left;
+      #hook {{ position: absolute; left: 70px; width: 940px; top: 290px; z-index: 31; font-family: "Poppins", sans-serif; font-weight: 800; color: #fff; text-align: left;
         text-shadow: 0 6px 30px rgba(0,0,0,.6); }}
       #hook .l1 {{ font-size: 50px; line-height: 1.05; display:block; }}
       #hook .l2 {{ font-size: 84px; line-height: 1.0; display:block; color: var(--lima); }}

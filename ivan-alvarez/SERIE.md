@@ -40,6 +40,15 @@ Iván jugaba en Morteros, con calor y humedad, y se quedaba sin energía 🥵
 
 #Basquet #NutricionDeportiva #Deportistas
 
+## Copy · Reel 4 · Entrenamiento invisible
+
+Iván se acuesta a la una… pero duerme 8 horitas 😴
+Agua todo el día y, en pretemporada, el gimnasio siempre está 💪
+
+¿Cuántas horas dormís vos? 👇
+
+#Basquet #NutricionDeportiva #Deportistas
+
 ## Criterio de planos (pedido de Joaquín)
 - Primeros planos de Iván solo cuando se le ve bien la cara (de frente o 3/4).
 - Primer plano de Fernando cuando pregunta.
