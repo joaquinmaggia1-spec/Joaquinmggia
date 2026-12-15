@@ -1,0 +1,938 @@
+[
+  {
+    "text": "Si",
+    "start": 0.02,
+    "end": 0.16,
+    "id": "w0"
+  },
+  {
+    "text": "alguien",
+    "start": 0.16,
+    "end": 0.74,
+    "id": "w1"
+  },
+  {
+    "text": "busca",
+    "start": 0.74,
+    "end": 1.15,
+    "id": "w2"
+  },
+  {
+    "text": "tu",
+    "start": 1.15,
+    "end": 1.31,
+    "id": "w3"
+  },
+  {
+    "text": "empresa",
+    "start": 1.48,
+    "end": 1.89,
+    "id": "w4"
+  },
+  {
+    "text": "en",
+    "start": 1.89,
+    "end": 2.05,
+    "id": "w5"
+  },
+  {
+    "text": "Google",
+    "start": 2.05,
+    "end": 2.54,
+    "id": "w6"
+  },
+  {
+    "text": "hoy,¿qué",
+    "start": 2.54,
+    "end": 3.42,
+    "id": "w7"
+  },
+  {
+    "text": "encuentra?",
+    "start": 3.42,
+    "end": 4.76,
+    "id": "w8"
+  },
+  {
+    "text": "Hoy",
+    "start": 4.79,
+    "end": 5.03,
+    "id": "w9"
+  },
+  {
+    "text": "la",
+    "start": 5.03,
+    "end": 5.2,
+    "id": "w10"
+  },
+  {
+    "text": "gente",
+    "start": 5.21,
+    "end": 5.66,
+    "id": "w11"
+  },
+  {
+    "text": "busca",
+    "start": 5.66,
+    "end": 6.11,
+    "id": "w12"
+  },
+  {
+    "text": "antes",
+    "start": 6.23,
+    "end": 6.56,
+    "id": "w13"
+  },
+  {
+    "text": "de",
+    "start": 6.56,
+    "end": 6.74,
+    "id": "w14"
+  },
+  {
+    "text": "comprar,",
+    "start": 6.74,
+    "end": 7.54,
+    "id": "w15"
+  },
+  {
+    "text": "mira",
+    "start": 7.54,
+    "end": 7.81,
+    "id": "w16"
+  },
+  {
+    "text": "tu",
+    "start": 7.82,
+    "end": 7.96,
+    "id": "w17"
+  },
+  {
+    "text": "web,",
+    "start": 7.96,
+    "end": 8.2,
+    "id": "w18"
+  },
+  {
+    "text": "tus",
+    "start": 8.42,
+    "end": 8.52,
+    "id": "w19"
+  },
+  {
+    "text": "servicios,",
+    "start": 8.52,
+    "end": 9.27,
+    "id": "w20"
+  },
+  {
+    "text": "tus",
+    "start": 9.28,
+    "end": 9.42,
+    "id": "w21"
+  },
+  {
+    "text": "datos",
+    "start": 9.42,
+    "end": 9.65,
+    "id": "w22"
+  },
+  {
+    "text": "de",
+    "start": 9.65,
+    "end": 9.76,
+    "id": "w23"
+  },
+  {
+    "text": "contacto",
+    "start": 10.08,
+    "end": 10.6,
+    "id": "w24"
+  },
+  {
+    "text": "y",
+    "start": 10.62,
+    "end": 10.67,
+    "id": "w25"
+  },
+  {
+    "text": "si",
+    "start": 10.67,
+    "end": 10.82,
+    "id": "w26"
+  },
+  {
+    "text": "no",
+    "start": 10.82,
+    "end": 10.97,
+    "id": "w27"
+  },
+  {
+    "text": "te",
+    "start": 10.97,
+    "end": 11.12,
+    "id": "w28"
+  },
+  {
+    "text": "encuentra,",
+    "start": 11.12,
+    "end": 11.95,
+    "id": "w29"
+  },
+  {
+    "text": "encuentra",
+    "start": 12.08,
+    "end": 12.66,
+    "id": "w30"
+  },
+  {
+    "text": "tu",
+    "start": 12.7,
+    "end": 12.81,
+    "id": "w31"
+  },
+  {
+    "text": "competencia.",
+    "start": 12.83,
+    "end": 13.72,
+    "id": "w32"
+  },
+  {
+    "text": "En",
+    "start": 13.74,
+    "end": 13.87,
+    "id": "w33"
+  },
+  {
+    "text": "Vertisa",
+    "start": 13.87,
+    "end": 14.4,
+    "id": "w34"
+  },
+  {
+    "text": "Studio",
+    "start": 14.41,
+    "end": 14.88,
+    "id": "w35"
+  },
+  {
+    "text": "hacemos",
+    "start": 15.19,
+    "end": 15.43,
+    "id": "w36"
+  },
+  {
+    "text": "página",
+    "start": 15.43,
+    "end": 15.9,
+    "id": "w37"
+  },
+  {
+    "text": "web",
+    "start": 15.9,
+    "end": 16.13,
+    "id": "w38"
+  },
+  {
+    "text": "para",
+    "start": 16.13,
+    "end": 16.44,
+    "id": "w39"
+  },
+  {
+    "text": "empresas,",
+    "start": 16.44,
+    "end": 17.14,
+    "id": "w40"
+  },
+  {
+    "text": "diseñamos",
+    "start": 17.38,
+    "end": 17.9,
+    "id": "w41"
+  },
+  {
+    "text": "tu",
+    "start": 17.9,
+    "end": 18.04,
+    "id": "w42"
+  },
+  {
+    "text": "página",
+    "start": 18.04,
+    "end": 18.52,
+    "id": "w43"
+  },
+  {
+    "text": "a",
+    "start": 18.52,
+    "end": 18.6,
+    "id": "w44"
+  },
+  {
+    "text": "medida",
+    "start": 19.04,
+    "end": 19.16,
+    "id": "w45"
+  },
+  {
+    "text": "con",
+    "start": 19.16,
+    "end": 19.25,
+    "id": "w46"
+  },
+  {
+    "text": "tu",
+    "start": 19.36,
+    "end": 19.49,
+    "id": "w47"
+  },
+  {
+    "text": "identidad",
+    "start": 19.49,
+    "end": 20.17,
+    "id": "w48"
+  },
+  {
+    "text": "de",
+    "start": 20.17,
+    "end": 20.31,
+    "id": "w49"
+  },
+  {
+    "text": "marca,",
+    "start": 20.33,
+    "end": 20.85,
+    "id": "w50"
+  },
+  {
+    "text": "que",
+    "start": 20.85,
+    "end": 21.08,
+    "id": "w51"
+  },
+  {
+    "text": "se",
+    "start": 21.08,
+    "end": 21.23,
+    "id": "w52"
+  },
+  {
+    "text": "ve",
+    "start": 21.23,
+    "end": 21.38,
+    "id": "w53"
+  },
+  {
+    "text": "bien",
+    "start": 21.38,
+    "end": 21.68,
+    "id": "w54"
+  },
+  {
+    "text": "en",
+    "start": 21.68,
+    "end": 21.83,
+    "id": "w55"
+  },
+  {
+    "text": "el",
+    "start": 21.83,
+    "end": 21.98,
+    "id": "w56"
+  },
+  {
+    "text": "celular,",
+    "start": 21.98,
+    "end": 22.67,
+    "id": "w57"
+  },
+  {
+    "text": "que",
+    "start": 22.67,
+    "end": 22.76,
+    "id": "w58"
+  },
+  {
+    "text": "cargue",
+    "start": 23,
+    "end": 23.36,
+    "id": "w59"
+  },
+  {
+    "text": "rápido",
+    "start": 23.36,
+    "end": 23.6,
+    "id": "w60"
+  },
+  {
+    "text": "y",
+    "start": 23.82,
+    "end": 23.89,
+    "id": "w61"
+  },
+  {
+    "text": "que",
+    "start": 23.89,
+    "end": 24.12,
+    "id": "w62"
+  },
+  {
+    "text": "tenga",
+    "start": 24.12,
+    "end": 24.395,
+    "id": "w63"
+  },
+  {
+    "text": "un",
+    "start": 24.395,
+    "end": 24.67,
+    "id": "w64"
+  },
+  {
+    "text": "objetivo",
+    "start": 24.67,
+    "end": 25.28,
+    "id": "w65"
+  },
+  {
+    "text": "claro,",
+    "start": 25.28,
+    "end": 25.84,
+    "id": "w66"
+  },
+  {
+    "text": "que",
+    "start": 25.84,
+    "end": 26.08,
+    "id": "w67"
+  },
+  {
+    "text": "el",
+    "start": 26.11,
+    "end": 26.24,
+    "id": "w68"
+  },
+  {
+    "text": "cliente",
+    "start": 26.26,
+    "end": 26.8,
+    "id": "w69"
+  },
+  {
+    "text": "te",
+    "start": 26.8,
+    "end": 26.96,
+    "id": "w70"
+  },
+  {
+    "text": "escriba",
+    "start": 26.96,
+    "end": 27.52,
+    "id": "w71"
+  },
+  {
+    "text": "o",
+    "start": 27.52,
+    "end": 27.6,
+    "id": "w72"
+  },
+  {
+    "text": "te",
+    "start": 27.6,
+    "end": 27.73,
+    "id": "w73"
+  },
+  {
+    "text": "pida",
+    "start": 27.82,
+    "end": 28.06,
+    "id": "w74"
+  },
+  {
+    "text": "un",
+    "start": 28.07,
+    "end": 28.08,
+    "id": "w75"
+  },
+  {
+    "text": "presupuesto.",
+    "start": 28.3,
+    "end": 29.16,
+    "id": "w76"
+  },
+  {
+    "text": "Yalgo",
+    "start": 29.18,
+    "end": 29.56,
+    "id": "w77"
+  },
+  {
+    "text": "clave,",
+    "start": 29.56,
+    "end": 30.12,
+    "id": "w78"
+  },
+  {
+    "text": "una",
+    "start": 30.12,
+    "end": 30.36,
+    "id": "w79"
+  },
+  {
+    "text": "página",
+    "start": 30.63,
+    "end": 30.85,
+    "id": "w80"
+  },
+  {
+    "text": "web",
+    "start": 30.85,
+    "end": 31.09,
+    "id": "w81"
+  },
+  {
+    "text": "bien",
+    "start": 31.09,
+    "end": 31.4,
+    "id": "w82"
+  },
+  {
+    "text": "hecha",
+    "start": 31.41,
+    "end": 31.81,
+    "id": "w83"
+  },
+  {
+    "text": "te",
+    "start": 31.81,
+    "end": 31.97,
+    "id": "w84"
+  },
+  {
+    "text": "ayuda",
+    "start": 31.97,
+    "end": 32.37,
+    "id": "w85"
+  },
+  {
+    "text": "a",
+    "start": 32.37,
+    "end": 32.45,
+    "id": "w86"
+  },
+  {
+    "text": "posicionarte",
+    "start": 32.45,
+    "end": 33.39,
+    "id": "w87"
+  },
+  {
+    "text": "en",
+    "start": 33.39,
+    "end": 33.5,
+    "id": "w88"
+  },
+  {
+    "text": "Google,",
+    "start": 33.5,
+    "end": 34.32,
+    "id": "w89"
+  },
+  {
+    "text": "cuando",
+    "start": 34.48,
+    "end": 34.56,
+    "id": "w90"
+  },
+  {
+    "text": "alguien",
+    "start": 34.56,
+    "end": 34.8,
+    "id": "w91"
+  },
+  {
+    "text": "busca",
+    "start": 34.83,
+    "end": 35.19,
+    "id": "w92"
+  },
+  {
+    "text": "lo",
+    "start": 35.19,
+    "end": 35.34,
+    "id": "w93"
+  },
+  {
+    "text": "que",
+    "start": 35.34,
+    "end": 35.56,
+    "id": "w94"
+  },
+  {
+    "text": "vendes,",
+    "start": 35.57,
+    "end": 36.11,
+    "id": "w95"
+  },
+  {
+    "text": "apareces",
+    "start": 36.27,
+    "end": 36.8,
+    "id": "w96"
+  },
+  {
+    "text": "vos",
+    "start": 36.8,
+    "end": 37,
+    "id": "w97"
+  },
+  {
+    "text": "y",
+    "start": 37.03,
+    "end": 37.1,
+    "id": "w98"
+  },
+  {
+    "text": "cada",
+    "start": 37.1,
+    "end": 37.39,
+    "id": "w99"
+  },
+  {
+    "text": "persona",
+    "start": 37.43,
+    "end": 37.89,
+    "id": "w100"
+  },
+  {
+    "text": "que",
+    "start": 37.98,
+    "end": 38.18,
+    "id": "w101"
+  },
+  {
+    "text": "te",
+    "start": 38.18,
+    "end": 38.24,
+    "id": "w102"
+  },
+  {
+    "text": "encuentra",
+    "start": 38.34,
+    "end": 39.03,
+    "id": "w103"
+  },
+  {
+    "text": "es",
+    "start": 39.03,
+    "end": 39.14,
+    "id": "w104"
+  },
+  {
+    "text": "una",
+    "start": 39.14,
+    "end": 39.41,
+    "id": "w105"
+  },
+  {
+    "text": "consulta",
+    "start": 39.41,
+    "end": 40.12,
+    "id": "w106"
+  },
+  {
+    "text": "y",
+    "start": 40.12,
+    "end": 40.2,
+    "id": "w107"
+  },
+  {
+    "text": "cada",
+    "start": 40.2,
+    "end": 40.53,
+    "id": "w108"
+  },
+  {
+    "text": "consulta",
+    "start": 40.58,
+    "end": 41.22,
+    "id": "w109"
+  },
+  {
+    "text": "es",
+    "start": 41.26,
+    "end": 41.4,
+    "id": "w110"
+  },
+  {
+    "text": "una",
+    "start": 41.4,
+    "end": 41.64,
+    "id": "w111"
+  },
+  {
+    "text": "nueva",
+    "start": 41.64,
+    "end": 42.04,
+    "id": "w112"
+  },
+  {
+    "text": "oportunidad",
+    "start": 42.46,
+    "end": 42.93,
+    "id": "w113"
+  },
+  {
+    "text": "de",
+    "start": 42.93,
+    "end": 43.09,
+    "id": "w114"
+  },
+  {
+    "text": "venta.",
+    "start": 43.09,
+    "end": 43.64,
+    "id": "w115"
+  },
+  {
+    "text": "Porque",
+    "start": 43.67,
+    "end": 44.04,
+    "id": "w116"
+  },
+  {
+    "text": "una",
+    "start": 44.04,
+    "end": 44.24,
+    "id": "w117"
+  },
+  {
+    "text": "página",
+    "start": 44.24,
+    "end": 44.64,
+    "id": "w118"
+  },
+  {
+    "text": "web",
+    "start": 44.64,
+    "end": 44.84,
+    "id": "w119"
+  },
+  {
+    "text": "no",
+    "start": 44.84,
+    "end": 44.97,
+    "id": "w120"
+  },
+  {
+    "text": "solo",
+    "start": 45.11,
+    "end": 45.23,
+    "id": "w121"
+  },
+  {
+    "text": "es",
+    "start": 45.26,
+    "end": 45.36,
+    "id": "w122"
+  },
+  {
+    "text": "estar",
+    "start": 45.36,
+    "end": 45.69,
+    "id": "w123"
+  },
+  {
+    "text": "en",
+    "start": 45.69,
+    "end": 45.82,
+    "id": "w124"
+  },
+  {
+    "text": "internet,",
+    "start": 45.82,
+    "end": 46.48,
+    "id": "w125"
+  },
+  {
+    "text": "es",
+    "start": 46.48,
+    "end": 46.61,
+    "id": "w126"
+  },
+  {
+    "text": "tu",
+    "start": 46.61,
+    "end": 46.73,
+    "id": "w127"
+  },
+  {
+    "text": "vendedor",
+    "start": 46.8,
+    "end": 47.18,
+    "id": "w128"
+  },
+  {
+    "text": "que",
+    "start": 47.3,
+    "end": 47.46,
+    "id": "w129"
+  },
+  {
+    "text": "trabaja",
+    "start": 47.46,
+    "end": 47.91,
+    "id": "w130"
+  },
+  {
+    "text": "las",
+    "start": 47.91,
+    "end": 48.08,
+    "id": "w131"
+  },
+  {
+    "text": "24",
+    "start": 48.95,
+    "end": 49,
+    "id": "w132"
+  },
+  {
+    "text": "horas.",
+    "start": 49.03,
+    "end": 50,
+    "id": "w133"
+  },
+  {
+    "text": "Si",
+    "start": 50.02,
+    "end": 50.15,
+    "id": "w134"
+  },
+  {
+    "text": "tu",
+    "start": 50.15,
+    "end": 50.29,
+    "id": "w135"
+  },
+  {
+    "text": "empresa",
+    "start": 50.3,
+    "end": 50.83,
+    "id": "w136"
+  },
+  {
+    "text": "todavía",
+    "start": 50.83,
+    "end": 51.36,
+    "id": "w137"
+  },
+  {
+    "text": "no",
+    "start": 51.43,
+    "end": 51.51,
+    "id": "w138"
+  },
+  {
+    "text": "tiene",
+    "start": 51.51,
+    "end": 51.89,
+    "id": "w139"
+  },
+  {
+    "text": "página",
+    "start": 51.89,
+    "end": 52.34,
+    "id": "w140"
+  },
+  {
+    "text": "web",
+    "start": 52.34,
+    "end": 52.56,
+    "id": "w141"
+  },
+  {
+    "text": "o",
+    "start": 52.56,
+    "end": 52.6,
+    "id": "w142"
+  },
+  {
+    "text": "tiene",
+    "start": 52.63,
+    "end": 53.01,
+    "id": "w143"
+  },
+  {
+    "text": "una",
+    "start": 53.01,
+    "end": 53.23,
+    "id": "w144"
+  },
+  {
+    "text": "y",
+    "start": 53.23,
+    "end": 53.3,
+    "id": "w145"
+  },
+  {
+    "text": "no",
+    "start": 53.3,
+    "end": 53.42,
+    "id": "w146"
+  },
+  {
+    "text": "te",
+    "start": 53.42,
+    "end": 53.66,
+    "id": "w147"
+  },
+  {
+    "text": "representa,",
+    "start": 53.66,
+    "end": 54.5,
+    "id": "w148"
+  },
+  {
+    "text": "escríbenos",
+    "start": 54.51,
+    "end": 55.36,
+    "id": "w149"
+  },
+  {
+    "text": "por",
+    "start": 55.38,
+    "end": 55.52,
+    "id": "w150"
+  },
+  {
+    "text": "mensaje",
+    "start": 55.52,
+    "end": 55.9,
+    "id": "w151"
+  },
+  {
+    "text": "directo",
+    "start": 55.9,
+    "end": 56.27,
+    "id": "w152"
+  },
+  {
+    "text": "y",
+    "start": 56.27,
+    "end": 56.32,
+    "id": "w153"
+  },
+  {
+    "text": "lo",
+    "start": 56.32,
+    "end": 56.43,
+    "id": "w154"
+  },
+  {
+    "text": "charlamos.",
+    "start": 56.43,
+    "end": 57.12,
+    "id": "w155"
+  }
+]
