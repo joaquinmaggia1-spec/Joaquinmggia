@@ -6,6 +6,9 @@ D = os.path.dirname(os.path.abspath(__file__))
 END = 60.0
 W = json.load(open(os.path.join(D, "assets/transcript.json")))
 W = W if isinstance(W, list) else W["words"]
+# tiempos reales de la primera frase (la voz arranca en 1.58 s; se recorta la pausa al exportar)
+for _w, (_s, _e) in zip(W[:9], [(1.58,1.66),(1.66,1.97),(1.97,2.26),(2.26,2.37),(2.37,2.78),(2.78,2.89),(2.89,3.24),(3.24,4.05),(4.05,5.25)]):
+    _w["start"], _w["end"] = _s, _e
 
 # ---------- palabras: separar tokens pegados y corregir ----------
 FIX = {"Vertisa": "Vértice", "Yalgo": "Y algo", "vendes,": "vendés,", "apareces": "aparecés",
@@ -36,7 +39,7 @@ if cur: groups.append(cur)
 
 cap_html, cap_js = [], []
 for gi, g in enumerate(groups):
-    gs = g[0][1] - 0.05 if gi else 0.0
+    gs = g[0][1] - 0.05
     nxt = groups[gi + 1][0][1] - 0.05 if gi + 1 < len(groups) else min(g[-1][2] + 1.2, END)
     dur = max(nxt - gs, 0.3)
     spans = []
@@ -53,10 +56,10 @@ for gi, g in enumerate(groups):
 def typing(pid, text, t0, t1):
     chars = "".join(f'<span class="ch" id="{pid}{i}">{html.escape(c) if c != " " else "&nbsp;"}</span>' for i, c in enumerate(text))
     step = (t1 - t0) / len(text)
-    js = [f'tl.set("#{pid}{i}",{{opacity:1}},{t0 + i*step:.3f});' for i in range(len(text))]
+    js = [f'tl.set("#{pid}{i}",{{display:"inline"}},{t0 + i*step:.3f});' for i in range(len(text))]
     return chars, js, [t0 + i*step for i in range(0, len(text), 3)]
 
-ty1, ty1js, keys1 = typing("ta", "vertice studio", 0.6, 2.3)
+ty1, ty1js, keys1 = typing("ta", "vertice studio", 1.65, 3.1)
 ty2, ty2js, keys2 = typing("tb", "vertice studio", 34.45, 35.55)
 
 LOGO = '<svg width="210" height="165" viewBox="120 210 840 660"><g fill="currentColor" fill-rule="evenodd"><path d="M411 228 H530 Q541 228 546 238 L556 264 Q561 290 539 290 H421 Q409 290 404 279 L395 255 Q389 228 411 228 Z"/><path d="M139 494 L914 241 Q945 234 942 268 L733 826 Q722 852 695 852 L649 852 Q622 852 611 826 L483 486 Q470 456 439 461 L143 505 Q133 505 139 494 Z M633 421 L813 383 Q834 382 830 402 L734 666 Q719 683 704 666 L621 441 Q617 424 633 421 Z"/></g></svg>'
@@ -76,8 +79,8 @@ def sfx(sid, f, t, d, v):
 
 for i, t in enumerate(keys1): sfx(f"k1_{i}", "key-press.mp3", t, 0.2, 0.45)
 for i, t in enumerate(keys2): sfx(f"k2_{i}", "key-press.mp3", t, 0.2, 0.45)
-sfx("p-q", "pop.mp3", 2.6, 0.5, 0.6)
-sfx("wh1", "whoosh.mp3", 4.75, 0.57, 0.5)
+sfx("p-q", "pop.mp3", 3.65, 0.5, 0.6)
+sfx("wh1", "whoosh.mp3", 5.15, 0.57, 0.5)
 sfx("wh2", "whoosh-short.mp3", 7.85, 0.57, 0.45)
 for i, t in enumerate([8.0, 8.55, 10.1]): sfx(f"p-r{i}", "pop.mp3", t, 0.5, 0.5)
 sfx("im-no", "impact-bass-1.mp3", 11.15, 1.4, 0.5)
@@ -123,7 +126,7 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:var(--cre
 /* buscador */
 .search {{ position:absolute; left:110px; width:860px; height:132px; background:#fff; border-radius:66px; box-shadow:0 14px 40px rgba(20,20,20,.18); display:flex; align-items:center; padding:0 44px; gap:26px; }}
 .search .q {{ font-size:46px; font-weight:600; color:var(--tinta); white-space:nowrap; }}
-.ch {{ opacity:0; }}
+.ch {{ display:none; }}
 .caret {{ display:inline-block; width:4px; height:52px; background:var(--bordo); vertical-align:middle; margin-left:4px; }}
 /* resultados */
 .res {{ position:absolute; left:110px; width:860px; height:190px; background:#fff; border-radius:26px; padding:28px 40px; box-shadow:0 8px 24px rgba(20,20,20,.12); }}
@@ -159,15 +162,15 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:var(--cre
 <div id="root" data-composition-id="main" data-start="0" data-duration="{END}" data-width="1080" data-height="1920">
 
 <!-- 1 · BUSCADOR 0–4.8 -->
-<div id="s1" class="clip bg" data-start="0" data-duration="4.8" data-track-index="1" data-track-kind="graphics" style="background:#fff">
+<div id="s1" class="clip bg" data-start="0" data-duration="5.2" data-track-index="1" data-track-kind="graphics" style="background:#fff">
   <div class="blk" id="s1-t" style="top:440px">{glogo(190)}</div>
   <div class="gsearch" id="s1-s" style="top:700px">{LUPA}<div class="q">{ty1}<span class="caret" id="cr1"></span></div></div>
   <div class="blk" style="top:960px"><span class="stk" id="s1-k" style="font-size:84px;background:var(--bordo);color:var(--crema)">¿QUÉ ENCUENTRA?</span></div>
 </div>
 
 <!-- 2a · VIDEO CELU 4.8–7.9 -->
-<div id="s2a-w" style="position:absolute;inset:0;z-index:0"><video id="v-celu" class="clip" src="assets/video/hook-celu.mp4" data-start="4.8" data-duration="3.1" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video></div>
-<div id="s2a" class="clip bg" data-start="4.8" data-duration="3.1" data-track-index="1" data-track-kind="graphics">
+<div id="s2a-w" style="position:absolute;inset:0;z-index:0"><video id="v-celu" class="clip" src="assets/video/hook-celu.mp4" data-start="5.2" data-duration="2.7" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video></div>
+<div id="s2a" class="clip bg" data-start="5.2" data-duration="2.7" data-track-index="1" data-track-kind="graphics">
   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,20,.6) 0%,rgba(20,20,20,.1) 45%,rgba(20,20,20,0) 100%)"></div>
   <div class="blk heavy" id="s2a-t" style="top:300px;font-size:104px;color:var(--crema)">BUSCAN<br><span class="serif" style="font-weight:500;font-size:86px">antes de comprar</span></div>
 </div>
@@ -270,14 +273,14 @@ const IN = (sel, t, from) => tl.fromTo(sel, Object.assign({{opacity:0, y:40}}, f
 const STK = (sel, t, r) => tl.fromTo(sel, {{opacity:0, scale:1.5, rotation:r*2.5}}, {{opacity:1, scale:1, rotation:r, duration:0.4, ease:"back.out(1.7)"}}, t);
 
 // 1
-tl.fromTo("#s1-t", {{opacity:0, scale:0.85}}, {{opacity:1, scale:1, duration:0.4, ease:"expo.out"}}, 0.05); IN("#s1-s", 0.2, {{y:0, scale:0.9}});
+tl.fromTo("#s1-t", {{opacity:0, scale:0.85}}, {{opacity:1, scale:1, duration:0.4, ease:"expo.out"}}, 1.0); IN("#s1-s", 1.05, {{y:0, scale:0.9}});
 
 {"".join(ty1js)}
-tl.fromTo("#cr1", {{opacity:1}}, {{opacity:0, duration:0.25, repeat:8, yoyo:true, ease:"none"}}, 2.3);
-STK("#s1-k", 2.6, -5);
+tl.fromTo("#cr1", {{opacity:1}}, {{opacity:0, duration:0.25, repeat:8, yoyo:true, ease:"none"}}, 3.1);
+STK("#s1-k", 3.65, -5);
 // 2a
-tl.fromTo("#s2a-w", {{scale:1.12}}, {{scale:1, duration:3.1, ease:"power1.out"}}, 4.8);
-IN("#s2a-t", 5.6);
+tl.fromTo("#s2a-w", {{scale:1.12}}, {{scale:1, duration:2.7, ease:"power1.out"}}, 5.2);
+IN("#s2a-t", 5.75);
 // 2b
 IN("#s2b-t", 7.95);
 STK("#ch1", 8.0, -4); STK("#ch2", 8.55, 3); STK("#ch3", 10.1, -3);

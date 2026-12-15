@@ -24,7 +24,7 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:var(--crem
 /* buscador */
 .search { position:absolute; left:110px; width:860px; height:132px; background:#fff; border-radius:66px; box-shadow:0 14px 40px rgba(20,20,20,.18); display:flex; align-items:center; padding:0 44px; gap:26px; }
 .search .q { font-size:46px; font-weight:600; color:var(--tinta); white-space:nowrap; }
-.ch { opacity:0; }
+.ch { display:none; }
 .caret { display:inline-block; width:4px; height:52px; background:var(--bordo); vertical-align:middle; margin-left:4px; }
 /* resultados */
 .res { position:absolute; left:110px; width:860px; height:190px; background:#fff; border-radius:26px; padding:28px 40px; box-shadow:0 8px 24px rgba(20,20,20,.12); }
@@ -60,15 +60,15 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:var(--crem
 <div id="root" data-composition-id="main" data-start="0" data-duration="60.0" data-width="1080" data-height="1920">
 
 <!-- 1 · BUSCADOR 0–4.8 -->
-<div id="s1" class="clip bg" data-start="0" data-duration="4.8" data-track-index="1" data-track-kind="graphics" style="background:#fff">
+<div id="s1" class="clip bg" data-start="0" data-duration="5.2" data-track-index="1" data-track-kind="graphics" style="background:#fff">
   <div class="blk" id="s1-t" style="top:440px"><span class="glogo" style="font-size:190px"><span style="color:#4285F4">G</span><span style="color:#EA4335">o</span><span style="color:#FBBC05">o</span><span style="color:#4285F4">g</span><span style="color:#34A853">l</span><span style="color:#EA4335">e</span></span></div>
   <div class="gsearch" id="s1-s" style="top:700px"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><div class="q"><span class="ch" id="ta0">v</span><span class="ch" id="ta1">e</span><span class="ch" id="ta2">r</span><span class="ch" id="ta3">t</span><span class="ch" id="ta4">i</span><span class="ch" id="ta5">c</span><span class="ch" id="ta6">e</span><span class="ch" id="ta7">&nbsp;</span><span class="ch" id="ta8">s</span><span class="ch" id="ta9">t</span><span class="ch" id="ta10">u</span><span class="ch" id="ta11">d</span><span class="ch" id="ta12">i</span><span class="ch" id="ta13">o</span><span class="caret" id="cr1"></span></div></div>
   <div class="blk" style="top:960px"><span class="stk" id="s1-k" style="font-size:84px;background:var(--bordo);color:var(--crema)">¿QUÉ ENCUENTRA?</span></div>
 </div>
 
 <!-- 2a · VIDEO CELU 4.8–7.9 -->
-<div id="s2a-w" style="position:absolute;inset:0;z-index:0"><video id="v-celu" class="clip" src="assets/video/hook-celu.mp4" data-start="4.8" data-duration="3.1" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video></div>
-<div id="s2a" class="clip bg" data-start="4.8" data-duration="3.1" data-track-index="1" data-track-kind="graphics">
+<div id="s2a-w" style="position:absolute;inset:0;z-index:0"><video id="v-celu" class="clip" src="assets/video/hook-celu.mp4" data-start="5.2" data-duration="2.7" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video></div>
+<div id="s2a" class="clip bg" data-start="5.2" data-duration="2.7" data-track-index="1" data-track-kind="graphics">
   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,20,.6) 0%,rgba(20,20,20,.1) 45%,rgba(20,20,20,0) 100%)"></div>
   <div class="blk heavy" id="s2a-t" style="top:300px;font-size:104px;color:var(--crema)">BUSCAN<br><span class="serif" style="font-weight:500;font-size:86px">antes de comprar</span></div>
 </div>
@@ -156,9 +156,9 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:var(--crem
 
 <!-- SUBTÍTULOS -->
 <div id="caps" data-track-kind="captions" style="position:absolute;inset:0;z-index:30">
-<div id="c0" class="clip cap" data-start="0.000" data-duration="1.430" data-track-index="9"><div class="plate" id="cp0"><span class="cw" id="w0_0">SI</span> <span class="cw" id="w0_1">ALGUIEN</span> <span class="cw" id="w0_2">BUSCA</span> <span class="cw" id="w0_3">TU</span></div></div>
-<div id="c1" class="clip cap" data-start="1.430" data-duration="1.500" data-track-index="9"><div class="plate" id="cp1"><span class="cw" id="w1_0">EMPRESA</span> <span class="cw" id="w1_1">EN</span> <span class="cw" id="w1_2">GOOGLE</span> <span class="cw" id="w1_3">HOY,</span></div></div>
-<div id="c2" class="clip cap" data-start="2.930" data-duration="1.810" data-track-index="9"><div class="plate" id="cp2"><span class="cw" id="w2_0">¿QUÉ</span> <span class="cw" id="w2_1">ENCUENTRA?</span></div></div>
+<div id="c0" class="clip cap" data-start="1.530" data-duration="0.790" data-track-index="9"><div class="plate" id="cp0"><span class="cw" id="w0_0">SI</span> <span class="cw" id="w0_1">ALGUIEN</span> <span class="cw" id="w0_2">BUSCA</span> <span class="cw" id="w0_3">TU</span></div></div>
+<div id="c1" class="clip cap" data-start="2.320" data-duration="1.275" data-track-index="9"><div class="plate" id="cp1"><span class="cw" id="w1_0">EMPRESA</span> <span class="cw" id="w1_1">EN</span> <span class="cw" id="w1_2">GOOGLE</span> <span class="cw" id="w1_3">HOY,</span></div></div>
+<div id="c2" class="clip cap" data-start="3.595" data-duration="1.145" data-track-index="9"><div class="plate" id="cp2"><span class="cw" id="w2_0">¿QUÉ</span> <span class="cw" id="w2_1">ENCUENTRA?</span></div></div>
 <div id="c3" class="clip cap" data-start="4.740" data-duration="1.440" data-track-index="9"><div class="plate" id="cp3"><span class="cw" id="w3_0">HOY</span> <span class="cw" id="w3_1">LA</span> <span class="cw" id="w3_2">GENTE</span> <span class="cw" id="w3_3">BUSCA</span></div></div>
 <div id="c4" class="clip cap" data-start="6.180" data-duration="1.310" data-track-index="9"><div class="plate" id="cp4"><span class="cw" id="w4_0">ANTES</span> <span class="cw" id="w4_1">DE</span> <span class="cw" id="w4_2">COMPRAR,</span></div></div>
 <div id="c5" class="clip cap" data-start="7.490" data-duration="0.880" data-track-index="9"><div class="plate" id="cp5"><span class="cw" id="w5_0">MIRA</span> <span class="cw" id="w5_1">TU</span> <span class="cw" id="w5_2">WEB,</span></div></div>
@@ -207,18 +207,18 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:var(--crem
 <img id="paper" class="clip" src="assets/img/papel.jpg" alt="" data-start="0" data-duration="60.0" data-track-index="2" data-layout-ignore style="z-index:40" />
 
 <audio id="mezcla" src="assets/mezcla.mp3" data-start="0" data-duration="59.9" data-track-index="6" data-volume="1"></audio>
-<audio id="k1_0" src="assets/sfx/key-press.mp3" data-start="0.60" data-duration="0.2" data-track-index="3" data-volume="0.45"></audio>
-<audio id="k1_1" src="assets/sfx/key-press.mp3" data-start="0.96" data-duration="0.2" data-track-index="4" data-volume="0.45"></audio>
-<audio id="k1_2" src="assets/sfx/key-press.mp3" data-start="1.33" data-duration="0.2" data-track-index="5" data-volume="0.45"></audio>
-<audio id="k1_3" src="assets/sfx/key-press.mp3" data-start="1.69" data-duration="0.2" data-track-index="3" data-volume="0.45"></audio>
-<audio id="k1_4" src="assets/sfx/key-press.mp3" data-start="2.06" data-duration="0.2" data-track-index="4" data-volume="0.45"></audio>
+<audio id="k1_0" src="assets/sfx/key-press.mp3" data-start="1.65" data-duration="0.2" data-track-index="3" data-volume="0.45"></audio>
+<audio id="k1_1" src="assets/sfx/key-press.mp3" data-start="1.96" data-duration="0.2" data-track-index="4" data-volume="0.45"></audio>
+<audio id="k1_2" src="assets/sfx/key-press.mp3" data-start="2.27" data-duration="0.2" data-track-index="5" data-volume="0.45"></audio>
+<audio id="k1_3" src="assets/sfx/key-press.mp3" data-start="2.58" data-duration="0.2" data-track-index="3" data-volume="0.45"></audio>
+<audio id="k1_4" src="assets/sfx/key-press.mp3" data-start="2.89" data-duration="0.2" data-track-index="4" data-volume="0.45"></audio>
 <audio id="k2_0" src="assets/sfx/key-press.mp3" data-start="34.45" data-duration="0.2" data-track-index="5" data-volume="0.45"></audio>
 <audio id="k2_1" src="assets/sfx/key-press.mp3" data-start="34.69" data-duration="0.2" data-track-index="3" data-volume="0.45"></audio>
 <audio id="k2_2" src="assets/sfx/key-press.mp3" data-start="34.92" data-duration="0.2" data-track-index="4" data-volume="0.45"></audio>
 <audio id="k2_3" src="assets/sfx/key-press.mp3" data-start="35.16" data-duration="0.2" data-track-index="5" data-volume="0.45"></audio>
 <audio id="k2_4" src="assets/sfx/key-press.mp3" data-start="35.39" data-duration="0.2" data-track-index="3" data-volume="0.45"></audio>
-<audio id="p-q" src="assets/sfx/pop.mp3" data-start="2.60" data-duration="0.5" data-track-index="4" data-volume="0.6"></audio>
-<audio id="wh1" src="assets/sfx/whoosh.mp3" data-start="4.75" data-duration="0.57" data-track-index="5" data-volume="0.5"></audio>
+<audio id="p-q" src="assets/sfx/pop.mp3" data-start="3.65" data-duration="0.5" data-track-index="4" data-volume="0.6"></audio>
+<audio id="wh1" src="assets/sfx/whoosh.mp3" data-start="5.15" data-duration="0.57" data-track-index="5" data-volume="0.5"></audio>
 <audio id="wh2" src="assets/sfx/whoosh-short.mp3" data-start="7.85" data-duration="0.57" data-track-index="3" data-volume="0.45"></audio>
 <audio id="p-r0" src="assets/sfx/pop.mp3" data-start="8.00" data-duration="0.5" data-track-index="4" data-volume="0.5"></audio>
 <audio id="p-r1" src="assets/sfx/pop.mp3" data-start="8.55" data-duration="0.5" data-track-index="5" data-volume="0.5"></audio>
@@ -253,14 +253,14 @@ const IN = (sel, t, from) => tl.fromTo(sel, Object.assign({opacity:0, y:40}, fro
 const STK = (sel, t, r) => tl.fromTo(sel, {opacity:0, scale:1.5, rotation:r*2.5}, {opacity:1, scale:1, rotation:r, duration:0.4, ease:"back.out(1.7)"}, t);
 
 // 1
-tl.fromTo("#s1-t", {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.4, ease:"expo.out"}, 0.05); IN("#s1-s", 0.2, {y:0, scale:0.9});
+tl.fromTo("#s1-t", {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.4, ease:"expo.out"}, 1.0); IN("#s1-s", 1.05, {y:0, scale:0.9});
 
-tl.set("#ta0",{opacity:1},0.600);tl.set("#ta1",{opacity:1},0.721);tl.set("#ta2",{opacity:1},0.843);tl.set("#ta3",{opacity:1},0.964);tl.set("#ta4",{opacity:1},1.086);tl.set("#ta5",{opacity:1},1.207);tl.set("#ta6",{opacity:1},1.329);tl.set("#ta7",{opacity:1},1.450);tl.set("#ta8",{opacity:1},1.571);tl.set("#ta9",{opacity:1},1.693);tl.set("#ta10",{opacity:1},1.814);tl.set("#ta11",{opacity:1},1.936);tl.set("#ta12",{opacity:1},2.057);tl.set("#ta13",{opacity:1},2.179);
-tl.fromTo("#cr1", {opacity:1}, {opacity:0, duration:0.25, repeat:8, yoyo:true, ease:"none"}, 2.3);
-STK("#s1-k", 2.6, -5);
+tl.set("#ta0",{display:"inline"},1.650);tl.set("#ta1",{display:"inline"},1.754);tl.set("#ta2",{display:"inline"},1.857);tl.set("#ta3",{display:"inline"},1.961);tl.set("#ta4",{display:"inline"},2.064);tl.set("#ta5",{display:"inline"},2.168);tl.set("#ta6",{display:"inline"},2.271);tl.set("#ta7",{display:"inline"},2.375);tl.set("#ta8",{display:"inline"},2.479);tl.set("#ta9",{display:"inline"},2.582);tl.set("#ta10",{display:"inline"},2.686);tl.set("#ta11",{display:"inline"},2.789);tl.set("#ta12",{display:"inline"},2.893);tl.set("#ta13",{display:"inline"},2.996);
+tl.fromTo("#cr1", {opacity:1}, {opacity:0, duration:0.25, repeat:8, yoyo:true, ease:"none"}, 3.1);
+STK("#s1-k", 3.65, -5);
 // 2a
-tl.fromTo("#s2a-w", {scale:1.12}, {scale:1, duration:3.1, ease:"power1.out"}, 4.8);
-IN("#s2a-t", 5.6);
+tl.fromTo("#s2a-w", {scale:1.12}, {scale:1, duration:2.7, ease:"power1.out"}, 5.2);
+IN("#s2a-t", 5.75);
 // 2b
 IN("#s2b-t", 7.95);
 STK("#ch1", 8.0, -4); STK("#ch2", 8.55, 3); STK("#ch3", 10.1, -3);
@@ -287,7 +287,7 @@ tl.fromTo("#s5-card", {opacity:0, y:60}, {opacity:1, y:0, duration:0.45, ease:"e
 tl.to("#s5-up", {strokeDashoffset:0, duration:0.5, ease:"power2.inOut"}, 33.8);
 // 6
 IN("#s6-s", 34.4, {y:0, scale:0.9});
-tl.set("#tb0",{opacity:1},34.450);tl.set("#tb1",{opacity:1},34.529);tl.set("#tb2",{opacity:1},34.607);tl.set("#tb3",{opacity:1},34.686);tl.set("#tb4",{opacity:1},34.764);tl.set("#tb5",{opacity:1},34.843);tl.set("#tb6",{opacity:1},34.921);tl.set("#tb7",{opacity:1},35.000);tl.set("#tb8",{opacity:1},35.079);tl.set("#tb9",{opacity:1},35.157);tl.set("#tb10",{opacity:1},35.236);tl.set("#tb11",{opacity:1},35.314);tl.set("#tb12",{opacity:1},35.393);tl.set("#tb13",{opacity:1},35.471);
+tl.set("#tb0",{display:"inline"},34.450);tl.set("#tb1",{display:"inline"},34.529);tl.set("#tb2",{display:"inline"},34.607);tl.set("#tb3",{display:"inline"},34.686);tl.set("#tb4",{display:"inline"},34.764);tl.set("#tb5",{display:"inline"},34.843);tl.set("#tb6",{display:"inline"},34.921);tl.set("#tb7",{display:"inline"},35.000);tl.set("#tb8",{display:"inline"},35.079);tl.set("#tb9",{display:"inline"},35.157);tl.set("#tb10",{display:"inline"},35.236);tl.set("#tb11",{display:"inline"},35.314);tl.set("#tb12",{display:"inline"},35.393);tl.set("#tb13",{display:"inline"},35.471);
 tl.fromTo("#s6-tabs", {opacity:0}, {opacity:1, duration:0.3}, 35.55); IN("#r4", 35.6, {y:120}); IN("#r5", 35.7, {y:120});
 tl.to("#r4", {y:220, opacity:0.45, duration:0.5, ease:"power3.inOut"}, 36.25);
 tl.to("#r5", {y:-220, duration:0.5, ease:"power3.inOut"}, 36.25);
@@ -311,29 +311,29 @@ tl.to("#s8-cta", {scale:0.94, duration:0.08, ease:"power2.in"}, 55.4);
 tl.to("#s8-cta", {scale:1, duration:0.2, ease:"back.out(2)"}, 55.48);
 
 // subtítulos
-tl.set("#w0_0",{color:"#CBD186"},0.020);
-tl.set("#w0_0",{color:"#F5F0E8"},0.160);
-tl.set("#w0_1",{color:"#CBD186"},0.160);
-tl.set("#w0_1",{color:"#F5F0E8"},0.740);
-tl.set("#w0_2",{color:"#CBD186"},0.740);
-tl.set("#w0_2",{color:"#F5F0E8"},1.150);
-tl.set("#w0_3",{color:"#CBD186"},1.150);
-tl.set("#w0_3",{color:"#F5F0E8"},1.410);
-tl.fromTo("#cp0",{opacity:0,y:18},{opacity:1,y:0,duration:0.18,ease:"power2.out"},0.000);
-tl.set("#w1_0",{color:"#CBD186"},1.480);
-tl.set("#w1_0",{color:"#F5F0E8"},1.890);
-tl.set("#w1_1",{color:"#CBD186"},1.890);
-tl.set("#w1_1",{color:"#F5F0E8"},2.050);
-tl.set("#w1_2",{color:"#CBD186"},2.050);
-tl.set("#w1_2",{color:"#F5F0E8"},2.540);
-tl.set("#w1_3",{color:"#CBD186"},2.540);
-tl.set("#w1_3",{color:"#F5F0E8"},2.910);
-tl.fromTo("#cp1",{opacity:0,y:18},{opacity:1,y:0,duration:0.18,ease:"power2.out"},1.430);
-tl.set("#w2_0",{color:"#CBD186"},2.980);
-tl.set("#w2_0",{color:"#F5F0E8"},3.420);
-tl.set("#w2_1",{color:"#CBD186"},3.420);
+tl.set("#w0_0",{color:"#CBD186"},1.580);
+tl.set("#w0_0",{color:"#F5F0E8"},1.670);
+tl.set("#w0_1",{color:"#CBD186"},1.660);
+tl.set("#w0_1",{color:"#F5F0E8"},1.970);
+tl.set("#w0_2",{color:"#CBD186"},1.970);
+tl.set("#w0_2",{color:"#F5F0E8"},2.260);
+tl.set("#w0_3",{color:"#CBD186"},2.260);
+tl.set("#w0_3",{color:"#F5F0E8"},2.350);
+tl.fromTo("#cp0",{opacity:0,y:18},{opacity:1,y:0,duration:0.18,ease:"power2.out"},1.530);
+tl.set("#w1_0",{color:"#CBD186"},2.370);
+tl.set("#w1_0",{color:"#F5F0E8"},2.780);
+tl.set("#w1_1",{color:"#CBD186"},2.780);
+tl.set("#w1_1",{color:"#F5F0E8"},2.890);
+tl.set("#w1_2",{color:"#CBD186"},2.890);
+tl.set("#w1_2",{color:"#F5F0E8"},3.240);
+tl.set("#w1_3",{color:"#CBD186"},3.240);
+tl.set("#w1_3",{color:"#F5F0E8"},3.575);
+tl.fromTo("#cp1",{opacity:0,y:18},{opacity:1,y:0,duration:0.18,ease:"power2.out"},2.320);
+tl.set("#w2_0",{color:"#CBD186"},3.645);
+tl.set("#w2_0",{color:"#F5F0E8"},4.050);
+tl.set("#w2_1",{color:"#CBD186"},4.050);
 tl.set("#w2_1",{color:"#F5F0E8"},4.720);
-tl.fromTo("#cp2",{opacity:0,y:18},{opacity:1,y:0,duration:0.18,ease:"power2.out"},2.930);
+tl.fromTo("#cp2",{opacity:0,y:18},{opacity:1,y:0,duration:0.18,ease:"power2.out"},3.595);
 tl.set("#w3_0",{color:"#CBD186"},4.790);
 tl.set("#w3_0",{color:"#F5F0E8"},5.030);
 tl.set("#w3_1",{color:"#CBD186"},5.030);
