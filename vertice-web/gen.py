@@ -116,6 +116,7 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:var(--cre
 .bg {{ position:absolute; inset:0; }}
 .blk {{ position:absolute; left:110px; width:860px; text-align:center; }}
 .heavy {{ font-weight:900; letter-spacing:-0.03em; line-height:.95; }}
+#s7 .blk {{ text-shadow:0 6px 30px rgba(0,0,0,.6); }}
 .serif {{ font-family:"Playfair Display",serif; font-style:italic; font-weight:500; }}
 .serif-b {{ font-family:"Playfair Display",serif; font-weight:800; letter-spacing:.02em; }}
 .stk {{ display:inline-block; padding:16px 32px 18px; border-radius:14px; font-family:"Poppins",sans-serif; font-weight:800; letter-spacing:-0.01em; box-shadow:0 10px 26px rgba(0,0,0,.22); }}
@@ -234,8 +235,11 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:var(--cre
 
 <!-- 7 · VENDEDOR 24 HS 43.65–50.0 -->
 <div id="s7" class="clip bg" data-start="43.65" data-duration="6.35" data-track-index="1" data-track-kind="graphics" style="background:var(--tinta)">
-  <div class="blk serif" style="top:230px;font-size:72px;color:var(--crema)" id="s7-a">No es solo estar en internet…</div>
-  <svg id="s7-clk" width="300" height="300" viewBox="0 0 300 300" style="position:absolute;left:390px;top:470px"><circle cx="150" cy="150" r="138" fill="none" stroke="#cbd186" stroke-width="12"/><g id="s7-h"><line x1="150" y1="150" x2="150" y2="40" stroke="#f5f0e8" stroke-width="12" stroke-linecap="round"/></g><g id="s7-m"><line x1="150" y1="150" x2="150" y2="80" stroke="#cbd186" stroke-width="14" stroke-linecap="round"/></g><circle cx="150" cy="150" r="14" fill="#f5f0e8"/></svg>
+  <img id="s7-web" src="assets/img/diagnostico-web.jpg" alt="" style="position:absolute;left:0;top:0;width:1080px;height:5815px" />
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(8,12,10,.55) 0%,rgba(8,12,10,.4) 60%,rgba(8,12,10,.3) 100%)"></div>
+  <div class="blk" style="top:230px" id="s7-a"><span class="serif" style="display:inline-block;font-size:66px;color:var(--crema);background:rgba(10,14,12,.88);border-radius:26px;padding:14px 34px 20px">No es solo estar<br>en internet…</span></div>
+  <svg id="s7-clk" width="300" height="300" viewBox="0 0 300 300" style="position:absolute;left:390px;top:470px"><circle cx="150" cy="150" r="138" fill="rgba(10,14,12,.9)" stroke="#cbd186" stroke-width="12"/><g id="s7-h"><line x1="150" y1="150" x2="150" y2="40" stroke="#f5f0e8" stroke-width="12" stroke-linecap="round"/></g><g id="s7-m"><line x1="150" y1="150" x2="150" y2="80" stroke="#cbd186" stroke-width="14" stroke-linecap="round"/></g><circle cx="150" cy="150" r="14" fill="#f5f0e8"/></svg>
+  <div id="s7-card" style="position:absolute;left:120px;top:785px;width:840px;height:370px;border-radius:36px;background:rgba(10,14,12,.96)"></div>
   <div class="blk heavy" style="top:810px;font-size:96px;color:var(--oliva)" id="s7-b">TU VENDEDOR</div>
   <div class="blk heavy" style="top:920px;font-size:190px;color:var(--crema)" id="s7-c">24 HS</div>
 </div>
@@ -309,11 +313,12 @@ STK("#nd1", 37.45, -3); tl.fromTo("#ar1", {{opacity:0, x:-30}}, {{opacity:1, x:0
 STK("#nd2", 39.45, 3); tl.fromTo("#ar2", {{opacity:0, x:-30}}, {{opacity:1, x:0, duration:0.3}}, 42.2);
 STK("#nd3", 42.5, -3);
 // 7
+tl.fromTo("#s7-web", {{y:0}}, {{y:-3600, duration:6.35, ease:"none"}}, 43.65);
 IN("#s7-a", 43.75);
 tl.fromTo("#s7-clk", {{opacity:0, scale:0.6}}, {{opacity:1, scale:1, duration:0.45, ease:"back.out(1.6)"}}, 45.9);
 tl.fromTo("#s7-m", {{rotation:0, svgOrigin:"150 150"}}, {{rotation:1440, svgOrigin:"150 150", duration:4, ease:"power1.inOut"}}, 45.95);
 tl.fromTo("#s7-h", {{rotation:0, svgOrigin:"150 150"}}, {{rotation:120, svgOrigin:"150 150", duration:4, ease:"power1.inOut"}}, 45.95);
-IN("#s7-b", 46.8); IN("#s7-c", 48.95, {{scale:1.4, y:0}});
+tl.fromTo("#s7-card", {{opacity:0, scaleY:0.6}}, {{opacity:1, scaleY:1, duration:0.4, ease:"expo.out"}}, 46.7); IN("#s7-b", 46.8); IN("#s7-c", 48.95, {{scale:1.4, y:0}});
 // 8
 tl.fromTo("#s8-lg", {{opacity:0, scale:0.5, rotation:-25}}, {{opacity:1, scale:1, rotation:0, duration:0.5, ease:"back.out(1.5)"}}, 50.05);
 IN("#s8-w", 50.25); IN("#s8-a", 50.9);
