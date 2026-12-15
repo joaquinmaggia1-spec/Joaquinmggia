@@ -56,8 +56,8 @@ def typing(pid, text, t0, t1):
     js = [f'tl.set("#{pid}{i}",{{opacity:1}},{t0 + i*step:.3f});' for i in range(len(text))]
     return chars, js, [t0 + i*step for i in range(0, len(text), 3)]
 
-ty1, ty1js, keys1 = typing("ta", "cenit drone", 0.6, 2.2)
-ty2, ty2js, keys2 = typing("tb", "cenit drone", 34.5, 35.5)
+ty1, ty1js, keys1 = typing("ta", "vertice studio", 0.6, 2.3)
+ty2, ty2js, keys2 = typing("tb", "vertice studio", 34.45, 35.55)
 
 LOGO = '<svg width="210" height="165" viewBox="120 210 840 660"><g fill="currentColor" fill-rule="evenodd"><path d="M411 228 H530 Q541 228 546 238 L556 264 Q561 290 539 290 H421 Q409 290 404 279 L395 255 Q389 228 411 228 Z"/><path d="M139 494 L914 241 Q945 234 942 268 L733 826 Q722 852 695 852 L649 852 Q622 852 611 826 L483 486 Q470 456 439 461 L143 505 Q133 505 139 494 Z M633 421 L813 383 Q834 382 830 402 L734 666 Q719 683 704 666 L621 441 Q617 424 633 421 Z"/></g></svg>'
 LUPA = '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>'
@@ -221,8 +221,8 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:var(--cre
   <div style="position:absolute;left:70px;top:200px" id="s6-g">{glogo(76)}</div>
   <div class="gsearch" id="s6-s" style="top:290px;left:70px;width:940px;height:110px">{LUPA}<div class="q">{ty2}<span class="caret"></span></div></div>
   <div class="gtabs" id="s6-tabs"><span class="on">Todo</span><span>Imágenes</span><span>Videos</span><span>Maps</span><span>Noticias</span></div>
-  <div class="gres" id="r4" style="top:640px"><div class="gsite"><div class="gfav" style="background:#e8eaed;color:#5f6368">D</div><div><div class="gname">Drones Córdoba</div><div class="gurl">dronescordoba.com.ar</div></div></div><div class="gtit">Servicios de drones en Córdoba</div><div class="gsn">Directorio de pilotos y empresas de filmación aérea…</div></div>
-  <div class="gres" id="r5" style="top:860px"><div class="gsite"><div class="gfav" style="background:#141414;color:#d4ff3a">C</div><div><div class="gname">CENIT</div><div class="gurl">cenitdron.vercel.app</div></div></div><div class="gtit">CENIT · Servicios de dron</div><div class="gsn">Tomas aéreas y vuelos FPV para pueblos, empresas, loteos, campo y eventos. Toda Córdoba.</div></div>
+  <div class="gres" id="r4" style="top:640px"><div class="gsite"><div class="gfav" style="background:#e8eaed;color:#5f6368">A</div><div><div class="gname">Agencias de marketing</div><div class="gurl">agenciasmarketing.com.ar</div></div></div><div class="gtit">Agencias de marketing en Córdoba</div><div class="gsn">Directorio de agencias de diseño, redes y desarrollo web…</div></div>
+  <div class="gres" id="r5" style="top:860px"><div class="gsite"><div class="gfav" style="background:#65023d;color:#f5f0e8">V</div><div><div class="gname">Vértice Studio</div><div class="gurl">instagram.com/somos.verticestudio</div></div></div><div class="gtit">Vértice Studio · Agencia de marketing</div><div class="gsn">Estrategia, contenido, branding, pauta y páginas web para empresas.</div></div>
   <div style="position:absolute;left:820px;top:610px" id="s6-n1"><span class="stk" style="font-size:56px;background:var(--bordo);color:var(--crema)">#1</span></div>
   <div style="position:absolute;left:0;top:960px;width:1080px;text-align:center;white-space:nowrap" id="s6-ch">
     <span class="node" id="nd1" style="background:var(--tinta);color:var(--crema)">PERSONA</span><span class="arrow" id="ar1">→</span><span class="node" id="nd2" style="background:var(--oliva);color:var(--bordo)">CONSULTA</span><span class="arrow" id="ar2">→</span><span class="node" id="nd3" style="background:var(--bordo);color:var(--crema)">VENTA $</span>
