@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,800;1,500&family=Poppins:wght@700;800&family=Roboto:wght@400;500&display=block" />
+<style>
+@font-face { font-family:"MontserratV"; src:url("../assets/fonts/montserrat-var.woff2") format("woff2"); font-weight:100 900; }
+:root { --bordo:#65023d; --crema:#f5f0e8; --oliva:#cbd186; --tinta:#141414; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#333; font-family:"MontserratV",sans-serif; }
+.slide { position:relative; width:1080px; height:1350px; overflow:hidden; background:var(--tinta); color:var(--crema); margin-bottom:20px; }
+.paper { position:absolute; inset:0; background:url("../assets/img/papel.jpg") center/cover; mix-blend-mode:multiply; opacity:.3; pointer-events:none; z-index:50; }
+.paper.dark { mix-blend-mode:screen; opacity:.07; }
+.top { position:absolute; left:80px; right:80px; top:64px; display:flex; justify-content:space-between; align-items:center; font-weight:700; font-size:24px; letter-spacing:.14em; z-index:20; }
+.top .wm { font-family:"Playfair Display",serif; font-weight:800; letter-spacing:.06em; font-size:28px; }
+.top .wm i { font-weight:500; font-size:22px; color:var(--oliva); letter-spacing:0; }
+.tag { display:inline-block; background:var(--oliva); color:var(--tinta); font-weight:800; font-size:22px; letter-spacing:.16em; padding:8px 16px; }
+.h { font-weight:900; letter-spacing:-0.035em; line-height:.98; }
+.hl { background:var(--oliva); color:var(--tinta); padding:0 14px; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+.serif { font-family:"Playfair Display",serif; font-style:italic; font-weight:500; }
+.stk { display:inline-block; font-family:"Poppins",sans-serif; font-weight:800; padding:14px 30px 16px; border-radius:14px; box-shadow:0 12px 30px rgba(0,0,0,.35); }
+.foot { position:absolute; left:80px; right:80px; bottom:60px; display:flex; justify-content:space-between; align-items:center; font-size:24px; font-weight:600; opacity:.85; z-index:20; }
+.arrow { width:62px; height:62px; border-radius:50%; border:3px solid currentColor; display:flex; align-items:center; justify-content:center; font-size:30px; }
+/* google */
+.glogo { font-family:"Poppins",sans-serif; font-weight:700; letter-spacing:-0.04em; line-height:1; }
+.gsearch { position:absolute; background:#fff; border:2px solid #dfe1e5; border-radius:60px; display:flex; align-items:center; gap:22px; padding:0 36px; box-shadow:0 10px 30px rgba(0,0,0,.25); }
+.gsearch .q { font-family:"Roboto",sans-serif; font-size:40px; color:#202124; }
+.gres { background:#fff; border-radius:28px; padding:30px 36px; color:#202124; box-shadow:0 14px 36px rgba(0,0,0,.3); }
+.gsite { display:flex; align-items:center; gap:16px; }
+.gfav { width:54px; height:54px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:28px; }
+.gname { font-size:28px; font-weight:600; }
+.gurl { font-size:24px; color:#4d5156; }
+.gtit { font-family:"Roboto",sans-serif; font-size:40px; color:#1a0dab; margin-top:10px; }
+.gsn { font-size:26px; color:#4d5156; margin-top:6px; line-height:1.35; }
+.phone { position:absolute; width:430px; height:860px; border-radius:58px; background:#0b0b0b; padding:18px; box-shadow:0 30px 70px rgba(0,0,0,.5); border:2px solid #333; }
+.scr { width:100%; height:100%; border-radius:42px; overflow:hidden; position:relative; background:#fff; }
+.node { display:inline-flex; align-items:center; justify-content:center; width:230px; height:230px; border-radius:50%; font-weight:900; font-size:30px; letter-spacing:.02em; }
+</style>
+</head>
+<body>
+
+<!-- 1 · HOOK -->
+<div class="slide" id="sl1">
+  <div class="top"><span class="wm">VÉRTICE <i>studio</i></span><span>01 / 06</span></div>
+  <div style="position:absolute;left:80px;top:170px"><span class="tag">PÁGINAS WEB · GOOGLE</span></div>
+  <div class="h" style="position:absolute;left:80px;top:250px;width:920px;font-size:96px">¿Qué encuentra <span class="hl">Google</span> cuando buscan tu empresa?</div>
+  <div class="serif" style="position:absolute;left:80px;top:690px;font-size:50px;color:var(--oliva)">Spoiler: puede que a tu competencia.</div>
+  <div class="gsearch" style="left:80px;top:810px;width:920px;height:116px"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#202124" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><div class="q">tu empresa en mi ciudad<span style="display:inline-block;width:3px;height:44px;background:var(--bordo);vertical-align:middle;margin-left:4px"></span></div></div>
+  <div class="gres" style="position:absolute;left:80px;top:965px;width:920px;height:200px;opacity:.95">
+    <div class="gsite"><div class="gfav" style="background:#e8eaed;color:#9aa0a6">?</div><div><div style="height:22px;width:240px;background:#e8eaed;border-radius:11px"></div><div style="height:18px;width:340px;background:#f1f3f4;border-radius:9px;margin-top:10px"></div></div></div>
+    <div style="height:26px;width:70%;background:#e8eaed;border-radius:13px;margin-top:26px"></div>
+  </div>
+  <div style="position:absolute;left:560px;top:1005px;transform:rotate(-6deg);z-index:5"><span class="stk" style="font-size:58px;background:var(--bordo);color:var(--crema)">NO APARECÉS</span></div>
+  <div class="foot"><span>@somos.verticestudio</span><span class="arrow">→</span></div>
+  <div class="paper dark"></div>
+</div>
+
+<!-- 2 · PROBLEMA -->
+<div class="slide" id="sl2">
+  <div style="position:absolute;right:0;top:0;width:560px;height:1350px;background:url('celu.jpg') 40% 30%/cover;filter:grayscale(1) contrast(1.15)"></div>
+  <div style="position:absolute;right:0;top:0;width:560px;height:1350px;background:linear-gradient(90deg,#141414 0%,rgba(20,20,20,.2) 35%,rgba(20,20,20,0) 100%)"></div>
+  <div class="top"><span class="wm">VÉRTICE <i>studio</i></span><span>02 / 06</span></div>
+  <div style="position:absolute;left:80px;top:220px"><span class="tag">EL PROBLEMA</span></div>
+  <div class="h" style="position:absolute;left:80px;top:300px;width:620px;font-size:96px">La gente <span class="hl">busca</span> antes de comprar.</div>
+  <div style="position:absolute;left:80px;top:690px;width:560px;font-size:38px;line-height:1.4;font-weight:500">Mira tu web, tus servicios y cómo contactarte.</div>
+  <div style="position:absolute;left:80px;top:860px;width:560px">
+    <span class="stk" style="font-size:36px;background:var(--oliva);color:var(--bordo);transform:rotate(-3deg);margin:0 8px 14px 0">WEB</span>
+    <span class="stk" style="font-size:36px;background:var(--oliva);color:var(--bordo);transform:rotate(2deg);margin:0 8px 14px 0">SERVICIOS</span>
+    <span class="stk" style="font-size:36px;background:var(--oliva);color:var(--bordo);transform:rotate(-2deg)">CONTACTO</span>
+  </div>
+  <div class="serif" style="position:absolute;left:80px;top:1090px;width:640px;font-size:50px;color:var(--oliva)">Si no te encuentra, encuentra a otro.</div>
+  <div class="foot"><span>@somos.verticestudio</span><span class="arrow">→</span></div>
+  <div class="paper dark"></div>
+</div>
+
+<!-- 3 · SOLUCIÓN -->
+<div class="slide" id="sl3" style="background:var(--bordo)">
+  <div class="top"><span class="wm">VÉRTICE <i>studio</i></span><span>03 / 06</span></div>
+  <div style="position:absolute;left:80px;top:180px"><span class="tag">LO QUE HACEMOS</span></div>
+  <div class="h" style="position:absolute;left:80px;top:250px;width:920px;font-size:92px">Páginas web <span class="hl">para empresas.</span></div>
+  <div class="phone" style="left:340px;top:450px;width:400px;height:780px"><div class="scr"><img src="../assets/img/cenit-web.jpg" style="width:100%;display:block" /></div></div>
+  <div style="position:absolute;left:70px;top:560px;transform:rotate(-6deg)"><span class="stk" style="font-size:40px;background:var(--crema);color:var(--bordo)">A MEDIDA</span></div>
+  <div style="position:absolute;left:700px;top:680px;transform:rotate(5deg)"><span class="stk" style="font-size:40px;background:var(--oliva);color:var(--bordo)">TU MARCA</span></div>
+  <div style="position:absolute;left:90px;top:900px;transform:rotate(-4deg)"><span class="stk" style="font-size:40px;background:var(--tinta);color:var(--crema)">MOBILE</span></div>
+  <div style="position:absolute;left:720px;top:1040px;transform:rotate(6deg)"><span class="stk" style="font-size:40px;background:var(--crema);color:var(--bordo)">RÁPIDA ⚡</span></div>
+  <div class="foot" style="bottom:40px"><span>Hecha para que te escriban</span><span class="arrow">→</span></div>
+  <div class="paper dark"></div>
+</div>
+
+<!-- 4 · GOOGLE -->
+<div class="slide" id="sl4" style="background:#fff;color:var(--tinta)">
+  <div class="top"><span class="wm">VÉRTICE <i style="color:var(--bordo)">studio</i></span><span>04 / 06</span></div>
+  <div style="position:absolute;left:80px;top:170px"><span class="tag" style="background:var(--bordo);color:var(--crema)">POSICIONAMIENTO</span></div>
+  <div class="h" style="position:absolute;left:80px;top:240px;width:920px;font-size:88px;color:var(--bordo)">Una web bien hecha te posiciona en Google.</div>
+  <div style="position:absolute;left:80px;top:560px" class="glogo"><span style="font-size:64px"><span style="color:#4285F4">G</span><span style="color:#EA4335">o</span><span style="color:#FBBC05">o</span><span style="color:#4285F4">g</span><span style="color:#34A853">l</span><span style="color:#EA4335">e</span></span></div>
+  <div class="gsearch" style="left:80px;top:650px;width:920px;height:104px"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#202124" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><div class="q">vertice studio</div></div>
+  <div class="gres" style="position:absolute;left:80px;top:800px;width:920px;border:5px solid var(--bordo)">
+    <div class="gsite"><div class="gfav" style="background:var(--bordo);color:var(--crema)">V</div><div><div class="gname">Vértice Studio</div><div class="gurl">instagram.com/somos.verticestudio</div></div></div>
+    <div class="gtit">Vértice Studio · Agencia de marketing</div>
+    <div class="gsn">Estrategia, contenido, branding, pauta y páginas web para empresas.</div>
+  </div>
+  <div style="position:absolute;left:850px;top:760px;transform:rotate(6deg)"><span class="stk" style="font-size:54px;background:var(--bordo);color:var(--crema)">#1</span></div>
+  <div class="serif" style="position:absolute;left:80px;top:1110px;width:920px;font-size:42px;color:var(--bordo)">Cuando buscan lo que vendés, aparecés vos.</div>
+  <div class="foot" style="color:var(--bordo)"><span>@somos.verticestudio</span><span class="arrow">→</span></div>
+  <div class="paper"></div>
+</div>
+
+<!-- 5 · VALOR -->
+<div class="slide" id="sl5">
+  <div style="position:absolute;inset:0;background:url('../assets/img/diagnostico-web.jpg') 0 -2100px/1080px auto no-repeat"></div>
+  <div style="position:absolute;inset:0;background:rgba(10,14,12,.9)"></div>
+  <div class="top"><span class="wm">VÉRTICE <i>studio</i></span><span>05 / 06</span></div>
+  <div style="position:absolute;left:80px;top:200px"><span class="tag">EL RESULTADO</span></div>
+  <div style="position:absolute;left:0;top:290px;width:1080px;text-align:center;white-space:nowrap">
+    <span class="node" style="background:var(--crema);color:var(--tinta)">PERSONA</span><span style="font-size:70px;font-weight:900;color:var(--oliva);margin:0 6px;vertical-align:middle">→</span><span class="node" style="background:var(--oliva);color:var(--bordo)">CONSULTA</span><span style="font-size:70px;font-weight:900;color:var(--oliva);margin:0 6px;vertical-align:middle">→</span><span class="node" style="background:var(--bordo);color:var(--crema)">VENTA $</span>
+  </div>
+  <div class="serif" style="position:absolute;left:80px;top:640px;width:920px;text-align:center;font-size:52px">Tu página web es…</div>
+  <div class="h" style="position:absolute;left:80px;top:730px;width:920px;text-align:center;font-size:110px;color:var(--oliva)">TU VENDEDOR</div>
+  <div class="h" style="position:absolute;left:80px;top:850px;width:920px;text-align:center;font-size:230px">24 HS</div>
+  <div style="position:absolute;left:80px;top:1110px;width:920px;text-align:center;font-size:34px;font-weight:500;opacity:.9">Trabaja mientras vos atendés tu negocio.</div>
+  <div class="foot"><span>@somos.verticestudio</span><span class="arrow">→</span></div>
+</div>
+
+<!-- 6 · CTA -->
+<div class="slide" id="sl6" style="background:var(--crema);color:var(--tinta)">
+  <div class="top" style="justify-content:flex-end"><span>06 / 06</span></div>
+  <div style="position:absolute;left:0;top:170px;width:1080px;text-align:center;color:var(--bordo)"><svg width="200" height="157" viewBox="120 210 840 660"><g fill="currentColor" fill-rule="evenodd"><path d="M411 228 H530 Q541 228 546 238 L556 264 Q561 290 539 290 H421 Q409 290 404 279 L395 255 Q389 228 411 228 Z"/><path d="M139 494 L914 241 Q945 234 942 268 L733 826 Q722 852 695 852 L649 852 Q622 852 611 826 L483 486 Q470 456 439 461 L143 505 Q133 505 139 494 Z M633 421 L813 383 Q834 382 830 402 L734 666 Q719 683 704 666 L621 441 Q617 424 633 421 Z"/></g></svg></div>
+  <div style="position:absolute;left:0;top:360px;width:1080px;text-align:center"><span style="font-family:'Playfair Display',serif;font-weight:800;font-size:110px;letter-spacing:.02em">VÉRTICE</span> <span class="serif" style="font-size:70px;color:var(--bordo)">studio</span></div>
+  <div class="h" style="position:absolute;left:80px;top:580px;width:920px;text-align:center;font-size:78px;color:var(--bordo)">¿Tu empresa todavía no tiene web?</div>
+  <div class="serif" style="position:absolute;left:80px;top:790px;width:920px;text-align:center;font-size:48px">¿O tiene una que no te representa?</div>
+  <div style="position:absolute;left:0;top:930px;width:1080px;text-align:center"><span style="display:inline-block;background:var(--bordo);color:var(--crema);font-weight:800;font-size:54px;padding:30px 60px;border-radius:70px;box-shadow:0 16px 40px rgba(101,2,61,.35)">Escribinos por DM</span></div>
+  <div style="position:absolute;left:0;top:1100px;width:1080px;text-align:center;font-weight:700;font-size:38px;color:var(--bordo)">@somos.verticestudio</div>
+  <div style="position:absolute;left:0;top:1170px;width:1080px;text-align:center;font-size:26px;font-weight:600;letter-spacing:.12em;opacity:.7">PÁGINAS WEB · BRANDING · PAUTA · CONTENIDO</div>
+  <div class="paper"></div>
+</div>
+
+</body>
+</html>
