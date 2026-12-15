@@ -108,10 +108,11 @@ HTML = f'''<!doctype html>
 <meta name="viewport" content="width=1080, height=1920" />
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <style>
+@font-face {{ font-family:"MontserratV"; src:url("assets/fonts/montserrat-var.woff2") format("woff2"); font-weight:100 900; font-style:normal; }}
 :root {{ --bordo:#65023d; --crema:#f5f0e8; --oliva:#cbd186; --oliva-d:#8a9b4a; --tinta:#141414; }}
 * {{ margin:0; padding:0; box-sizing:border-box; }}
 html, body {{ width:1080px; height:1920px; overflow:hidden; background:var(--crema); }}
-#root {{ position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--crema); font-family:"Montserrat",sans-serif; color:var(--tinta); }}
+#root {{ position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--crema); font-family:"MontserratV","Montserrat",sans-serif; color:var(--tinta); }}
 .bg {{ position:absolute; inset:0; }}
 .blk {{ position:absolute; left:110px; width:860px; text-align:center; }}
 .heavy {{ font-weight:900; letter-spacing:-0.03em; line-height:.95; }}
@@ -138,13 +139,13 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:var(--cre
 .cw {{ color:var(--crema); }}
 .glogo {{ font-family:"Poppins",sans-serif; font-weight:600; letter-spacing:-0.04em; line-height:1; }}
 .gsearch {{ position:absolute; left:90px; width:900px; height:120px; background:#fff; border:2px solid #dfe1e5; border-radius:60px; box-shadow:0 6px 22px rgba(32,33,36,.16); display:flex; align-items:center; padding:0 40px; gap:24px; }}
-.gsearch .q {{ font-family:"Roboto","Montserrat",sans-serif; font-size:44px; font-weight:500; color:#202124; white-space:nowrap; }}
+.gsearch .q {{ font-family:"Roboto","MontserratV",sans-serif; font-size:44px; font-weight:500; color:#202124; white-space:nowrap; }}
 .gres {{ position:absolute; left:70px; width:940px; padding:10px 0; background:#fff; }}
 .gsite {{ display:flex; align-items:center; gap:18px; }}
 .gfav {{ width:58px; height:58px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:30px; }}
 .gname {{ font-size:30px; font-weight:600; color:#202124; line-height:1.1; }}
 .gurl {{ font-size:26px; color:#4d5156; }}
-.gtit {{ font-family:"Roboto","Montserrat",sans-serif; font-size:42px; font-weight:500; color:#1a0dab; margin-top:12px; }}
+.gtit {{ font-family:"Roboto","MontserratV",sans-serif; font-size:42px; font-weight:500; color:#1a0dab; margin-top:12px; }}
 .gsn {{ font-size:28px; color:#4d5156; margin-top:8px; line-height:1.35; }}
 .gtabs {{ position:absolute; left:70px; top:430px; width:940px; display:flex; gap:44px; font-size:30px; font-weight:600; color:#5f6368; border-bottom:2px solid #ebebeb; padding-bottom:16px; }}
 .gtabs .on {{ color:#1a73e8; border-bottom:5px solid #1a73e8; padding-bottom:12px; margin-bottom:-18px; }}
@@ -185,11 +186,13 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:var(--cre
 </div>
 
 <!-- 3 · VÉRTICE 13.7–17.3 -->
-<div id="s3" class="clip bg" data-start="13.7" data-duration="3.6" data-track-index="1" data-track-kind="graphics" style="background:var(--bordo)">
-  <svg id="s3-fr" width="900" height="840" viewBox="0 0 900 840" style="position:absolute;left:90px;top:300px"><rect id="s3-rect" x="8" y="8" width="884" height="824" rx="36" fill="none" stroke="#f5f0e8" stroke-width="6" stroke-dasharray="3420" stroke-dashoffset="3420"/></svg>
-  <div class="blk" style="top:420px;color:var(--crema)" id="s3-lg">{LOGO}</div>
-  <div class="blk" style="top:640px" id="s3-w"><span class="serif-b" style="font-size:124px;color:var(--crema)">VÉRTICE</span> <span class="serif" style="font-size:80px;color:var(--oliva)">studio</span></div>
-  <div class="blk heavy" style="top:860px;font-size:78px;color:var(--oliva)" id="s3-l">PÁGINAS WEB<br><span style="color:var(--crema)">PARA EMPRESAS</span></div>
+<div id="s3" class="clip bg" data-start="13.7" data-duration="3.6" data-track-index="1" data-track-kind="graphics" style="background:#0d1117">
+  <img id="s3-ig" src="assets/img/ig-vertice.jpg" alt="" style="position:absolute;left:0;top:0;width:1080px;height:2205px" />
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,17,23,0) 0%,rgba(13,17,23,0) 24%,rgba(13,17,23,.55) 32%,rgba(13,17,23,.7) 100%)"></div>
+  <div id="s3-card" style="position:absolute;left:90px;top:600px;width:900px;height:560px;border-radius:36px;background:var(--bordo);box-shadow:0 24px 60px rgba(0,0,0,.45)"></div>
+  <svg id="s3-fr" width="860" height="520" viewBox="0 0 860 520" style="position:absolute;left:110px;top:620px"><rect id="s3-rect" x="4" y="4" width="852" height="512" rx="26" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-dasharray="2740" stroke-dashoffset="2740"/></svg>
+  <div class="blk" style="top:690px" id="s3-w"><span class="serif-b" style="font-size:124px;color:var(--crema)">VÉRTICE</span> <span class="serif" style="font-size:80px;color:var(--oliva)">studio</span></div>
+  <div class="blk heavy" style="top:900px;font-size:78px;color:var(--oliva)" id="s3-l">PÁGINAS WEB<br><span style="color:var(--crema)">PARA EMPRESAS</span></div>
 </div>
 
 <!-- 4 · WEB CENIT EN EL CELU 17.3–29.2 -->
@@ -280,9 +283,10 @@ tl.to("#r1", {{backgroundColor:"#65023d", duration:0.25}}, 12.1);
 tl.to("#r1 .rtit, #r1 .rurl", {{color:"#f5f0e8", duration:0.25}}, 12.1);
 tl.to("#r1", {{scale:1.05, duration:0.25, ease:"back.out(2)"}}, 12.1);
 // 3
-tl.to("#s3-rect", {{strokeDashoffset:0, duration:0.7, ease:"power2.inOut"}}, 13.75);
-tl.fromTo("#s3-lg", {{opacity:0, scale:0.5, rotation:-25}}, {{opacity:1, scale:1, rotation:0, duration:0.5, ease:"back.out(1.5)"}}, 13.85);
-IN("#s3-w", 14.0); IN("#s3-l", 15.2);
+tl.fromTo("#s3-ig", {{y:0, scale:1.06, transformOrigin:"50% 0%"}}, {{y:-60, scale:1, duration:3.6, ease:"power1.out"}}, 13.7);
+tl.fromTo("#s3-card", {{opacity:0, y:80}}, {{opacity:1, y:0, duration:0.45, ease:"expo.out"}}, 13.95);
+tl.to("#s3-rect", {{strokeDashoffset:0, duration:0.7, ease:"power2.inOut"}}, 14.2);
+IN("#s3-w", 14.15); IN("#s3-l", 15.2);
 // 4
 IN("#ph", 17.35, {{y:200}});
 tl.fromTo("#wb-img", {{y:0}}, {{y:-1180, duration:3.2, ease:"power2.inOut"}}, 19.2);
