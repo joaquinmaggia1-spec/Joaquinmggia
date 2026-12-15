@@ -56,14 +56,19 @@ def typing(pid, text, t0, t1):
     js = [f'tl.set("#{pid}{i}",{{opacity:1}},{t0 + i*step:.3f});' for i in range(len(text))]
     return chars, js, [t0 + i*step for i in range(0, len(text), 3)]
 
-ty1, ty1js, keys1 = typing("ta", "tu empresa en mi ciudad", 0.35, 2.3)
-ty2, ty2js, keys2 = typing("tb", "lo que vendés", 34.45, 35.6)
+ty1, ty1js, keys1 = typing("ta", "cenit drone", 0.6, 2.2)
+ty2, ty2js, keys2 = typing("tb", "cenit drone", 34.5, 35.5)
 
 LOGO = '<svg width="210" height="165" viewBox="120 210 840 660"><g fill="currentColor" fill-rule="evenodd"><path d="M411 228 H530 Q541 228 546 238 L556 264 Q561 290 539 290 H421 Q409 290 404 279 L395 255 Q389 228 411 228 Z"/><path d="M139 494 L914 241 Q945 234 942 268 L733 826 Q722 852 695 852 L649 852 Q622 852 611 826 L483 486 Q470 456 439 461 L143 505 Q133 505 139 494 Z M633 421 L813 383 Q834 382 830 402 L734 666 Q719 683 704 666 L621 441 Q617 424 633 421 Z"/></g></svg>'
 LUPA = '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>'
 
 def row(rid, title, url, extra=""):
     return f'<div class="res" id="{rid}" {extra}><div class="rurl">{url}</div><div class="rtit">{title}</div><div class="rln"></div><div class="rln s"></div></div>'
+
+
+def glogo(size):
+    cols = ["#4285F4","#EA4335","#FBBC05","#4285F4","#34A853","#EA4335"]
+    return "".join(f'<span style="color:{c}">{ch}</span>' for ch, c in zip("Google", cols)).join([f'<span class="glogo" style="font-size:{size}px">', '</span>'])
 
 SFX = []
 def sfx(sid, f, t, d, v):
@@ -131,8 +136,20 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:var(--cre
 .cap {{ position:absolute; left:80px; width:920px; top:1190px; text-align:center; }}
 .plate {{ display:inline-block; background:rgba(20,20,20,.92); border-radius:22px; padding:18px 34px 20px; font-weight:800; font-size:56px; line-height:1.15; letter-spacing:-0.01em; color:var(--crema); }}
 .cw {{ color:var(--crema); }}
+.glogo {{ font-family:"Poppins",sans-serif; font-weight:600; letter-spacing:-0.04em; line-height:1; }}
+.gsearch {{ position:absolute; left:90px; width:900px; height:120px; background:#fff; border:2px solid #dfe1e5; border-radius:60px; box-shadow:0 6px 22px rgba(32,33,36,.16); display:flex; align-items:center; padding:0 40px; gap:24px; }}
+.gsearch .q {{ font-family:"Roboto","Montserrat",sans-serif; font-size:44px; font-weight:500; color:#202124; white-space:nowrap; }}
+.gres {{ position:absolute; left:70px; width:940px; padding:10px 0; background:#fff; }}
+.gsite {{ display:flex; align-items:center; gap:18px; }}
+.gfav {{ width:58px; height:58px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:30px; }}
+.gname {{ font-size:30px; font-weight:600; color:#202124; line-height:1.1; }}
+.gurl {{ font-size:26px; color:#4d5156; }}
+.gtit {{ font-family:"Roboto","Montserrat",sans-serif; font-size:42px; font-weight:500; color:#1a0dab; margin-top:12px; }}
+.gsn {{ font-size:28px; color:#4d5156; margin-top:8px; line-height:1.35; }}
+.gtabs {{ position:absolute; left:70px; top:430px; width:940px; display:flex; gap:44px; font-size:30px; font-weight:600; color:#5f6368; border-bottom:2px solid #ebebeb; padding-bottom:16px; }}
+.gtabs .on {{ color:#1a73e8; border-bottom:5px solid #1a73e8; padding-bottom:12px; margin-bottom:-18px; }}
 #paper {{ position:absolute; inset:0; width:1080px; height:1920px; mix-blend-mode:multiply; opacity:.3; pointer-events:none; }}
-.node {{ display:inline-flex; flex-direction:column; align-items:center; justify-content:center; width:220px; height:220px; border-radius:50%; font-weight:900; font-size:30px; letter-spacing:.02em; }}
+.node {{ display:inline-flex; flex-direction:column; align-items:center; justify-content:center; width:190px; height:190px; border-radius:50%; font-weight:900; font-size:27px; letter-spacing:.02em; }}
 .arrow {{ display:inline-block; font-size:70px; font-weight:900; color:var(--bordo); margin:0 6px; }}
 </style>
 </head>
@@ -140,9 +157,9 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:var(--cre
 <div id="root" data-composition-id="main" data-start="0" data-duration="{END}" data-width="1080" data-height="1920">
 
 <!-- 1 · BUSCADOR 0–4.8 -->
-<div id="s1" class="clip bg" data-start="0" data-duration="4.8" data-track-index="1" data-track-kind="graphics" style="background:var(--crema)">
-  <div class="blk heavy" id="s1-t" style="top:360px;font-size:92px;color:var(--bordo)">Te buscan<br><span class="serif" style="font-weight:500;color:var(--tinta)">en Google…</span></div>
-  <div class="search" id="s1-s" style="top:720px">{LUPA}<div class="q">{ty1}<span class="caret" id="cr1"></span></div></div>
+<div id="s1" class="clip bg" data-start="0" data-duration="4.8" data-track-index="1" data-track-kind="graphics" style="background:#fff">
+  <div class="blk" id="s1-t" style="top:440px">{glogo(190)}</div>
+  <div class="gsearch" id="s1-s" style="top:700px">{LUPA}<div class="q">{ty1}<span class="caret" id="cr1"></span></div></div>
   <div class="blk" style="top:960px"><span class="stk" id="s1-k" style="font-size:84px;background:var(--bordo);color:var(--crema)">¿QUÉ ENCUENTRA?</span></div>
 </div>
 
@@ -175,16 +192,11 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:var(--cre
   <div class="blk heavy" style="top:860px;font-size:78px;color:var(--oliva)" id="s3-l">PÁGINAS WEB<br><span style="color:var(--crema)">PARA EMPRESAS</span></div>
 </div>
 
-<!-- 4 · SE ARMA LA WEB 17.3–29.2 -->
+<!-- 4 · WEB CENIT EN EL CELU 17.3–29.2 -->
 <div id="s4" class="clip bg" data-start="17.3" data-duration="11.9" data-track-index="1" data-track-kind="graphics" style="background:var(--crema)">
   <div class="phone" id="ph" style="top:200px"><div class="scr">
-    <div id="wb-nav" style="position:absolute;left:0;top:0;width:100%;height:110px;background:var(--bordo);display:flex;align-items:center;padding:30px 34px 0;gap:14px"><div style="width:44px;height:44px;border-radius:50%;background:var(--oliva)"></div><div style="font-weight:900;font-size:30px;color:var(--crema)">TU EMPRESA</div></div>
-    <div id="wb-hero" style="position:absolute;left:30px;top:140px;width:396px;height:250px;border-radius:24px;background:var(--oliva)"><div style="position:absolute;left:28px;top:40px;font-weight:900;font-size:44px;line-height:1;color:var(--bordo)">Tu marca,<br>tu estilo.</div></div>
-    <div id="wb-l1" style="position:absolute;left:30px;top:420px;width:396px;height:18px;border-radius:9px;background:#e4ded4"></div>
-    <div id="wb-l2" style="position:absolute;left:30px;top:452px;width:300px;height:18px;border-radius:9px;background:#e4ded4"></div>
-    <div id="wb-c1" style="position:absolute;left:30px;top:500px;width:186px;height:150px;border-radius:20px;background:#efe9df"></div>
-    <div id="wb-c2" style="position:absolute;left:240px;top:500px;width:186px;height:150px;border-radius:20px;background:#efe9df"></div>
-    <div id="wb-btn" style="position:absolute;left:30px;top:690px;width:396px;height:100px;border-radius:50px;background:var(--bordo);color:var(--crema);font-weight:800;font-size:32px;display:flex;align-items:center;justify-content:center">Pedir presupuesto</div>
+    <img id="wb-img" src="assets/img/cenit-web.jpg" alt="" style="position:absolute;left:0;top:0;width:456px;height:4092px" />
+    <div id="wb-tap" style="position:absolute;left:178px;top:650px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.55);border:4px solid #fff;opacity:0"></div>
   </div></div>
   <div style="position:absolute;left:80px;top:300px" id="tg1"><span class="stk" style="font-size:44px;background:var(--bordo);color:var(--crema)">A MEDIDA</span></div>
   <div style="position:absolute;left:660px;top:420px" id="tg2"><span class="stk" style="font-size:44px;background:var(--oliva);color:var(--bordo)">TU MARCA</span></div>
@@ -193,21 +205,26 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:var(--cre
   <div class="blk" style="top:1010px" id="tg5"><span class="stk" style="font-size:54px;background:var(--oliva);color:var(--bordo)">OBJETIVO: QUE TE ESCRIBAN</span></div>
 </div>
 
-<!-- 5 · POSICIONARTE 29.2–34.35 -->
-<div id="s5" class="clip bg" data-start="29.2" data-duration="5.15" data-track-index="1" data-track-kind="graphics" style="background:var(--oliva)">
-  <div class="blk serif" style="top:380px;font-size:96px;color:var(--bordo)" id="s5-a">Y algo clave…</div>
-  <div class="blk heavy" style="top:620px;font-size:118px;color:var(--bordo)" id="s5-b">POSICIONARTE</div>
-  <div class="blk heavy" style="top:760px;font-size:118px;color:var(--tinta)" id="s5-c">EN GOOGLE</div>
-  <svg id="s5-u" width="640" height="40" viewBox="0 0 640 40" style="position:absolute;left:220px;top:890px"><path id="s5-up" d="M6 28 Q320 4 634 22" fill="none" stroke="#65023d" stroke-width="12" stroke-linecap="round" stroke-dasharray="660" stroke-dashoffset="660"/></svg>
+<!-- 5 · POSICIONARTE (Google de fondo) 29.2–34.35 -->
+<div id="s5" class="clip bg" data-start="29.2" data-duration="5.15" data-track-index="1" data-track-kind="graphics" style="background:#fff">
+  <div class="blk" id="s5-g" style="top:250px">{glogo(150)}</div>
+  <div class="gsearch" id="s5-s" style="top:470px">{LUPA}<div class="q"><span class="caret"></span></div></div>
+  <div id="s5-card" style="position:absolute;left:70px;top:680px;width:940px;height:470px;border-radius:40px;background:var(--oliva);box-shadow:0 20px 50px rgba(20,20,20,.25)"></div>
+  <div class="blk serif" style="top:710px;font-size:84px;color:var(--bordo)" id="s5-a">Y algo clave…</div>
+  <div class="blk heavy" style="top:840px;font-size:108px;color:var(--bordo)" id="s5-b">POSICIONARTE</div>
+  <div class="blk heavy" style="top:960px;font-size:108px;color:var(--tinta)" id="s5-c">EN GOOGLE</div>
+  <svg id="s5-u" width="640" height="40" viewBox="0 0 640 40" style="position:absolute;left:220px;top:1080px"><path id="s5-up" d="M6 28 Q320 4 634 22" fill="none" stroke="#65023d" stroke-width="12" stroke-linecap="round" stroke-dasharray="660" stroke-dashoffset="660"/></svg>
 </div>
 
-<!-- 6 · APARECÉS VOS 34.35–43.65 -->
-<div id="s6" class="clip bg" data-start="34.35" data-duration="9.3" data-track-index="1" data-track-kind="graphics" style="background:var(--crema)">
-  <div class="search" id="s6-s" style="top:260px">{LUPA}<div class="q">{ty2}<span class="caret"></span></div></div>
-  {row("r4", "Otra empresa del rubro", "otraempresa.com", 'style="top:450px"')}
-  {row("r5", "TU EMPRESA", "tuempresa.com.ar", 'style="top:670px;border:6px solid #65023d"')}
-  <div style="position:absolute;left:800px;top:422px" id="s6-n1"><span class="stk" style="font-size:56px;background:var(--bordo);color:var(--crema)">#1</span></div>
-  <div style="position:absolute;left:0;top:900px;width:1080px;text-align:center;white-space:nowrap" id="s6-ch">
+<!-- 6 · GOOGLE: CENIT #1 34.35–43.65 -->
+<div id="s6" class="clip bg" data-start="34.35" data-duration="9.3" data-track-index="1" data-track-kind="graphics" style="background:#fff">
+  <div style="position:absolute;left:70px;top:200px" id="s6-g">{glogo(76)}</div>
+  <div class="gsearch" id="s6-s" style="top:290px;left:70px;width:940px;height:110px">{LUPA}<div class="q">{ty2}<span class="caret"></span></div></div>
+  <div class="gtabs" id="s6-tabs"><span class="on">Todo</span><span>Imágenes</span><span>Videos</span><span>Maps</span><span>Noticias</span></div>
+  <div class="gres" id="r4" style="top:640px"><div class="gsite"><div class="gfav" style="background:#e8eaed;color:#5f6368">D</div><div><div class="gname">Drones Córdoba</div><div class="gurl">dronescordoba.com.ar</div></div></div><div class="gtit">Servicios de drones en Córdoba</div><div class="gsn">Directorio de pilotos y empresas de filmación aérea…</div></div>
+  <div class="gres" id="r5" style="top:860px"><div class="gsite"><div class="gfav" style="background:#141414;color:#d4ff3a">C</div><div><div class="gname">CENIT</div><div class="gurl">cenitdron.vercel.app</div></div></div><div class="gtit">CENIT · Servicios de dron</div><div class="gsn">Tomas aéreas y vuelos FPV para pueblos, empresas, loteos, campo y eventos. Toda Córdoba.</div></div>
+  <div style="position:absolute;left:820px;top:610px" id="s6-n1"><span class="stk" style="font-size:56px;background:var(--bordo);color:var(--crema)">#1</span></div>
+  <div style="position:absolute;left:0;top:960px;width:1080px;text-align:center;white-space:nowrap" id="s6-ch">
     <span class="node" id="nd1" style="background:var(--tinta);color:var(--crema)">PERSONA</span><span class="arrow" id="ar1">→</span><span class="node" id="nd2" style="background:var(--oliva);color:var(--bordo)">CONSULTA</span><span class="arrow" id="ar2">→</span><span class="node" id="nd3" style="background:var(--bordo);color:var(--crema)">VENTA $</span>
   </div>
 </div>
@@ -246,7 +263,8 @@ const IN = (sel, t, from) => tl.fromTo(sel, Object.assign({{opacity:0, y:40}}, f
 const STK = (sel, t, r) => tl.fromTo(sel, {{opacity:0, scale:1.5, rotation:r*2.5}}, {{opacity:1, scale:1, rotation:r, duration:0.4, ease:"back.out(1.7)"}}, t);
 
 // 1
-IN("#s1-t", 0.05); IN("#s1-s", 0.15, {{y:0, scale:0.9}});
+tl.fromTo("#s1-t", {{opacity:0, scale:0.85}}, {{opacity:1, scale:1, duration:0.4, ease:"expo.out"}}, 0.05); IN("#s1-s", 0.2, {{y:0, scale:0.9}});
+
 {"".join(ty1js)}
 tl.fromTo("#cr1", {{opacity:1}}, {{opacity:0, duration:0.25, repeat:8, yoyo:true, ease:"none"}}, 2.3);
 STK("#s1-k", 2.6, -5);
@@ -267,24 +285,22 @@ tl.fromTo("#s3-lg", {{opacity:0, scale:0.5, rotation:-25}}, {{opacity:1, scale:1
 IN("#s3-w", 14.0); IN("#s3-l", 15.2);
 // 4
 IN("#ph", 17.35, {{y:200}});
-tl.fromTo("#wb-nav", {{opacity:0, y:-60}}, {{opacity:1, y:0, duration:0.35, ease:"expo.out"}}, 17.6);
-tl.fromTo("#wb-hero", {{opacity:0, scale:0.8}}, {{opacity:1, scale:1, duration:0.4, ease:"back.out(1.5)"}}, 18.0);
-tl.fromTo("#wb-l1, #wb-l2", {{scaleX:0, transformOrigin:"0 50%"}}, {{scaleX:1, duration:0.4, ease:"expo.out", stagger:0.1}}, 18.4);
-tl.fromTo("#wb-c1, #wb-c2", {{opacity:0, y:40}}, {{opacity:1, y:0, duration:0.4, ease:"expo.out", stagger:0.12}}, 20.4);
-tl.fromTo("#wb-btn", {{opacity:0, y:40}}, {{opacity:1, y:0, duration:0.4, ease:"expo.out"}}, 24.7);
+tl.fromTo("#wb-img", {{y:0}}, {{y:-1180, duration:3.2, ease:"power2.inOut"}}, 19.2);
+tl.to("#wb-img", {{y:-2300, duration:2.4, ease:"power2.inOut"}}, 22.6);
+tl.to("#wb-img", {{y:-3263, duration:2.4, ease:"power2.inOut"}}, 25.3);
 STK("#tg1", 19.0, -6); STK("#tg2", 19.5, 5); STK("#tg3", 21.95, -4); STK("#tg4", 23.35, 6); STK("#tg5", 24.7, -3);
-tl.to("#wb-btn", {{scale:0.92, duration:0.08, ease:"power2.in"}}, 28.3);
-tl.to("#wb-btn", {{scale:1, backgroundColor:"#8a9b4a", duration:0.2, ease:"back.out(2)"}}, 28.38);
+tl.fromTo("#wb-tap", {{opacity:0, scale:1.6}}, {{opacity:1, scale:1, duration:0.15, ease:"power2.out"}}, 28.2);
+tl.to("#wb-tap", {{opacity:0, scale:1.4, duration:0.35, ease:"power2.out"}}, 28.4);
 // 5
-IN("#s5-a", 29.3); IN("#s5-b", 32.45, {{scale:1.3, y:0}}); IN("#s5-c", 33.45, {{scale:1.3, y:0}});
+tl.fromTo("#s5-card", {{opacity:0, y:60}}, {{opacity:1, y:0, duration:0.45, ease:"expo.out"}}, 29.25); IN("#s5-a", 29.4); IN("#s5-b", 32.45, {{scale:1.3, y:0}}); IN("#s5-c", 33.45, {{scale:1.3, y:0}});
 tl.to("#s5-up", {{strokeDashoffset:0, duration:0.5, ease:"power2.inOut"}}, 33.8);
 // 6
 IN("#s6-s", 34.4, {{y:0, scale:0.9}});
 {"".join(ty2js)}
-IN("#r4", 35.6, {{y:120}}); IN("#r5", 35.7, {{y:120}});
-tl.to("#r4", {{y:220, duration:0.5, ease:"power3.inOut"}}, 36.25);
+tl.fromTo("#s6-tabs", {{opacity:0}}, {{opacity:1, duration:0.3}}, 35.55); IN("#r4", 35.6, {{y:120}}); IN("#r5", 35.7, {{y:120}});
+tl.to("#r4", {{y:220, opacity:0.45, duration:0.5, ease:"power3.inOut"}}, 36.25);
 tl.to("#r5", {{y:-220, duration:0.5, ease:"power3.inOut"}}, 36.25);
-STK("#s6-n1", 36.6, 6);
+STK("#s6-n1", 36.6, 6); tl.to("#r4", {{opacity:0, duration:0.3}}, 37.2);
 STK("#nd1", 37.45, -3); tl.fromTo("#ar1", {{opacity:0, x:-30}}, {{opacity:1, x:0, duration:0.3}}, 39.2);
 STK("#nd2", 39.45, 3); tl.fromTo("#ar2", {{opacity:0, x:-30}}, {{opacity:1, x:0, duration:0.3}}, 42.2);
 STK("#nd3", 42.5, -3);
