@@ -1,0 +1,313 @@
+#!/usr/bin/env python3
+"""Genera index.html del reel 'Páginas web para empresas' (Vértice) a partir de transcript.json."""
+import json, html, os
+
+D = os.path.dirname(os.path.abspath(__file__))
+END = 60.0
+W = json.load(open(os.path.join(D, "assets/transcript.json")))
+W = W if isinstance(W, list) else W["words"]
+
+# ---------- palabras: separar tokens pegados y corregir ----------
+FIX = {"Vertisa": "Vértice", "Yalgo": "Y algo", "vendes,": "vendés,", "apareces": "aparecés",
+       "escríbenos": "escribinos", "24": "24"}
+words = []
+for x in W:
+    t, s, e = x["text"].strip(), x["start"], x["end"]
+    if "¿" in t and not t.startswith("¿"):
+        a, b = t.split("¿", 1)
+        m = s + (e - s) * len(a) / len(t)
+        words += [[a, s, m], ["¿" + b, m, e]]
+        continue
+    t = FIX.get(t, t)
+    if " " in t:
+        a, b = t.split(" ", 1)
+        m = s + (e - s) * 0.35
+        words += [[a, s, m], [b, m, e]]
+        continue
+    words.append([t, s, e])
+
+# ---------- frases de subtítulo ----------
+groups, cur = [], []
+for w in words:
+    cur.append(w)
+    if w[0][-1] in ".,?!" or len(cur) >= 4:
+        groups.append(cur); cur = []
+if cur: groups.append(cur)
+
+cap_html, cap_js = [], []
+for gi, g in enumerate(groups):
+    gs = g[0][1] - 0.05 if gi else 0.0
+    nxt = groups[gi + 1][0][1] - 0.05 if gi + 1 < len(groups) else min(g[-1][2] + 1.2, END)
+    dur = max(nxt - gs, 0.3)
+    spans = []
+    for wi, w in enumerate(g):
+        wid = f"w{gi}_{wi}"
+        spans.append(f'<span class="cw" id="{wid}">{html.escape(w[0].upper())}</span>')
+        off = g[wi + 1][1] if wi + 1 < len(g) else gs + dur - 0.02
+        cap_js.append(f'tl.set("#{wid}",{{color:"#CBD186"}},{max(w[1],gs+0.01):.3f});')
+        cap_js.append(f'tl.set("#{wid}",{{color:"#F5F0E8"}},{max(off, w[1]+0.09):.3f});')
+    cap_html.append(f'<div id="c{gi}" class="clip cap" data-start="{gs:.3f}" data-duration="{dur:.3f}" data-track-index="9"><div class="plate" id="cp{gi}">{" ".join(spans)}</div></div>')
+    cap_js.append(f'tl.fromTo("#cp{gi}",{{opacity:0,y:18}},{{opacity:1,y:0,duration:0.18,ease:"power2.out"}},{gs:.3f});')
+
+# ---------- tipeo en buscador ----------
+def typing(pid, text, t0, t1):
+    chars = "".join(f'<span class="ch" id="{pid}{i}">{html.escape(c) if c != " " else "&nbsp;"}</span>' for i, c in enumerate(text))
+    step = (t1 - t0) / len(text)
+    js = [f'tl.set("#{pid}{i}",{{opacity:1}},{t0 + i*step:.3f});' for i in range(len(text))]
+    return chars, js, [t0 + i*step for i in range(0, len(text), 3)]
+
+ty1, ty1js, keys1 = typing("ta", "tu empresa en mi ciudad", 0.35, 2.3)
+ty2, ty2js, keys2 = typing("tb", "lo que vendés", 34.45, 35.6)
+
+LOGO = '<svg width="210" height="165" viewBox="120 210 840 660"><g fill="currentColor" fill-rule="evenodd"><path d="M411 228 H530 Q541 228 546 238 L556 264 Q561 290 539 290 H421 Q409 290 404 279 L395 255 Q389 228 411 228 Z"/><path d="M139 494 L914 241 Q945 234 942 268 L733 826 Q722 852 695 852 L649 852 Q622 852 611 826 L483 486 Q470 456 439 461 L143 505 Q133 505 139 494 Z M633 421 L813 383 Q834 382 830 402 L734 666 Q719 683 704 666 L621 441 Q617 424 633 421 Z"/></g></svg>'
+LUPA = '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>'
+
+def row(rid, title, url, extra=""):
+    return f'<div class="res" id="{rid}" {extra}><div class="rurl">{url}</div><div class="rtit">{title}</div><div class="rln"></div><div class="rln s"></div></div>'
+
+SFX = []
+def sfx(sid, f, t, d, v):
+    SFX.append(f'<audio id="{sid}" src="assets/sfx/{f}" data-start="{t:.2f}" data-duration="{d}" data-track-index="{3 + len(SFX) % 3}" data-volume="{v}"></audio>')
+
+for i, t in enumerate(keys1): sfx(f"k1_{i}", "key-press.mp3", t, 0.2, 0.45)
+for i, t in enumerate(keys2): sfx(f"k2_{i}", "key-press.mp3", t, 0.2, 0.45)
+sfx("p-q", "pop.mp3", 2.6, 0.5, 0.6)
+sfx("wh1", "whoosh.mp3", 4.75, 0.57, 0.5)
+sfx("wh2", "whoosh-short.mp3", 7.85, 0.57, 0.45)
+for i, t in enumerate([8.0, 8.55, 10.1]): sfx(f"p-r{i}", "pop.mp3", t, 0.5, 0.5)
+sfx("im-no", "impact-bass-1.mp3", 11.15, 1.4, 0.5)
+sfx("p-comp", "pop.mp3", 12.1, 0.5, 0.6)
+sfx("wh3", "whoosh.mp3", 13.68, 0.57, 0.5)
+sfx("im-marca", "impact-bass-1.mp3", 13.9, 2, 0.6)
+sfx("wh4", "whoosh-short.mp3", 17.28, 0.57, 0.45)
+for i, t in enumerate([19.0, 19.5, 21.95, 23.35, 24.7]): sfx(f"p-t{i}", "pop.mp3", t, 0.5, 0.55)
+sfx("cl-pres", "click-soft.mp3", 28.3, 0.36, 0.9)
+sfx("wh5", "whoosh.mp3", 29.15, 0.57, 0.5)
+sfx("im-goo", "impact-bass-1.mp3", 32.45, 1.6, 0.55)
+sfx("wh6", "whoosh-short.mp3", 34.35, 0.57, 0.45)
+sfx("ding", "sparkle.mp3", 36.3, 1.2, 0.6)
+for i, t in enumerate([37.45, 39.45, 42.5]): sfx(f"p-c{i}", "pop.mp3", t, 0.5, 0.55)
+sfx("wh7", "whoosh.mp3", 43.62, 0.57, 0.5)
+sfx("im-24", "impact-bass-1.mp3", 48.95, 1.6, 0.6)
+sfx("wh8", "whoosh-short.mp3", 49.95, 0.57, 0.45)
+sfx("cl-dm", "click-soft.mp3", 55.4, 0.36, 0.9)
+
+HTML = f'''<!doctype html>
+<html lang="es" data-composition-variables='[
+  {{"id":"color-bordo","type":"color","label":"Bordó","default":"#65023D"}},
+  {{"id":"color-crema","type":"color","label":"Crema","default":"#F5F0E8"}},
+  {{"id":"color-oliva","type":"color","label":"Oliva","default":"#CBD186"}},
+  {{"id":"color-tinta","type":"color","label":"Tinta","default":"#141414"}}]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+:root {{ --bordo:#65023d; --crema:#f5f0e8; --oliva:#cbd186; --oliva-d:#8a9b4a; --tinta:#141414; }}
+* {{ margin:0; padding:0; box-sizing:border-box; }}
+html, body {{ width:1080px; height:1920px; overflow:hidden; background:var(--crema); }}
+#root {{ position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--crema); font-family:"Montserrat",sans-serif; color:var(--tinta); }}
+.bg {{ position:absolute; inset:0; }}
+.blk {{ position:absolute; left:110px; width:860px; text-align:center; }}
+.heavy {{ font-weight:900; letter-spacing:-0.03em; line-height:.95; }}
+.serif {{ font-family:"Playfair Display",serif; font-style:italic; font-weight:500; }}
+.serif-b {{ font-family:"Playfair Display",serif; font-weight:800; letter-spacing:.02em; }}
+.stk {{ display:inline-block; padding:16px 32px 18px; border-radius:14px; font-family:"Poppins",sans-serif; font-weight:800; letter-spacing:-0.01em; box-shadow:0 10px 26px rgba(0,0,0,.22); }}
+/* buscador */
+.search {{ position:absolute; left:110px; width:860px; height:132px; background:#fff; border-radius:66px; box-shadow:0 14px 40px rgba(20,20,20,.18); display:flex; align-items:center; padding:0 44px; gap:26px; }}
+.search .q {{ font-size:46px; font-weight:600; color:var(--tinta); white-space:nowrap; }}
+.ch {{ opacity:0; }}
+.caret {{ display:inline-block; width:4px; height:52px; background:var(--bordo); vertical-align:middle; margin-left:4px; }}
+/* resultados */
+.res {{ position:absolute; left:110px; width:860px; height:190px; background:#fff; border-radius:26px; padding:28px 40px; box-shadow:0 8px 24px rgba(20,20,20,.12); }}
+.rurl {{ font-size:28px; font-weight:700; color:#6a7832; }}
+.rtit {{ font-size:42px; font-weight:800; color:var(--tinta); margin-top:6px; }}
+.rln {{ height:14px; width:88%; background:#e4ded4; border-radius:7px; margin-top:16px; }}
+.rln.s {{ width:60%; margin-top:10px; }}
+/* teléfono */
+.phone {{ position:absolute; left:290px; width:500px; height:900px; border-radius:64px; background:var(--tinta); padding:22px; box-shadow:0 24px 60px rgba(20,20,20,.3); }}
+.scr {{ position:relative; width:100%; height:100%; border-radius:46px; background:#fff; overflow:hidden; }}
+/* subtítulos */
+.cap {{ position:absolute; left:80px; width:920px; top:1190px; text-align:center; }}
+.plate {{ display:inline-block; background:rgba(20,20,20,.92); border-radius:22px; padding:18px 34px 20px; font-weight:800; font-size:56px; line-height:1.15; letter-spacing:-0.01em; color:var(--crema); }}
+.cw {{ color:var(--crema); }}
+#paper {{ position:absolute; inset:0; width:1080px; height:1920px; mix-blend-mode:multiply; opacity:.3; pointer-events:none; }}
+.node {{ display:inline-flex; flex-direction:column; align-items:center; justify-content:center; width:220px; height:220px; border-radius:50%; font-weight:900; font-size:30px; letter-spacing:.02em; }}
+.arrow {{ display:inline-block; font-size:70px; font-weight:900; color:var(--bordo); margin:0 6px; }}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{END}" data-width="1080" data-height="1920">
+
+<!-- 1 · BUSCADOR 0–4.8 -->
+<div id="s1" class="clip bg" data-start="0" data-duration="4.8" data-track-index="1" data-track-kind="graphics" style="background:var(--crema)">
+  <div class="blk heavy" id="s1-t" style="top:360px;font-size:92px;color:var(--bordo)">Te buscan<br><span class="serif" style="font-weight:500;color:var(--tinta)">en Google…</span></div>
+  <div class="search" id="s1-s" style="top:720px">{LUPA}<div class="q">{ty1}<span class="caret" id="cr1"></span></div></div>
+  <div class="blk" style="top:960px"><span class="stk" id="s1-k" style="font-size:84px;background:var(--bordo);color:var(--crema)">¿QUÉ ENCUENTRA?</span></div>
+</div>
+
+<!-- 2a · VIDEO CELU 4.8–7.9 -->
+<div id="s2a-w" style="position:absolute;inset:0;z-index:0"><video id="v-celu" class="clip" src="assets/video/hook-celu.mp4" data-start="4.8" data-duration="3.1" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video></div>
+<div id="s2a" class="clip bg" data-start="4.8" data-duration="3.1" data-track-index="1" data-track-kind="graphics">
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,20,.6) 0%,rgba(20,20,20,.1) 45%,rgba(20,20,20,0) 100%)"></div>
+  <div class="blk heavy" id="s2a-t" style="top:300px;font-size:104px;color:var(--crema)">BUSCAN<br><span class="serif" style="font-weight:500;font-size:86px">antes de comprar</span></div>
+</div>
+
+<!-- 2b · RESULTADOS 7.9–13.7 -->
+<div id="s2b" class="clip bg" data-start="7.9" data-duration="5.8" data-track-index="1" data-track-kind="graphics" style="background:var(--crema)">
+  <div class="blk heavy" style="top:300px;font-size:70px;color:var(--bordo)" id="s2b-t">Lo que miran:</div>
+  <div style="position:absolute;left:0;top:395px;width:1080px;text-align:center" id="s2b-ch">
+    <span class="stk" id="ch1" style="font-size:52px;background:var(--oliva);color:var(--bordo);margin:0 8px">WEB</span>
+    <span class="stk" id="ch2" style="font-size:52px;background:var(--oliva);color:var(--bordo);margin:0 8px">SERVICIOS</span>
+    <span class="stk" id="ch3" style="font-size:52px;background:var(--oliva);color:var(--bordo);margin:0 8px">CONTACTO</span>
+  </div>
+  {row("r1", "Empresa competidora", "competencia.com.ar", 'style="top:540px"')}
+  {row("r2", "Otra empresa del rubro", "otraempresa.com", 'style="top:745px"')}
+  {row("r3", "Guía de empresas", "guia-empresas.com", 'style="top:950px"')}
+  <div class="blk" style="top:800px;z-index:5" data-layout-allow-overlap><span class="stk" id="s2b-no" style="font-size:66px;background:var(--tinta);color:var(--crema)">¿Y VOS? NO APARECÉS</span></div>
+</div>
+
+<!-- 3 · VÉRTICE 13.7–17.3 -->
+<div id="s3" class="clip bg" data-start="13.7" data-duration="3.6" data-track-index="1" data-track-kind="graphics" style="background:var(--bordo)">
+  <svg id="s3-fr" width="900" height="840" viewBox="0 0 900 840" style="position:absolute;left:90px;top:300px"><rect id="s3-rect" x="8" y="8" width="884" height="824" rx="36" fill="none" stroke="#f5f0e8" stroke-width="6" stroke-dasharray="3420" stroke-dashoffset="3420"/></svg>
+  <div class="blk" style="top:420px;color:var(--crema)" id="s3-lg">{LOGO}</div>
+  <div class="blk" style="top:640px" id="s3-w"><span class="serif-b" style="font-size:124px;color:var(--crema)">VÉRTICE</span> <span class="serif" style="font-size:80px;color:var(--oliva)">studio</span></div>
+  <div class="blk heavy" style="top:860px;font-size:78px;color:var(--oliva)" id="s3-l">PÁGINAS WEB<br><span style="color:var(--crema)">PARA EMPRESAS</span></div>
+</div>
+
+<!-- 4 · SE ARMA LA WEB 17.3–29.2 -->
+<div id="s4" class="clip bg" data-start="17.3" data-duration="11.9" data-track-index="1" data-track-kind="graphics" style="background:var(--crema)">
+  <div class="phone" id="ph" style="top:200px"><div class="scr">
+    <div id="wb-nav" style="position:absolute;left:0;top:0;width:100%;height:110px;background:var(--bordo);display:flex;align-items:center;padding:30px 34px 0;gap:14px"><div style="width:44px;height:44px;border-radius:50%;background:var(--oliva)"></div><div style="font-weight:900;font-size:30px;color:var(--crema)">TU EMPRESA</div></div>
+    <div id="wb-hero" style="position:absolute;left:30px;top:140px;width:396px;height:250px;border-radius:24px;background:var(--oliva)"><div style="position:absolute;left:28px;top:40px;font-weight:900;font-size:44px;line-height:1;color:var(--bordo)">Tu marca,<br>tu estilo.</div></div>
+    <div id="wb-l1" style="position:absolute;left:30px;top:420px;width:396px;height:18px;border-radius:9px;background:#e4ded4"></div>
+    <div id="wb-l2" style="position:absolute;left:30px;top:452px;width:300px;height:18px;border-radius:9px;background:#e4ded4"></div>
+    <div id="wb-c1" style="position:absolute;left:30px;top:500px;width:186px;height:150px;border-radius:20px;background:#efe9df"></div>
+    <div id="wb-c2" style="position:absolute;left:240px;top:500px;width:186px;height:150px;border-radius:20px;background:#efe9df"></div>
+    <div id="wb-btn" style="position:absolute;left:30px;top:690px;width:396px;height:100px;border-radius:50px;background:var(--bordo);color:var(--crema);font-weight:800;font-size:32px;display:flex;align-items:center;justify-content:center">Pedir presupuesto</div>
+  </div></div>
+  <div style="position:absolute;left:80px;top:300px" id="tg1"><span class="stk" style="font-size:44px;background:var(--bordo);color:var(--crema)">A MEDIDA</span></div>
+  <div style="position:absolute;left:660px;top:420px" id="tg2"><span class="stk" style="font-size:44px;background:var(--oliva);color:var(--bordo)">TU MARCA</span></div>
+  <div style="position:absolute;left:80px;top:640px" id="tg3"><span class="stk" style="font-size:44px;background:var(--tinta);color:var(--crema)">MOBILE</span></div>
+  <div style="position:absolute;left:660px;top:800px" id="tg4"><span class="stk" style="font-size:44px;background:var(--bordo);color:var(--crema)">RÁPIDA ⚡</span></div>
+  <div class="blk" style="top:1010px" id="tg5"><span class="stk" style="font-size:54px;background:var(--oliva);color:var(--bordo)">OBJETIVO: QUE TE ESCRIBAN</span></div>
+</div>
+
+<!-- 5 · POSICIONARTE 29.2–34.35 -->
+<div id="s5" class="clip bg" data-start="29.2" data-duration="5.15" data-track-index="1" data-track-kind="graphics" style="background:var(--oliva)">
+  <div class="blk serif" style="top:380px;font-size:96px;color:var(--bordo)" id="s5-a">Y algo clave…</div>
+  <div class="blk heavy" style="top:620px;font-size:118px;color:var(--bordo)" id="s5-b">POSICIONARTE</div>
+  <div class="blk heavy" style="top:760px;font-size:118px;color:var(--tinta)" id="s5-c">EN GOOGLE</div>
+  <svg id="s5-u" width="640" height="40" viewBox="0 0 640 40" style="position:absolute;left:220px;top:890px"><path id="s5-up" d="M6 28 Q320 4 634 22" fill="none" stroke="#65023d" stroke-width="12" stroke-linecap="round" stroke-dasharray="660" stroke-dashoffset="660"/></svg>
+</div>
+
+<!-- 6 · APARECÉS VOS 34.35–43.65 -->
+<div id="s6" class="clip bg" data-start="34.35" data-duration="9.3" data-track-index="1" data-track-kind="graphics" style="background:var(--crema)">
+  <div class="search" id="s6-s" style="top:260px">{LUPA}<div class="q">{ty2}<span class="caret"></span></div></div>
+  {row("r4", "Otra empresa del rubro", "otraempresa.com", 'style="top:450px"')}
+  {row("r5", "TU EMPRESA", "tuempresa.com.ar", 'style="top:670px;border:6px solid #65023d"')}
+  <div style="position:absolute;left:800px;top:422px" id="s6-n1"><span class="stk" style="font-size:56px;background:var(--bordo);color:var(--crema)">#1</span></div>
+  <div style="position:absolute;left:0;top:900px;width:1080px;text-align:center;white-space:nowrap" id="s6-ch">
+    <span class="node" id="nd1" style="background:var(--tinta);color:var(--crema)">PERSONA</span><span class="arrow" id="ar1">→</span><span class="node" id="nd2" style="background:var(--oliva);color:var(--bordo)">CONSULTA</span><span class="arrow" id="ar2">→</span><span class="node" id="nd3" style="background:var(--bordo);color:var(--crema)">VENTA $</span>
+  </div>
+</div>
+
+<!-- 7 · VENDEDOR 24 HS 43.65–50.0 -->
+<div id="s7" class="clip bg" data-start="43.65" data-duration="6.35" data-track-index="1" data-track-kind="graphics" style="background:var(--tinta)">
+  <div class="blk serif" style="top:230px;font-size:72px;color:var(--crema)" id="s7-a">No es solo estar en internet…</div>
+  <svg id="s7-clk" width="300" height="300" viewBox="0 0 300 300" style="position:absolute;left:390px;top:470px"><circle cx="150" cy="150" r="138" fill="none" stroke="#cbd186" stroke-width="12"/><g id="s7-h"><line x1="150" y1="150" x2="150" y2="40" stroke="#f5f0e8" stroke-width="12" stroke-linecap="round"/></g><g id="s7-m"><line x1="150" y1="150" x2="150" y2="80" stroke="#cbd186" stroke-width="14" stroke-linecap="round"/></g><circle cx="150" cy="150" r="14" fill="#f5f0e8"/></svg>
+  <div class="blk heavy" style="top:810px;font-size:96px;color:var(--oliva)" id="s7-b">TU VENDEDOR</div>
+  <div class="blk heavy" style="top:920px;font-size:190px;color:var(--crema)" id="s7-c">24 HS</div>
+</div>
+
+<!-- 8 · CIERRE 50.0–60 -->
+<div id="s8" class="clip bg" data-start="50" data-duration="10" data-track-index="1" data-track-kind="graphics" style="background:var(--crema)">
+  <div class="blk" style="top:240px;color:var(--bordo)" id="s8-lg">{LOGO}</div>
+  <div class="blk" style="top:440px" id="s8-w"><span class="serif-b" style="font-size:120px;color:var(--tinta)">VÉRTICE</span> <span class="serif" style="font-size:76px;color:var(--bordo)">studio</span></div>
+  <div class="blk heavy" style="top:640px;font-size:64px;color:var(--bordo)" id="s8-a">¿Tu empresa todavía<br>no tiene web?</div>
+  <div class="blk" style="top:860px" id="s8-c"><span id="s8-cta" style="display:inline-block;padding:28px 52px;border-radius:60px;background:var(--bordo);color:var(--crema);font-weight:800;font-size:54px">Escribinos por DM</span></div>
+  <div class="blk" style="top:1030px;font-weight:700;font-size:40px;color:var(--bordo)" id="s8-h">@somos.verticestudio</div>
+</div>
+
+<!-- SUBTÍTULOS -->
+<div id="caps" data-track-kind="captions" style="position:absolute;inset:0;z-index:30">
+{chr(10).join(cap_html)}
+</div>
+
+<img id="paper" class="clip" src="assets/img/papel.jpg" alt="" data-start="0" data-duration="{END}" data-track-index="2" data-layout-ignore style="z-index:40" />
+
+<audio id="mezcla" src="assets/mezcla.mp3" data-start="0" data-duration="59.9" data-track-index="6" data-volume="1"></audio>
+{chr(10).join(SFX)}
+</div>
+<script>
+window.__timelines = window.__timelines || {{}};
+const tl = gsap.timeline({{ paused: true }});
+const IN = (sel, t, from) => tl.fromTo(sel, Object.assign({{opacity:0, y:40}}, from||{{}}), {{opacity:1, y:0, x:0, scale:1, duration:0.4, ease:"expo.out"}}, t);
+const STK = (sel, t, r) => tl.fromTo(sel, {{opacity:0, scale:1.5, rotation:r*2.5}}, {{opacity:1, scale:1, rotation:r, duration:0.4, ease:"back.out(1.7)"}}, t);
+
+// 1
+IN("#s1-t", 0.05); IN("#s1-s", 0.15, {{y:0, scale:0.9}});
+{"".join(ty1js)}
+tl.fromTo("#cr1", {{opacity:1}}, {{opacity:0, duration:0.25, repeat:8, yoyo:true, ease:"none"}}, 2.3);
+STK("#s1-k", 2.6, -5);
+// 2a
+tl.fromTo("#s2a-w", {{scale:1.12}}, {{scale:1, duration:3.1, ease:"power1.out"}}, 4.8);
+IN("#s2a-t", 5.6);
+// 2b
+IN("#s2b-t", 7.95);
+STK("#ch1", 8.0, -4); STK("#ch2", 8.55, 3); STK("#ch3", 10.1, -3);
+[["#r1",8.1],["#r2",8.25],["#r3",8.4]].forEach(([s,t],i)=>{{ tl.fromTo(s,{{opacity:0,y:120}},{{opacity:1,y:0,duration:0.45,ease:"expo.out"}},t); }});
+STK("#s2b-no", 11.15, -3);
+tl.to("#r1", {{backgroundColor:"#65023d", duration:0.25}}, 12.1);
+tl.to("#r1 .rtit, #r1 .rurl", {{color:"#f5f0e8", duration:0.25}}, 12.1);
+tl.to("#r1", {{scale:1.05, duration:0.25, ease:"back.out(2)"}}, 12.1);
+// 3
+tl.to("#s3-rect", {{strokeDashoffset:0, duration:0.7, ease:"power2.inOut"}}, 13.75);
+tl.fromTo("#s3-lg", {{opacity:0, scale:0.5, rotation:-25}}, {{opacity:1, scale:1, rotation:0, duration:0.5, ease:"back.out(1.5)"}}, 13.85);
+IN("#s3-w", 14.0); IN("#s3-l", 15.2);
+// 4
+IN("#ph", 17.35, {{y:200}});
+tl.fromTo("#wb-nav", {{opacity:0, y:-60}}, {{opacity:1, y:0, duration:0.35, ease:"expo.out"}}, 17.6);
+tl.fromTo("#wb-hero", {{opacity:0, scale:0.8}}, {{opacity:1, scale:1, duration:0.4, ease:"back.out(1.5)"}}, 18.0);
+tl.fromTo("#wb-l1, #wb-l2", {{scaleX:0, transformOrigin:"0 50%"}}, {{scaleX:1, duration:0.4, ease:"expo.out", stagger:0.1}}, 18.4);
+tl.fromTo("#wb-c1, #wb-c2", {{opacity:0, y:40}}, {{opacity:1, y:0, duration:0.4, ease:"expo.out", stagger:0.12}}, 20.4);
+tl.fromTo("#wb-btn", {{opacity:0, y:40}}, {{opacity:1, y:0, duration:0.4, ease:"expo.out"}}, 24.7);
+STK("#tg1", 19.0, -6); STK("#tg2", 19.5, 5); STK("#tg3", 21.95, -4); STK("#tg4", 23.35, 6); STK("#tg5", 24.7, -3);
+tl.to("#wb-btn", {{scale:0.92, duration:0.08, ease:"power2.in"}}, 28.3);
+tl.to("#wb-btn", {{scale:1, backgroundColor:"#8a9b4a", duration:0.2, ease:"back.out(2)"}}, 28.38);
+// 5
+IN("#s5-a", 29.3); IN("#s5-b", 32.45, {{scale:1.3, y:0}}); IN("#s5-c", 33.45, {{scale:1.3, y:0}});
+tl.to("#s5-up", {{strokeDashoffset:0, duration:0.5, ease:"power2.inOut"}}, 33.8);
+// 6
+IN("#s6-s", 34.4, {{y:0, scale:0.9}});
+{"".join(ty2js)}
+IN("#r4", 35.6, {{y:120}}); IN("#r5", 35.7, {{y:120}});
+tl.to("#r4", {{y:220, duration:0.5, ease:"power3.inOut"}}, 36.25);
+tl.to("#r5", {{y:-220, duration:0.5, ease:"power3.inOut"}}, 36.25);
+STK("#s6-n1", 36.6, 6);
+STK("#nd1", 37.45, -3); tl.fromTo("#ar1", {{opacity:0, x:-30}}, {{opacity:1, x:0, duration:0.3}}, 39.2);
+STK("#nd2", 39.45, 3); tl.fromTo("#ar2", {{opacity:0, x:-30}}, {{opacity:1, x:0, duration:0.3}}, 42.2);
+STK("#nd3", 42.5, -3);
+// 7
+IN("#s7-a", 43.75);
+tl.fromTo("#s7-clk", {{opacity:0, scale:0.6}}, {{opacity:1, scale:1, duration:0.45, ease:"back.out(1.6)"}}, 45.9);
+tl.fromTo("#s7-m", {{rotation:0, svgOrigin:"150 150"}}, {{rotation:1440, svgOrigin:"150 150", duration:4, ease:"power1.inOut"}}, 45.95);
+tl.fromTo("#s7-h", {{rotation:0, svgOrigin:"150 150"}}, {{rotation:120, svgOrigin:"150 150", duration:4, ease:"power1.inOut"}}, 45.95);
+IN("#s7-b", 46.8); IN("#s7-c", 48.95, {{scale:1.4, y:0}});
+// 8
+tl.fromTo("#s8-lg", {{opacity:0, scale:0.5, rotation:-25}}, {{opacity:1, scale:1, rotation:0, duration:0.5, ease:"back.out(1.5)"}}, 50.05);
+IN("#s8-w", 50.25); IN("#s8-a", 50.9);
+tl.fromTo("#s8-cta", {{opacity:0, scale:0.8, y:30}}, {{opacity:1, scale:1, y:0, duration:0.4, ease:"back.out(1.6)"}}, 54.5);
+IN("#s8-h", 54.7);
+tl.to("#s8-cta", {{scale:0.94, duration:0.08, ease:"power2.in"}}, 55.4);
+tl.to("#s8-cta", {{scale:1, duration:0.2, ease:"back.out(2)"}}, 55.48);
+
+// subtítulos
+{chr(10).join(cap_js)}
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
+'''
+open(os.path.join(D, "index.html"), "w").write(HTML)
+print(len(groups), "frases")
