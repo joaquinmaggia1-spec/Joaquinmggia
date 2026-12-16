@@ -63,7 +63,7 @@ html=f'''<!doctype html>
       #hook {{ position: absolute; left: 70px; width: 940px; top: 290px; z-index: 31; font-family: "Poppins", sans-serif; font-weight: 800; color: #fff; text-align: left;
         text-shadow: 0 6px 30px rgba(0,0,0,.6); }}
       #hook .l1 {{ font-size: 50px; line-height: 1.05; display:block; }}
-      #hook .l2 {{ font-size: 84px; line-height: 1.0; display:block; color: var(--lima); }}
+      #hook .l2 {{ font-size: 84px; line-height: 1.0; display:block; margin-top: 14px; color: var(--lima); }}
       #name {{ position: absolute; left: 70px; top: 260px; z-index: 31; }}
       #name {{ width: 940px; }}
       #name .k2 {{ color: var(--lima); letter-spacing: .12em; font-size: 32px; margin-bottom: 14px; }}

@@ -8,7 +8,7 @@ Material: 4 videos, unos 17 minutos en total (IMG_7469 11:29, IMG_7471 3:50, IMG
 | 2 | Trabaja 8 horas y juega Prefederal (rutina del día + qué come: 2 comidas, cena liviana, ensalada con carbohidratos) | 7469 · 0:46–1:23 y 4:07–4:56 | 70–80 s |
 | 3 | El año que le hizo caso a la nutricionista (Morteros, TNA, calor, sin energía, 8 meses) | 7469 · 9:29–10:45 | 60–75 s |
 | 4 | Entrenamiento invisible (sueño, hidratación, cansancio de trabajar y entrenar, pretemporada) | 7469 · 5:12–6:15 y 10:45–11:20 | 60–75 s |
-| 5 | El básquet cambió (ritmo alto, base y pivote parecidos, no le gusta el triple, paso cero, 35 minutos por partido) | 7469 · 6:39–9:26 + 7471 · 0:00–1:10 | 75–90 s |
+| 5 | El básquet cambió (ritmo alto, base y pivote parecidos, no le gusta el triple, paso cero, 35 minutos por partido) | 7469 · 6:39–9:26 + 7471 · 0:00–1:10 | 81 s ✅ hecho |
 | 6 | Fer aprende a tirar ("lindo tiran muy pocos; que vaya derecho y caiga adentro") | 7472 + 7473 | 40–60 s |
 | 7 | Iván en la cancha (le gusta defender, el más pensante, "ya no me voy más", ¿te ves como profe?) + títulos del club | 7469 · 0:00–0:46 + 7471 · 1:28–3:50 | 60–75 s |
 
@@ -48,6 +48,16 @@ Agua todo el día y, en pretemporada, el gimnasio siempre está 💪
 ¿Cuántas horas dormís vos? 👇
 
 #Basquet #NutricionDeportiva #Deportistas
+
+## Copy · Reel 5 · El básquet cambió
+
+Iván juega 35 minutos por partido… a un ritmo altísimo 🏀🔥
+Más posesiones, más tiros y base y pivote cada vez más parecidos.
+¿Triples? No, gracias 😅
+
+¿Cuántos minutos jugás vos? 👇
+
+#Basquet #NutricionDeportiva #Almafuerte
 
 ## Criterio de planos (pedido de Joaquín)
 - Primeros planos de Iván solo cuando se le ve bien la cara (de frente o 3/4).
