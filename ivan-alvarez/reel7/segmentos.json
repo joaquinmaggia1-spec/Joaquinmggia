@@ -1,17 +1,137 @@
 [
- ["7471",186.55,189.45,2.2,0.3,0.36,"hook: ya no me voy más"],
- ["7469",0.0,3.95,1.15,0.45,0.42,"saludo"],
- ["7469",5.42,8.6,1.15,0.45,0.42,"fijate, falta uno"],
- ["7469",11.66,15.75,1.3,0.42,0.42,"F: te acostumbraste a ganar"],
- ["7469",15.9,19.7,2.0,0.63,0.42,"no es fácil acostumbrarte a ganar"],
- ["7469",23.3,30.4,1.2,0.45,0.42,"cuál te gusta más: Prefederal"],
- ["7469",30.4,38.9,2.0,0.64,0.42,"nivel del torneo, años sin ganarlo"],
- ["7471",158.3,161.95,1.15,0.52,0.36,"F: qué te gusta hacer en la cancha"],
- ["7471",162.05,168.1,2.0,0.3,0.36,"defender, pensar"],
- ["7471",178.0,184.65,1.6,0.33,0.36,"el más pensante, organizar"],
- ["7471",184.7,186.5,1.15,0.52,0.36,"F: ya te quedás acá"],
- ["7471",186.5,192.5,2.0,0.3,0.36,"ya no me voy más, estoy muy bien"],
- ["7471",207.1,213.0,1.15,0.52,0.36,"te ves como profe, hoy no"],
- ["7471",213.11,223.74,1.6,0.3,0.36,"ligado al club, profe, ayudante"],
- ["7471",225.56,228.95,2.2,0.3,0.36,"pero profe no, hoy no me veo"]
+ [
+  "7471",
+  186.55,
+  189.45,
+  2.2,
+  0.3,
+  0.292,
+  "hook: ya no me voy más"
+ ],
+ [
+  "7469",
+  0.0,
+  3.95,
+  1.15,
+  0.45,
+  0.42,
+  "saludo"
+ ],
+ [
+  "7469",
+  5.42,
+  8.6,
+  1.15,
+  0.45,
+  0.42,
+  "fijate, falta uno"
+ ],
+ [
+  "7469",
+  11.66,
+  15.75,
+  1.3,
+  0.42,
+  0.42,
+  "F: te acostumbraste a ganar"
+ ],
+ [
+  "7469",
+  15.9,
+  19.7,
+  2.0,
+  0.63,
+  0.345,
+  "no es fácil acostumbrarte a ganar"
+ ],
+ [
+  "7469",
+  23.3,
+  30.4,
+  1.2,
+  0.45,
+  0.42,
+  "cuál te gusta más: Prefederal"
+ ],
+ [
+  "7469",
+  30.4,
+  38.9,
+  2.0,
+  0.64,
+  0.345,
+  "nivel del torneo, años sin ganarlo"
+ ],
+ [
+  "7471",
+  158.3,
+  161.95,
+  1.15,
+  0.52,
+  0.36,
+  "F: qué te gusta hacer en la cancha"
+ ],
+ [
+  "7471",
+  162.05,
+  168.1,
+  2.0,
+  0.3,
+  0.285,
+  "defender, pensar"
+ ],
+ [
+  "7471",
+  178.0,
+  184.65,
+  1.6,
+  0.33,
+  0.266,
+  "el más pensante, organizar"
+ ],
+ [
+  "7471",
+  184.7,
+  186.5,
+  1.15,
+  0.52,
+  0.36,
+  "F: ya te quedás acá"
+ ],
+ [
+  "7471",
+  186.5,
+  192.5,
+  2.0,
+  0.3,
+  0.285,
+  "ya no me voy más, estoy muy bien"
+ ],
+ [
+  "7471",
+  207.1,
+  213.0,
+  1.15,
+  0.52,
+  0.36,
+  "te ves como profe, hoy no"
+ ],
+ [
+  "7471",
+  213.11,
+  223.74,
+  1.6,
+  0.3,
+  0.266,
+  "ligado al club, profe, ayudante"
+ ],
+ [
+  "7471",
+  225.56,
+  228.95,
+  2.2,
+  0.3,
+  0.292,
+  "pero profe no, hoy no me veo"
+ ]
 ]
