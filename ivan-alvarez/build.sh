@@ -8,7 +8,7 @@ for i in $(seq -f "%02g" 0 $((n-1))); do vd=$(ffprobe -v error -show_entries for
 for i in $(seq -f "%02g" 0 $((n-1))); do echo "file 'seg/s$i.mp4'"; done > assets/vlist.txt
 for i in $(seq -f "%02g" 0 $((n-1))); do echo "file 'audio/p$i.wav'"; done > assets/alist.txt
 ffmpeg -v error -y -f concat -safe 0 -i assets/vlist.txt -c copy assets/edit.mp4
-ffmpeg -v error -y -f concat -safe 0 -i assets/alist.txt -af "highpass=f=80,afftdn=nf=-28,acompressor=threshold=-20dB:ratio=3:attack=5:release=90,loudnorm=I=-15:TP=-1.5:LRA=8" -ar 48000 assets/voz.wav
+ffmpeg -v error -y -f concat -safe 0 -i assets/alist.txt -af "highpass=f=70,acompressor=threshold=-18dB:ratio=2:attack=15:release=250,loudnorm=I=-15:TP=-1.5:LRA=11" -ar 48000 assets/voz.wav
 ffmpeg -v error -y -i assets/voz.wav -c:a libmp3lame -b:a 192k assets/voz.mp3
 ffmpeg -v error -y -i assets/edit.mp4 -vf "tpad=stop_mode=clone:stop_duration=3.6" -c:v libx264 -crf 16 -preset medium -pix_fmt yuv420p assets/edit_full.mp4
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 assets/edit.mp4); T=$(python3 -c "print(round($D+3.6,2))"); FO=$(python3 -c "print(round($T-2.2,2))")
