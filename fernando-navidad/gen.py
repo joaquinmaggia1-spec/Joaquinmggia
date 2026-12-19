@@ -2,7 +2,7 @@ import json, random
 R = '/home/user/Joaquinmggia/fernando-navidad'
 S = json.load(open(f'{R}/segmentos.json'))
 C = json.load(open(f'{R}/assets/cuts.json'))
-END = round(C[-1] + 2.2, 3)
+END = round(C[-1] + 3.5, 3)
 
 def T(i, src):  # source time in segment i -> timeline time
     return C[i] + (src - S[i][1])
@@ -106,9 +106,10 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 #endbg { position: absolute; inset: 0; z-index: 35; background: rgba(10,12,10,.80); opacity: 0; }
 #end { position: absolute; left: 70px; width: 940px; top: 700px; z-index: 36; text-align: center; opacity: 0; }
 #end .k { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 36px; letter-spacing: .16em; color: var(--lima); }
-#end .t1 { font-family: "Poppins", sans-serif; font-weight: 900; font-size: 120px; line-height: 1; color: #fff; margin-top: 26px; }
-#end .t2 { font-family: "Poppins", sans-serif; font-weight: 900; font-size: 120px; line-height: 1; color: var(--oro); }
-#end .t3 { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 40px; color: #fff; margin-top: 40px; letter-spacing: .04em; }
+#end .t1 { font-family: "Poppins", sans-serif; font-weight: 900; font-size: 104px; line-height: 1; color: #fff; margin-top: 34px; }
+#end .t2 { font-family: "Poppins", sans-serif; font-weight: 900; font-size: 104px; line-height: 1.05; color: var(--oro); }
+#end .bar { width: 130px; height: 10px; background: var(--lima); border-radius: 6px; margin: 34px auto 30px; }
+#end .t3 { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 52px; color: #fff; letter-spacing: .01em; }
 '''
 
 h = f'''<!doctype html>
@@ -142,7 +143,7 @@ for k, (i, txt) in enumerate(BIG):
 for k, (s, e, w) in enumerate(caps):
     h += f'      <div class="cap" id="c{k}">{w}</div>\n'
 h += '''      <div id="endbg"></div>
-      <div id="end"><div class="k">LIC. FERNANDO CARDOZO</div><div class="t1">FELIZ</div><div class="t2">2027</div><div class="t3">¡A cocinar rico y sano!</div></div>
+      <div id="end"><div class="k">FELIZ NAVIDAD Y FELIZ 2027</div><div class="t1">Lic. Fernando</div><div class="t2">Cardozo</div><div class="bar"></div><div class="t3">Tu nutricionista de confianza</div></div>
       <div id="flash"></div>
 '''
 ts = 3.85
@@ -217,7 +218,8 @@ j.append(f'tl.to("#end", {{ opacity: 1, duration: 0.01 }}, {L+0.1:.2f});')
 j.append(f'tl.from("#end .k", {{ y: 24, opacity: 0, duration: 0.3, ease: "power3.out" }}, {L+0.1:.2f});')
 j.append(f'tl.from("#end .t1", {{ y: 40, opacity: 0, duration: 0.35, ease: "power3.out" }}, {L+0.2:.2f});')
 j.append(f'tl.from("#end .t2", {{ scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2.5)" }}, {L+0.35:.2f});')
-j.append(f'tl.from("#end .t3", {{ y: 20, opacity: 0, duration: 0.3, ease: "power3.out" }}, {L+0.55:.2f});')
+j.append(f'tl.from("#end .t3", {{ y: 20, opacity: 0, duration: 0.3, ease: "power3.out" }}, {L+0.75:.2f});')
+j.append(f'tl.from("#end .bar", {{ scaleX: 0, duration: 0.35, ease: "power3.out" }}, {L+0.6:.2f});')
 j.append('window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;')
 h += '    </div>\n    <script>\n      ' + '\n      '.join(j) + '\n    </script>\n  </body>\n</html>\n'
 open(f'{R}/index.html', 'w').write(h)
