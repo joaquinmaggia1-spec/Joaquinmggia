@@ -2,7 +2,7 @@ import json, random
 R = '/home/user/Joaquinmggia/fernando-navidad'
 S = json.load(open(f'{R}/segmentos.json'))
 C = json.load(open(f'{R}/assets/cuts.json'))
-END = round(C[-1] + 1.0, 3)
+END = round(C[-1] + 2.2, 3)
 
 def T(i, src):  # source time in segment i -> timeline time
     return C[i] + (src - S[i][1])
@@ -21,34 +21,39 @@ CAP = [
     (2, 18.20, 19.95, 'SENCILLAS, FÁCILES Y RÁPIDAS', ['RÁPIDAS']),
     (2, 19.95, 21.30, 'PARA CAMBIAR EL MENÚ NAVIDEÑO', ['MENÚ', 'NAVIDEÑO']),
     (2, 21.35, 21.85, '¡VAMOS!', ['¡VAMOS!']),
-    (16, 4.30, 5.80, '¡TODO UN ÉXITO!', ['ÉXITO!']),
-    (17, 6.55, 8.00, 'A ESTO LE PODÉS AGREGAR', []),
-    (17, 8.00, 9.45, 'LA CARNE QUE QUIERAS', ['CARNE']),
-    (17, 9.50, 11.20, 'POLLO, CERDO,', []),
-    (17, 11.20, 12.65, 'LENGUA O PECETO', ['PECETO']),
-    (17, 12.65, 13.35, 'OBVIAMENTE', []),
-    (33, 6.00, 7.80, 'GENTE, BUENO,', []),
-    (33, 7.80, 8.90, 'GRACIAS POR ACOMPAÑARNOS', ['GRACIAS']),
-    (33, 8.90, 10.00, 'TODOS ESTOS MESES', ['MESES']),
-    (34, 17.00, 18.00, 'FELIZ NAVIDAD,', ['NAVIDAD,']),
+    (17, 4.30, 5.80, '¡TODO UN ÉXITO!', ['ÉXITO!']),
+    (18, 6.55, 8.00, 'A ESTO LE PODÉS AGREGAR', []),
+    (18, 8.00, 9.45, 'LA CARNE QUE QUIERAS', ['CARNE']),
+    (18, 9.50, 11.20, 'POLLO, CERDO,', []),
+    (18, 11.20, 12.65, 'LENGUA O PECETO', ['PECETO']),
+    (34, 5.95, 6.40, 'DISCULPEN.', []),
+    (34, 6.40, 7.80, 'GENTE, BUENO,', []),
+    (34, 7.80, 8.90, 'GRACIAS POR ACOMPAÑARNOS', ['GRACIAS']),
+    (34, 8.90, 9.65, 'TODOS ESTOS MESES', ['MESES']),
+    (34, 9.65, 11.60, 'QUE ESTUVIMOS HACIENDO CONTENIDO', ['CONTENIDO']),
+    (34, 11.66, 13.97, 'QUE HICIMOS LAS ENTREVISTAS', ['ENTREVISTAS']),
+    (34, 13.97, 16.56, 'QUE TAMBIÉN COCINAMOS UN MONTÓN', ['MONTÓN']),
+    (34, 16.56, 18.00, 'ASÍ QUE FELIZ NAVIDAD,', ['NAVIDAD,']),
     (34, 18.00, 19.20, 'FELIZ AÑO NUEVO', ['AÑO', 'NUEVO']),
-    (34, 19.20, 20.45, 'PÁSENLA TODOS', []),
-    (34, 20.50, 23.20, 'QUE ARRANQUEN UN 2027 CON TODO', ['2027']),
+    (34, 19.20, 20.50, 'PÁSENLA TODOS', []),
+    (34, 20.50, 23.15, 'QUE ARRANQUEN UN 2027 CON TODO', ['2027']),
+    (34, 23.15, 24.00, 'NOS VEMOS, GENTE', []),
+    (34, 24.00, 25.00, '¡CHAU, CHAU!', ['¡CHAU,', 'CHAU!']),
 ]
 # recipe title cards: (segment, n, line1, line2, hold seconds)
 IDEAS = [(3, 'IDEA 1', 'PIONONO', 'HIPERPROTEICO', 3.4),
          (11, 'IDEA 2', 'SALSA VITEL TONÉ', 'SALUDABLE', 3.4),
-         (18, 'IDEA 3', 'RELLENO', 'PARA TODO', 3.7)]
+         (19, 'IDEA 3', 'RELLENO', 'PARA TODO', 3.7)]
 # step chips over the B-roll: (segment, text)
 STEPS = [(4, 'BATÍ LAS CLARAS'), (5, 'SUMÁ LAS YEMAS'), (6, 'MEZCLÁ'), (7, 'UNÍ CON ENVOLVENTES'),
          (8, 'A LA PLACA'), (10, 'AL HORNO'),
-         (12, 'TODO AL VASO'), (14, 'UN TOQUE DE MOSTAZA'), (15, 'Y A MIXEAR'),
-         (19, 'ARMÁ LA BASE'), (21, 'SUMÁ PALTA'), (22, '+ SALSA'), (23, 'VACIÁ EL TOMATE'),
-         (24, 'RELLENÁ'), (25, '¡Y LISTO!'),
-         (27, 'UNTÁ'), (28, 'JAMÓN Y QUESO'), (29, 'QUESO RALLADO'), (30, 'ZANAHORIA Y MORRÓN'),
-         (31, 'ENROLLÁ'), (32, '¡A LA MESA!'), (0, None)]
+         (12, 'TODO AL VASO'), (14, 'UN TOQUE DE MOSTAZA'), (15, 'Y A MIXEAR'), (16, '¡SALSA LISTA!'),
+         (20, 'ARMÁ LA BASE'), (22, 'SUMÁ PALTA'), (23, '+ SALSA'), (24, 'VACIÁ EL TOMATE'),
+         (25, 'RELLENÁ'), (26, '¡TOMATE RELLENO LISTO!'),
+         (28, 'UNTÁ'), (29, 'JAMÓN Y QUESO'), (30, 'QUESO RALLADO'), (31, 'ZANAHORIA Y MORRÓN'),
+         (32, 'ENROLLÁ'), (33, '¡PIONONO LISTO!'), (0, None)]
 STEPS = [s for s in STEPS if s[1]]
-BIG = [(11, 'MIENTRAS SE HORNEA…'), (27, 'VOLVEMOS AL PIONONO')]  # shown at start of segment (before index shown? see below)
+BIG = [(10, 'MIENTRAS SE HORNEA…'), (27, 'VOLVEMOS AL PIONONO')]  # shown at start of segment (before index shown? see below)
 
 caps = []
 for i, a, b, txt, hi in CAP:
@@ -146,7 +151,7 @@ A = [('voz', 'assets/voz.mp3', 0, C[-1], 1), ('music', 'assets/music/musica.mp3'
 sfx = [(0.0, 'campanas', 0.35)]
 for i, *_ in IDEAS: sfx.append((C[i] + 0.05, 'whoosh', 0.45)); sfx.append((C[i] + 0.35, 'pop', 0.4))
 for i, txt in STEPS: sfx.append((C[i] + 0.05, 'sparkle' if '¡' in txt else 'pop', 0.4 if '¡' in txt else 0.22))
-for i, _ in BIG: sfx.append((C[i] - 0.9, 'whoosh-short', 0.45))
+for i, _ in BIG: sfx.append((C[i] + 0.05, 'whoosh-short', 0.45))
 sfx.append((ts, 'whoosh-short', 0.4))       # name
 sfx.append((T(34, 17.0), 'sparkle', 0.45))          # feliz navidad
 sfx.append((END - 2.6, 'campanas', 0.4))
@@ -187,18 +192,18 @@ for k, (i, n, l1, l2, hold) in enumerate(IDEAS):
 for k, (i, txt) in enumerate(STEPS):
     a, b = C[i], C[i + 1]
     j.append(f'tl.fromTo("#st{k}", {{ opacity: 0, y: 26, scale: 0.85 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(2.2)", immediateRender: false }}, {a+0.03:.2f});')
-    j.append(f'tl.set("#st{k}", {{ opacity: 0 }}, {min(b, a+1.8)-0.04:.2f});')
-# bridge lines, shown over the last shot before the segment
+    j.append(f'tl.set("#st{k}", {{ opacity: 0 }}, {min(b, a+(3.0 if '¡' in txt else 1.8))-0.04:.2f});')
+# bridge lines, shown over their own segment
 for k, (i, txt) in enumerate(BIG):
-    a = C[i] - 0.95
+    a = C[i] + 0.05
     j.append(f'tl.fromTo("#big{k}", {{ opacity: 0, scale: 0.8 }}, {{ opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }}, {a:.2f});')
-    j.append(f'tl.set("#big{k}", {{ opacity: 0 }}, {C[i]-0.02:.2f});')
+    j.append(f'tl.set("#big{k}", {{ opacity: 0 }}, {C[i+1]-0.05:.2f});')
 # captions
 for k, (s, e, w) in enumerate(caps):
     j.append(f'tl.fromTo("#c{k}", {{ opacity: 0, y: 18, scale: 0.95 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out", immediateRender: false }}, {s:.2f});')
     j.append(f'tl.set("#c{k}", {{ opacity: 0 }}, {e:.2f});')
 # snow in the outro
-s0 = C[33]
+s0 = C[34]
 j.append(f'tl.to("#snow", {{ opacity: 1, duration: 0.8 }}, {s0:.2f});')
 for k, (x, sz, d0, sp, dx) in enumerate(FL):
     t = s0 + d0
@@ -206,7 +211,7 @@ for k, (x, sz, d0, sp, dx) in enumerate(FL):
         j.append(f'tl.fromTo("#f{k}", {{ y: 0, x: 0 }}, {{ y: 2000, x: {dx:.0f}, duration: {sp:.2f}, ease: "none", immediateRender: false }}, {t-4:.2f});')
         t += sp + 0.03
 # end card over "chau chau"
-L = T(34, 23.2)
+L = C[-1] - 0.5
 j.append(f'tl.to("#endbg", {{ opacity: 1, duration: 0.35 }}, {L:.2f});')
 j.append(f'tl.to("#end", {{ opacity: 1, duration: 0.01 }}, {L+0.1:.2f});')
 j.append(f'tl.from("#end .k", {{ y: 24, opacity: 0, duration: 0.3, ease: "power3.out" }}, {L+0.1:.2f});')
