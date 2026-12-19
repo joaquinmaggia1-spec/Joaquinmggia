@@ -88,10 +88,14 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 #hook .k { display: inline-block; font-family: "Poppins", sans-serif; font-weight: 800; font-size: 34px; letter-spacing: .12em; color: #fff; background: var(--rojo); padding: 12px 28px 10px; border-radius: 999px; }
 #hook .t { font-family: "Poppins", sans-serif; font-weight: 900; font-size: 88px; line-height: .98; color: #fff; margin-top: 22px; text-shadow: 0 8px 34px rgba(0,0,0,.6); }
 #hook .t b { color: var(--lima); }
-#name { position: absolute; left: 70px; top: 170px; z-index: 31; opacity: 0; }
-#name .n { font-family: "Poppins", sans-serif; font-weight: 800; font-size: 54px; color: #fff; line-height: 1; text-shadow: 0 6px 24px rgba(0,0,0,.7); }
-#name .bar { width: 110px; height: 9px; background: var(--lima); border-radius: 6px; margin: 14px 0 12px; }
-#name .d { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 32px; color: #fff; letter-spacing: .06em; text-shadow: 0 4px 18px rgba(0,0,0,.8); }
+#name { position: absolute; left: 575px; top: 560px; width: 470px; z-index: 31; opacity: 0; transform-origin: 45% 100%; }
+#name .bub { position: relative; background: #fff; border-radius: 34px; padding: 30px 34px 28px; box-shadow: 0 14px 40px rgba(0,0,0,.35); }
+#name .bub:after { content: ""; position: absolute; left: 190px; bottom: -46px; border-left: 26px solid transparent; border-right: 26px solid transparent; border-top: 50px solid #fff; transform: skewX(-14deg); }
+#name .dots { position: absolute; left: 34px; top: 40px; display: flex; gap: 12px; }
+#name .dots i { width: 18px; height: 18px; border-radius: 50%; background: #9aa09c; display: block; }
+#name .n { font-family: "Poppins", sans-serif; font-weight: 800; font-size: 46px; color: var(--tinta); line-height: 1.05; }
+#name .bar { width: 90px; height: 8px; background: var(--rojo); border-radius: 6px; margin: 14px 0 12px; }
+#name .d { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 34px; color: #2a2f2b; line-height: 1.15; }
 .idea { position: absolute; left: 70px; width: 940px; top: 1000px; z-index: 31; text-align: center; opacity: 0; }
 .idea .k { display: inline-block; font-family: "Poppins", sans-serif; font-weight: 800; font-size: 40px; letter-spacing: .14em; color: #fff; background: var(--rojo); padding: 12px 34px 10px; border-radius: 999px; box-shadow: 0 8px 26px rgba(0,0,0,.35); }
 .idea .l1 { font-family: "Poppins", sans-serif; font-weight: 900; font-size: 80px; line-height: 1; color: #fff; margin-top: 22px; text-shadow: 0 8px 30px rgba(0,0,0,.65); }
@@ -133,7 +137,7 @@ for k in range(46):
     h += f'        <div class="fl" id="f{k}" style="left:{x:.0f}px;width:{sz:.0f}px;height:{sz:.0f}px;opacity:{random.uniform(.5,.95):.2f}"></div>\n'
 h += '      </div>\n'
 h += '      <div id="hook"><div class="k">ESPECIAL NAVIDAD</div><div class="t">3 RECETAS<br><b>PROTEICAS</b></div></div>\n'
-h += '      <div id="name"><div class="n">Lic. Fernando Cardozo</div><div class="bar"></div><div class="d">NUTRICIÓN</div></div>\n'
+h += '      <div id="name"><div class="bub"><div class="dots"><i></i><i></i><i></i></div><div class="txt"><div class="n">Lic. Fernando Cardozo</div><div class="bar"></div><div class="d">Tu nutricionista de confianza</div></div></div></div>\n'
 for k, (i, n, l1, l2, hold) in enumerate(IDEAS):
     h += f'      <div class="idea" id="idea{k}"><div class="k">{n}</div><div class="l1">{l1}</div><div class="l2">{l2}</div></div>\n'
 for k, (i, txt) in enumerate(STEPS):
@@ -146,17 +150,17 @@ h += '''      <div id="endbg"></div>
       <div id="end"><div class="k">FELIZ NAVIDAD Y FELIZ 2027</div><div class="t1">Lic. Fernando</div><div class="t2">Cardozo</div><div class="bar"></div><div class="t3">Tu nutricionista de confianza</div></div>
       <div id="flash"></div>
 '''
-ts = 3.85
+ts = 0.6
 # --- audio
 A = [('voz', 'assets/voz.mp3', 0, C[-1], 1), ('music', 'assets/music/musica.mp3', 0, END, 0.26)]
 sfx = [(0.0, 'campanas', 0.35)]
 for i, *_ in IDEAS: sfx.append((C[i] + 0.05, 'whoosh', 0.45)); sfx.append((C[i] + 0.35, 'pop', 0.4))
 for i, txt in STEPS: sfx.append((C[i] + 0.05, 'sparkle' if '¡' in txt else 'pop', 0.4 if '¡' in txt else 0.22))
 for i, _ in BIG: sfx.append((C[i] + 0.05, 'whoosh-short', 0.45))
-sfx.append((ts, 'whoosh-short', 0.4))       # name
+sfx.append((ts, 'pop', 0.45)); sfx.append((ts + 1.0, 'click-soft', 0.5))       # name
 sfx.append((T(34, 17.0), 'sparkle', 0.45))          # feliz navidad
 sfx.append((END - 2.6, 'campanas', 0.4))
-dur = {'impact-bass-1': 1.5, 'whoosh-short': 0.6, 'pop': 0.4, 'whoosh': 0.57, 'sparkle': 1.2, 'campanas': 2.5}
+dur = {'impact-bass-1': 1.5, 'whoosh-short': 0.6, 'pop': 0.4, 'whoosh': 0.57, 'sparkle': 1.2, 'campanas': 2.5, 'click-soft': 0.36}
 for k, (t, n, v) in enumerate(sfx):
     A.append((f'x{k}', f'assets/sfx/{n}.mp3', max(t, 0), min(dur[n], END - max(t, 0)), v))
 for k, (id_, src, s, d, v) in enumerate(A):
@@ -173,13 +177,16 @@ j.append('tl.set("#hook", { opacity: 1 }, 0.1);')
 j.append('tl.from("#hook .k", { y: 30, opacity: 0, duration: 0.3, ease: "power3.out" }, 0.1);')
 j.append('tl.from("#hook .t", { y: 60, opacity: 0, scale: 0.9, duration: 0.4, ease: "back.out(2)" }, 0.25);')
 j.append(f'tl.to("#hook", {{ opacity: 0, y: -20, duration: 0.25 }}, 3.40);')
-# name lower third once he's in the kitchen
-ts = 3.85
-j.append(f'tl.to("#name", {{ opacity: 1, duration: 0.01 }}, {ts:.2f});')
-j.append(f'tl.from("#name .n", {{ x: -60, opacity: 0, duration: 0.4, ease: "power3.out" }}, {ts:.2f});')
-j.append(f'tl.from("#name .bar", {{ scaleX: 0, transformOrigin: "left center", duration: 0.35, ease: "power3.out" }}, {ts+0.25:.2f});')
-j.append(f'tl.from("#name .d", {{ y: 16, opacity: 0, duration: 0.3, ease: "power3.out" }}, {ts+0.35:.2f});')
-j.append(f'tl.to("#name", {{ opacity: 0, x: -40, duration: 0.3 }}, {C[2]-0.4:.2f});')
+# chat bubble from the laptop, answering Fer
+ts = 0.6
+j.append(f'tl.fromTo("#name", {{ opacity: 0, scale: 0.3 }}, {{ opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.2)", immediateRender: false }}, {ts:.2f});')
+j.append(f'tl.set("#name .txt", {{ opacity: 0 }}, 0);')
+for d in range(3):
+    j.append(f'tl.fromTo("#name .dots i:nth-child({d+1})", {{ y: 0 }}, {{ y: -10, duration: 0.15, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }}, {ts+0.3+d*0.08:.2f});')
+j.append(f'tl.set("#name .dots", {{ opacity: 0 }}, {ts+1.0:.2f});')
+j.append(f'tl.fromTo("#name .txt", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.25, ease: "power2.out", immediateRender: false }}, {ts+1.0:.2f});')
+j.append(f'tl.from("#name .bar", {{ scaleX: 0, transformOrigin: "left center", duration: 0.3, ease: "power3.out" }}, {ts+1.15:.2f});')
+j.append(f'tl.to("#name", {{ opacity: 0, scale: 0.6, duration: 0.25, ease: "power2.in" }}, {C[1]-0.3:.2f});')
 # idea cards
 for k, (i, n, l1, l2, hold) in enumerate(IDEAS):
     t = C[i] + 0.05
