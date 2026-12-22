@@ -1,0 +1,440 @@
+[
+  {
+    "text": "Arrancamos",
+    "start": 0.19,
+    "end": 1.02,
+    "id": "w0"
+  },
+  {
+    "text": "el",
+    "start": 1.02,
+    "end": 1.22,
+    "id": "w1"
+  },
+  {
+    "text": "año",
+    "start": 1.22,
+    "end": 1.53,
+    "id": "w2"
+  },
+  {
+    "text": "con",
+    "start": 1.53,
+    "end": 1.84,
+    "id": "w3"
+  },
+  {
+    "text": "enero",
+    "start": 1.84,
+    "end": 2.35,
+    "id": "w4"
+  },
+  {
+    "text": "en",
+    "start": 2.35,
+    "end": 2.55,
+    "id": "w5"
+  },
+  {
+    "text": "Disney",
+    "start": 2.55,
+    "end": 3.16,
+    "id": "w6"
+  },
+  {
+    "text": "en",
+    "start": 3.16,
+    "end": 3.37,
+    "id": "w7"
+  },
+  {
+    "text": "familia,",
+    "start": 3.37,
+    "end": 4.16,
+    "id": "w8"
+  },
+  {
+    "text": "continuamos",
+    "start": 4.34,
+    "end": 5.03,
+    "id": "w9"
+  },
+  {
+    "text": "en",
+    "start": 5.03,
+    "end": 5.16,
+    "id": "w10"
+  },
+  {
+    "text": "marzo",
+    "start": 5.16,
+    "end": 5.52,
+    "id": "w11"
+  },
+  {
+    "text": "con",
+    "start": 5.52,
+    "end": 5.92,
+    "id": "w12"
+  },
+  {
+    "text": "Corea",
+    "start": 5.92,
+    "end": 6.4,
+    "id": "w13"
+  },
+  {
+    "text": "y",
+    "start": 6.4,
+    "end": 6.52,
+    "id": "w14"
+  },
+  {
+    "text": "Japón",
+    "start": 6.52,
+    "end": 7.31,
+    "id": "w15"
+  },
+  {
+    "text": "y",
+    "start": 7.55,
+    "end": 7.6,
+    "id": "w16"
+  },
+  {
+    "text": "en",
+    "start": 7.71,
+    "end": 7.76,
+    "id": "w17"
+  },
+  {
+    "text": "mayo",
+    "start": 7.76,
+    "end": 8.09,
+    "id": "w18"
+  },
+  {
+    "text": "tenemos",
+    "start": 8.09,
+    "end": 8.67,
+    "id": "w19"
+  },
+  {
+    "text": "tres",
+    "start": 8.67,
+    "end": 9,
+    "id": "w20"
+  },
+  {
+    "text": "propuestas",
+    "start": 9,
+    "end": 9.83,
+    "id": "w21"
+  },
+  {
+    "text": "increíbles.",
+    "start": 9.83,
+    "end": 10.76,
+    "id": "w22"
+  },
+  {
+    "text": "Costa",
+    "start": 10.86,
+    "end": 11.31,
+    "id": "w23"
+  },
+  {
+    "text": "Rica,",
+    "start": 11.31,
+    "end": 11.86,
+    "id": "w24"
+  },
+  {
+    "text": "Colombia",
+    "start": 11.86,
+    "end": 12.64,
+    "id": "w25"
+  },
+  {
+    "text": "y",
+    "start": 12.64,
+    "end": 12.68,
+    "id": "w26"
+  },
+  {
+    "text": "nuestro",
+    "start": 12.68,
+    "end": 12.99,
+    "id": "w27"
+  },
+  {
+    "text": "primer",
+    "start": 12.99,
+    "end": 13.32,
+    "id": "w28"
+  },
+  {
+    "text": "grupal",
+    "start": 13.32,
+    "end": 13.88,
+    "id": "w29"
+  },
+  {
+    "text": "a",
+    "start": 13.88,
+    "end": 14.08,
+    "id": "w30"
+  },
+  {
+    "text": "Turquía",
+    "start": 14.08,
+    "end": 14.84,
+    "id": "w31"
+  },
+  {
+    "text": "y",
+    "start": 14.9,
+    "end": 15.04,
+    "id": "w32"
+  },
+  {
+    "text": "Dubái.",
+    "start": 15.13,
+    "end": 16.04,
+    "id": "w33"
+  },
+  {
+    "text": "Ydespués,¿qué",
+    "start": 16.05,
+    "end": 17.03,
+    "id": "w34"
+  },
+  {
+    "text": "sigue?",
+    "start": 17.03,
+    "end": 17.63,
+    "id": "w35"
+  },
+  {
+    "text": "En",
+    "start": 17.63,
+    "end": 17.89,
+    "id": "w36"
+  },
+  {
+    "text": "julio",
+    "start": 17.89,
+    "end": 18.52,
+    "id": "w37"
+  },
+  {
+    "text": "tenemos",
+    "start": 18.52,
+    "end": 19.42,
+    "id": "w38"
+  },
+  {
+    "text": "Safari",
+    "start": 19.42,
+    "end": 20,
+    "id": "w39"
+  },
+  {
+    "text": "en",
+    "start": 20.38,
+    "end": 20.44,
+    "id": "w40"
+  },
+  {
+    "text": "Sudáfrica,",
+    "start": 20.44,
+    "end": 21.73,
+    "id": "w41"
+  },
+  {
+    "text": "en",
+    "start": 21.78,
+    "end": 21.87,
+    "id": "w42"
+  },
+  {
+    "text": "Europa",
+    "start": 21.87,
+    "end": 22.24,
+    "id": "w43"
+  },
+  {
+    "text": "tenemos",
+    "start": 22.24,
+    "end": 22.68,
+    "id": "w44"
+  },
+  {
+    "text": "todo",
+    "start": 22.68,
+    "end": 23.22,
+    "id": "w45"
+  },
+  {
+    "text": "el",
+    "start": 23.22,
+    "end": 23.41,
+    "id": "w46"
+  },
+  {
+    "text": "año",
+    "start": 23.65,
+    "end": 23.9,
+    "id": "w47"
+  },
+  {
+    "text": "y",
+    "start": 23.93,
+    "end": 23.98,
+    "id": "w48"
+  },
+  {
+    "text": "también",
+    "start": 24.09,
+    "end": 24.62,
+    "id": "w49"
+  },
+  {
+    "text": "sumamos",
+    "start": 24.62,
+    "end": 25.25,
+    "id": "w50"
+  },
+  {
+    "text": "salidas",
+    "start": 25.25,
+    "end": 25.88,
+    "id": "w51"
+  },
+  {
+    "text": "al",
+    "start": 25.88,
+    "end": 26.05,
+    "id": "w52"
+  },
+  {
+    "text": "sudeste",
+    "start": 26.06,
+    "end": 26.68,
+    "id": "w53"
+  },
+  {
+    "text": "asiático",
+    "start": 26.69,
+    "end": 27.41,
+    "id": "w54"
+  },
+  {
+    "text": "y",
+    "start": 27.41,
+    "end": 27.5,
+    "id": "w55"
+  },
+  {
+    "text": "la",
+    "start": 27.5,
+    "end": 27.66,
+    "id": "w56"
+  },
+  {
+    "text": "India.",
+    "start": 27.66,
+    "end": 28.16,
+    "id": "w57"
+  },
+  {
+    "text": "Pedimos",
+    "start": 28.35,
+    "end": 28.63,
+    "id": "w58"
+  },
+  {
+    "text": "el",
+    "start": 28.63,
+    "end": 28.76,
+    "id": "w59"
+  },
+  {
+    "text": "calendario",
+    "start": 28.76,
+    "end": 29.44,
+    "id": "w60"
+  },
+  {
+    "text": "completo,",
+    "start": 29.44,
+    "end": 30.11,
+    "id": "w61"
+  },
+  {
+    "text": "escribidnos",
+    "start": 30.11,
+    "end": 30.84,
+    "id": "w62"
+  },
+  {
+    "text": "por",
+    "start": 30.84,
+    "end": 31.04,
+    "id": "w63"
+  },
+  {
+    "text": "whatsapp",
+    "start": 31.04,
+    "end": 31.66,
+    "id": "w64"
+  },
+  {
+    "text": "y",
+    "start": 31.66,
+    "end": 31.75,
+    "id": "w65"
+  },
+  {
+    "text": "organizad",
+    "start": 31.75,
+    "end": 32.62,
+    "id": "w66"
+  },
+  {
+    "text": "tu",
+    "start": 32.64,
+    "end": 32.81,
+    "id": "w67"
+  },
+  {
+    "text": "2027",
+    "start": 32.81,
+    "end": 34,
+    "id": "w68"
+  },
+  {
+    "text": "con",
+    "start": 34,
+    "end": 34.2,
+    "id": "w69"
+  },
+  {
+    "text": "nuestros",
+    "start": 34.2,
+    "end": 34.72,
+    "id": "w70"
+  },
+  {
+    "text": "grupales",
+    "start": 34.77,
+    "end": 35.28,
+    "id": "w71"
+  },
+  {
+    "text": "acompañados.",
+    "start": 35.28,
+    "end": 36.04,
+    "id": "w72"
+  }
+]
