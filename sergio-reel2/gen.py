@@ -6,8 +6,7 @@ END = round(LAST + 3.0, 3)
 w = json.load(open(f'{R}/assets/voz.json'))
 w = w if isinstance(w, list) else w['words']
 
-FIX = {'dejar': 'dejarte', 'tu@2.48': 'un', 'kaiser.': 'C.A.I.C.E.N.', 'instagram': 'Instagram', 'instagram,': 'Instagram,',
-       'varillas.': 'Varillas.', 'las@61.38': 'Las', 'reels,': 'reels,'}
+FIX = {'dejar': 'dejarte', 'tu': 'un', 'mi': 'mis', 'race,': 'reels,', 'varillas.': 'Varillas.', 'las@40.49': 'Las', 'diciembre,': 'diciembre'}
 HI = {'agradecimiento,', 'Instagram', 'vender,', 'ebook', 'profesionalizar', 'reels,', 'comentario,', 'charla',
       'ebook.', 'contenido', '208', 'páginas', 'desafío', 'C.A.I.C.E.N.', 'orgulloso', 'logrado,', 'navidad', '2027', 'progreso', 'Varillas.'}
 W = []
@@ -31,11 +30,11 @@ for k, g in enumerate(G):
     caps.append((s, e, g))
 
 # top chips: (start, end, kicker, text)
-CHIPS = [(C[1] + 0.1, C[2] - 0.2, 'OCTUBRE', 'Empecé este Instagram'),
-         (C[2] + 0.05, C[4] - 0.2, 'DICIEMBRE', 'Mi primer ebook'),
-         (C[4] + 0.05, C[6] - 0.2, 'GRACIAS', 'A vos, que estuviste'),
-         (C[6] + 0.05, C[7] - 0.2, '2027', 'Seguimos con todo')]
-BOOK = (C[7] + 0.1, C[8] - 0.2)
+CHIPS = [(C[1] + 0.1, C[3] - 0.2, 'OCTUBRE', 'Empecé este Instagram'),
+         (C[3] + 0.05, C[4] - 0.1, 'DICIEMBRE', 'Mi primer ebook'),
+         (C[5] + 0.05, C[7] - 0.2, 'GRACIAS', 'A vos, que estuviste'),
+         (C[7] + 0.05, C[8] - 0.15, '2027', 'Seguimos con todo')]
+BOOK = (C[4] + 0.0, C[5] - 0.2)
 
 css = '''
 :root { --nar: #f07a2b; --crema: #f6ecdc; --azul: #14213d; }
