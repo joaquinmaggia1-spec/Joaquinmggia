@@ -1,440 +1,542 @@
 [
   {
-    "text": "Arrancamos",
-    "start": 0.19,
-    "end": 1.02,
+    "text": "¿Querés",
+    "start": 0.02,
+    "end": 0.73,
     "id": "w0"
   },
   {
-    "text": "el",
-    "start": 1.02,
-    "end": 1.22,
+    "text": "un",
+    "start": 0.76,
+    "end": 0.89,
     "id": "w1"
   },
   {
-    "text": "año",
-    "start": 1.22,
-    "end": 1.53,
+    "text": "2027",
+    "start": 1.02,
+    "end": 2.22,
     "id": "w2"
   },
   {
-    "text": "con",
-    "start": 1.53,
-    "end": 1.84,
+    "text": "lleno",
+    "start": 2.22,
+    "end": 2.75,
     "id": "w3"
   },
   {
-    "text": "enero",
-    "start": 1.84,
-    "end": 2.35,
+    "text": "de",
+    "start": 2.75,
+    "end": 2.95,
     "id": "w4"
   },
   {
-    "text": "en",
-    "start": 2.35,
-    "end": 2.55,
+    "text": "viajes?",
+    "start": 3,
+    "end": 4,
     "id": "w5"
   },
   {
-    "text": "Disney",
-    "start": 2.55,
-    "end": 3.16,
+    "text": "Mira",
+    "start": 4.01,
+    "end": 4.4,
     "id": "w6"
   },
   {
-    "text": "en",
-    "start": 3.16,
-    "end": 3.37,
+    "text": "todos",
+    "start": 4.4,
+    "end": 4.9,
     "id": "w7"
   },
   {
-    "text": "familia,",
-    "start": 3.37,
-    "end": 4.16,
+    "text": "los",
+    "start": 4.9,
+    "end": 5.2,
     "id": "w8"
   },
   {
-    "text": "continuamos",
-    "start": 4.34,
-    "end": 5.03,
+    "text": "destinos",
+    "start": 5.2,
+    "end": 6,
     "id": "w9"
   },
   {
-    "text": "en",
-    "start": 5.03,
-    "end": 5.16,
+    "text": "que",
+    "start": 6,
+    "end": 6.12,
     "id": "w10"
   },
   {
-    "text": "marzo",
-    "start": 5.16,
-    "end": 5.52,
+    "text": "tenemos",
+    "start": 6.12,
+    "end": 6.4,
     "id": "w11"
   },
   {
-    "text": "con",
-    "start": 5.52,
-    "end": 5.92,
+    "text": "preparados",
+    "start": 6.4,
+    "end": 7.04,
     "id": "w12"
   },
   {
-    "text": "Corea",
-    "start": 5.92,
-    "end": 6.4,
+    "text": "para",
+    "start": 7.04,
+    "end": 7.32,
     "id": "w13"
   },
   {
-    "text": "y",
-    "start": 6.4,
-    "end": 6.52,
+    "text": "viajar",
+    "start": 7.32,
+    "end": 7.76,
     "id": "w14"
   },
   {
-    "text": "Japón",
-    "start": 6.52,
-    "end": 7.31,
+    "text": "acompañados.",
+    "start": 7.77,
+    "end": 8.76,
     "id": "w15"
   },
   {
-    "text": "y",
-    "start": 7.55,
-    "end": 7.6,
+    "text": "Arrancamos",
+    "start": 8.78,
+    "end": 9.53,
     "id": "w16"
   },
   {
-    "text": "en",
-    "start": 7.71,
-    "end": 7.76,
+    "text": "el",
+    "start": 9.53,
+    "end": 9.69,
     "id": "w17"
   },
   {
-    "text": "mayo",
-    "start": 7.76,
-    "end": 8.09,
+    "text": "año",
+    "start": 9.69,
+    "end": 9.93,
     "id": "w18"
   },
   {
-    "text": "tenemos",
-    "start": 8.09,
-    "end": 8.67,
+    "text": "con",
+    "start": 9.93,
+    "end": 10.16,
     "id": "w19"
   },
   {
-    "text": "tres",
-    "start": 8.67,
-    "end": 9,
+    "text": "enero",
+    "start": 10.17,
+    "end": 10.56,
     "id": "w20"
   },
   {
-    "text": "propuestas",
-    "start": 9,
-    "end": 9.83,
+    "text": "en",
+    "start": 10.56,
+    "end": 10.72,
     "id": "w21"
   },
   {
-    "text": "increíbles.",
-    "start": 9.83,
-    "end": 10.76,
+    "text": "Disney",
+    "start": 10.73,
+    "end": 11.19,
     "id": "w22"
   },
   {
-    "text": "Costa",
-    "start": 10.86,
-    "end": 11.31,
+    "text": "en",
+    "start": 11.19,
+    "end": 11.4,
     "id": "w23"
   },
   {
-    "text": "Rica,",
-    "start": 11.31,
-    "end": 11.86,
+    "text": "familia.",
+    "start": 11.4,
+    "end": 12.24,
     "id": "w24"
   },
   {
-    "text": "Colombia",
-    "start": 11.86,
-    "end": 12.64,
+    "text": "Continuamos",
+    "start": 12.24,
+    "end": 13.15,
     "id": "w25"
   },
   {
-    "text": "y",
-    "start": 12.64,
-    "end": 12.68,
+    "text": "en",
+    "start": 13.15,
+    "end": 13.3,
     "id": "w26"
   },
   {
-    "text": "nuestro",
-    "start": 12.68,
-    "end": 12.99,
+    "text": "marzo",
+    "start": 13.37,
+    "end": 13.75,
     "id": "w27"
   },
   {
-    "text": "primer",
-    "start": 12.99,
-    "end": 13.32,
+    "text": "con",
+    "start": 13.75,
+    "end": 14.12,
     "id": "w28"
   },
   {
-    "text": "grupal",
-    "start": 13.32,
-    "end": 13.88,
+    "text": "Corea",
+    "start": 14.12,
+    "end": 14.64,
     "id": "w29"
   },
   {
-    "text": "a",
-    "start": 13.88,
-    "end": 14.08,
+    "text": "y",
+    "start": 14.64,
+    "end": 14.72,
     "id": "w30"
   },
   {
-    "text": "Turquía",
-    "start": 14.08,
-    "end": 14.84,
+    "text": "Japón",
+    "start": 14.72,
+    "end": 15.28,
     "id": "w31"
   },
   {
     "text": "y",
-    "start": 14.9,
-    "end": 15.04,
+    "start": 15.3,
+    "end": 15.36,
     "id": "w32"
   },
   {
-    "text": "Dubái.",
-    "start": 15.13,
-    "end": 16.04,
+    "text": "en",
+    "start": 15.36,
+    "end": 15.53,
     "id": "w33"
   },
   {
-    "text": "Ydespués,¿qué",
-    "start": 16.05,
-    "end": 17.03,
+    "text": "mayo",
+    "start": 15.53,
+    "end": 15.87,
     "id": "w34"
   },
   {
-    "text": "sigue?",
-    "start": 17.03,
-    "end": 17.63,
+    "text": "tenemos",
+    "start": 16.3,
+    "end": 16.46,
     "id": "w35"
   },
   {
-    "text": "En",
-    "start": 17.63,
-    "end": 17.89,
+    "text": "tres",
+    "start": 16.46,
+    "end": 16.76,
     "id": "w36"
   },
   {
-    "text": "julio",
-    "start": 17.89,
-    "end": 18.52,
+    "text": "propuestas",
+    "start": 16.83,
+    "end": 17.64,
     "id": "w37"
   },
   {
-    "text": "tenemos",
-    "start": 18.52,
-    "end": 19.42,
+    "text": "increíbles.",
+    "start": 17.64,
+    "end": 18.71,
     "id": "w38"
   },
   {
-    "text": "Safari",
-    "start": 19.42,
-    "end": 20,
+    "text": "Costa",
+    "start": 18.71,
+    "end": 19.14,
     "id": "w39"
   },
   {
-    "text": "en",
-    "start": 20.38,
-    "end": 20.44,
+    "text": "Rica,",
+    "start": 19.14,
+    "end": 19.64,
     "id": "w40"
   },
   {
-    "text": "Sudáfrica,",
-    "start": 20.44,
-    "end": 21.73,
+    "text": "Colombia",
+    "start": 19.64,
+    "end": 20.3,
     "id": "w41"
   },
   {
-    "text": "en",
-    "start": 21.78,
-    "end": 21.87,
+    "text": "y",
+    "start": 20.3,
+    "end": 20.35,
     "id": "w42"
   },
   {
-    "text": "Europa",
-    "start": 21.87,
-    "end": 22.24,
+    "text": "nuestro",
+    "start": 20.46,
+    "end": 20.98,
     "id": "w43"
   },
   {
-    "text": "tenemos",
-    "start": 22.24,
-    "end": 22.68,
+    "text": "primer",
+    "start": 20.98,
+    "end": 21.48,
     "id": "w44"
   },
   {
-    "text": "todo",
-    "start": 22.68,
-    "end": 23.22,
+    "text": "grupal",
+    "start": 21.48,
+    "end": 22.08,
     "id": "w45"
   },
   {
-    "text": "el",
-    "start": 23.22,
-    "end": 23.41,
+    "text": "a",
+    "start": 22.08,
+    "end": 22.32,
     "id": "w46"
   },
   {
-    "text": "año",
-    "start": 23.65,
-    "end": 23.9,
+    "text": "Purquía",
+    "start": 22.33,
+    "end": 23.03,
     "id": "w47"
   },
   {
     "text": "y",
-    "start": 23.93,
-    "end": 23.98,
+    "start": 23.03,
+    "end": 23.13,
     "id": "w48"
   },
   {
-    "text": "también",
-    "start": 24.09,
-    "end": 24.62,
+    "text": "Dubai.¿Y",
+    "start": 23.34,
+    "end": 24.15,
     "id": "w49"
   },
   {
-    "text": "sumamos",
-    "start": 24.62,
-    "end": 25.25,
+    "text": "después",
+    "start": 24.15,
+    "end": 24.84,
     "id": "w50"
   },
   {
-    "text": "salidas",
-    "start": 25.25,
-    "end": 25.88,
+    "text": "qué",
+    "start": 24.9,
+    "end": 25.2,
     "id": "w51"
   },
   {
-    "text": "al",
-    "start": 25.88,
-    "end": 26.05,
+    "text": "sigue?",
+    "start": 25.2,
+    "end": 25.99,
     "id": "w52"
   },
   {
-    "text": "sudeste",
-    "start": 26.06,
-    "end": 26.68,
+    "text": "En",
+    "start": 26.07,
+    "end": 26.23,
     "id": "w53"
   },
   {
-    "text": "asiático",
-    "start": 26.69,
-    "end": 27.41,
+    "text": "julio",
+    "start": 26.23,
+    "end": 26.74,
     "id": "w54"
   },
   {
-    "text": "y",
-    "start": 27.41,
-    "end": 27.5,
+    "text": "tenemos",
+    "start": 26.74,
+    "end": 27.34,
     "id": "w55"
   },
   {
-    "text": "la",
+    "text": "Safari",
     "start": 27.5,
-    "end": 27.66,
+    "end": 28.09,
     "id": "w56"
   },
   {
-    "text": "India.",
-    "start": 27.66,
-    "end": 28.16,
+    "text": "en",
+    "start": 28.09,
+    "end": 28.29,
     "id": "w57"
   },
   {
-    "text": "Pedimos",
-    "start": 28.35,
-    "end": 28.63,
+    "text": "Sudáfrica,",
+    "start": 28.29,
+    "end": 29.52,
     "id": "w58"
   },
   {
-    "text": "el",
-    "start": 28.63,
-    "end": 28.76,
+    "text": "en",
+    "start": 29.52,
+    "end": 30.12,
     "id": "w59"
   },
   {
-    "text": "calendario",
-    "start": 28.76,
-    "end": 29.44,
+    "text": "Europa",
+    "start": 30.12,
+    "end": 30.52,
     "id": "w60"
   },
   {
-    "text": "completo,",
-    "start": 29.44,
-    "end": 30.11,
+    "text": "tenemos",
+    "start": 30.53,
+    "end": 31.09,
     "id": "w61"
   },
   {
-    "text": "escribidnos",
-    "start": 30.11,
-    "end": 30.84,
+    "text": "todo",
+    "start": 31.09,
+    "end": 31.41,
     "id": "w62"
   },
   {
-    "text": "por",
-    "start": 30.84,
-    "end": 31.04,
+    "text": "el",
+    "start": 31.54,
+    "end": 31.57,
     "id": "w63"
   },
   {
-    "text": "whatsapp",
-    "start": 31.04,
-    "end": 31.66,
+    "text": "año",
+    "start": 31.57,
+    "end": 31.81,
     "id": "w64"
   },
   {
     "text": "y",
-    "start": 31.66,
-    "end": 31.75,
+    "start": 31.81,
+    "end": 31.89,
     "id": "w65"
   },
   {
-    "text": "organizad",
-    "start": 31.75,
-    "end": 32.62,
+    "text": "también",
+    "start": 31.89,
+    "end": 32.46,
     "id": "w66"
   },
   {
-    "text": "tu",
-    "start": 32.64,
-    "end": 32.81,
+    "text": "sumamos",
+    "start": 32.46,
+    "end": 32.96,
     "id": "w67"
   },
   {
-    "text": "2027",
-    "start": 32.81,
-    "end": 34,
+    "text": "salidas",
+    "start": 33.02,
+    "end": 33.58,
     "id": "w68"
   },
   {
-    "text": "con",
-    "start": 34,
-    "end": 34.2,
+    "text": "al",
+    "start": 33.58,
+    "end": 33.74,
     "id": "w69"
   },
   {
-    "text": "nuestros",
-    "start": 34.2,
-    "end": 34.72,
+    "text": "sudeste",
+    "start": 33.74,
+    "end": 34.3,
     "id": "w70"
   },
   {
-    "text": "grupales",
-    "start": 34.77,
-    "end": 35.28,
+    "text": "asiático",
+    "start": 34.3,
+    "end": 34.95,
     "id": "w71"
   },
   {
-    "text": "acompañados.",
-    "start": 35.28,
-    "end": 36.04,
+    "text": "y",
+    "start": 34.95,
+    "end": 35.03,
     "id": "w72"
+  },
+  {
+    "text": "la",
+    "start": 35.03,
+    "end": 35.19,
+    "id": "w73"
+  },
+  {
+    "text": "India.",
+    "start": 35.19,
+    "end": 35.96,
+    "id": "w74"
+  },
+  {
+    "text": "Pedimos",
+    "start": 35.96,
+    "end": 37.08,
+    "id": "w75"
+  },
+  {
+    "text": "el",
+    "start": 37.08,
+    "end": 37.32,
+    "id": "w76"
+  },
+  {
+    "text": "calendario",
+    "start": 37.32,
+    "end": 37.84,
+    "id": "w77"
+  },
+  {
+    "text": "completo.",
+    "start": 37.85,
+    "end": 38.58,
+    "id": "w78"
+  },
+  {
+    "text": "Escribidnos",
+    "start": 38.58,
+    "end": 39.27,
+    "id": "w79"
+  },
+  {
+    "text": "por",
+    "start": 39.3,
+    "end": 39.5,
+    "id": "w80"
+  },
+  {
+    "text": "whatsapp",
+    "start": 39.5,
+    "end": 40.04,
+    "id": "w81"
+  },
+  {
+    "text": "y",
+    "start": 40.04,
+    "end": 40.1,
+    "id": "w82"
+  },
+  {
+    "text": "organizad",
+    "start": 40.1,
+    "end": 40.7,
+    "id": "w83"
+  },
+  {
+    "text": "tu",
+    "start": 40.7,
+    "end": 40.83,
+    "id": "w84"
+  },
+  {
+    "text": "2027",
+    "start": 40.84,
+    "end": 41.65,
+    "id": "w85"
+  },
+  {
+    "text": "con",
+    "start": 41.65,
+    "end": 41.85,
+    "id": "w86"
+  },
+  {
+    "text": "nuestros",
+    "start": 41.85,
+    "end": 42.38,
+    "id": "w87"
+  },
+  {
+    "text": "grupales",
+    "start": 42.39,
+    "end": 42.86,
+    "id": "w88"
+  },
+  {
+    "text": "acompañados.",
+    "start": 43.01,
+    "end": 43.8,
+    "id": "w89"
   }
 ]

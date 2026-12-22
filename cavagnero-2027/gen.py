@@ -6,9 +6,9 @@ END = round(LAST + 3.2, 3)
 w = json.load(open(f'{R}/assets/voz.json'))
 w = w if isinstance(w, list) else w['words']
 
-FIX = {'Ydespués,¿qué': '¿Y después qué', 'Safari': 'safari', 'Pedimos': 'Pedí', 'escribidnos': 'escribinos',
+FIX = {'Mira': 'Mirá', 'Purquía': 'Turquía', 'Dubai.¿Y': 'Dubái. ¿Y', 'Escribidnos': 'Escribinos', 'viajes?': 'viajes?', 'Ydespués,¿qué': '¿Y después qué', 'Safari': 'safari', 'Pedimos': 'Pedí', 'escribidnos': 'escribinos',
        'whatsapp': 'WhatsApp', 'organizad': 'organizá'}
-HI = {'Disney', 'familia,', 'Corea', 'Japón', 'tres', 'increíbles.', 'Costa', 'Rica,', 'Colombia', 'grupal', 'Turquía',
+HI = {'completo.', 'Turquía', '2027', 'viajes?', 'destinos', 'acompañados.', 'Disney', 'familia,', 'Corea', 'Japón', 'tres', 'increíbles.', 'Costa', 'Rica,', 'Colombia', 'grupal', 'Turquía',
       'Dubái.', 'sigue?', 'safari', 'Sudáfrica,', 'Europa', 'sudeste', 'asiático', 'India.', 'calendario', 'completo,',
       'WhatsApp', '2027', 'acompañados.'}
 W = []
@@ -31,7 +31,8 @@ for k, g in enumerate(G):
     caps.append((s, e, g))
 
 # postcards: id, start, end, month, name, flag
-P = [('disney', 1.70, 4.28, 'ENERO', 'Disney en familia', '🏰'),
+O = C[1]
+P0 = [('disney', 1.70, 4.28, 'ENERO', 'Disney en familia', '🏰'),
      ('corea', 4.28, 6.45, 'MARZO', 'Corea', '🇰🇷'),
      ('japon', 6.45, 7.65, 'MARZO', 'Japón', '🇯🇵'),
      ('costarica', 10.80, 11.80, 'MAYO', 'Costa Rica', '🇨🇷'),
@@ -42,12 +43,13 @@ P = [('disney', 1.70, 4.28, 'ENERO', 'Disney en familia', '🏰'),
      ('europa', 21.72, 23.95, 'TODO EL AÑO', 'Europa', '🇪🇺'),
      ('sudeste', 24.55, 27.30, 'SALIDAS', 'Sudeste Asiático', '🌏'),
      ('india', 27.30, 28.55, 'SALIDAS', 'India', '🇮🇳')]
-GRUPAL = (12.75, 16.12)
-MAYO = (7.70, 10.75)
-SECT = [(0.0, C[1] - 0.15, 'PRIMERA MITAD DEL AÑO'), (C[1] + 0.9, C[2] - 0.15, '¿Y DESPUÉS QUÉ SIGUE?')]
-HOOK = (0.0, 1.65)
-Q = (C[1] - 0.05, C[1] + 1.0)
-CTA = C[2] + 0.35
+P = [(i, a + O, b + O, m, n, f) for (i, a, b, m, n, f) in P0]
+GRUPAL = (12.75 + O, 16.12 + O)
+MAYO = (7.70 + O, 10.75 + O)
+SECT = [(C[1], C[2] - 0.15, 'PRIMERA MITAD DEL AÑO'), (C[2] + 0.9, C[3] - 0.15, '¿Y DESPUÉS QUÉ SIGUE?')]
+HOOK = (0.0, 3.7)
+Q = (C[2] - 0.05, C[2] + 1.0)
+CTA = C[3] + 0.35
 
 css = '''
 :root { --navy: #0b1026; --cel: #5ccbf5; --azul: #1b2fd6; --rosa: #ff4fa3; }
@@ -111,7 +113,7 @@ h = f'''<!doctype html>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{END:.3f}" data-width="1080" data-height="1920">
       <div id="vw"><video id="v" class="clip" src="assets/edit_full.mp4" data-start="0" data-duration="{END:.3f}" data-track-index="0" muted playsinline></video></div>
       <div id="grad"></div>
-      <div id="hook"><div class="a">Tu <b>2027</b><br>lleno de destinos</div><div class="e">🌍✈️</div></div>
+      <div id="hook"><div class="a">¿Querés un <b>2027</b><br>lleno de viajes?</div></div>
       <div id="q">¿Y después<br><b>qué sigue?</b></div>
 '''
 for k, (a, b, t) in enumerate(SECT):
@@ -151,7 +153,7 @@ a, b = Q
 j.append(f'tl.fromTo("#q", {{ opacity: 0, scale: 1.25 }}, {{ opacity: 1, scale: 1, duration: 0.3, ease: "power3.out", immediateRender: false }}, {a:.2f});')
 j.append(f'tl.to("#q", {{ opacity: 0, y: -20, duration: 0.25 }}, {b:.2f});')
 for k, (a, b, t) in enumerate(SECT):
-    s0 = a if k else HOOK[1] + 0.2
+    s0 = a + 0.05
     j.append(f'tl.fromTo("#s{k}", {{ opacity: 0, y: -24 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "power3.out", immediateRender: false }}, {s0:.2f});')
     j.append(f'tl.to("#s{k}", {{ opacity: 0, y: -16, duration: 0.25 }}, {b:.2f});')
 for k, (i, a, b, *_) in enumerate(P):
