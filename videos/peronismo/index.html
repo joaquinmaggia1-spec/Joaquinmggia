@@ -32,12 +32,14 @@ function char(parent,o){
   el(body,"ellipse",{cx:0,cy:8,rx:150,ry:22,fill:"#00000022"});
   path(body,"M-55 -170 V-8 M55 -170 V-8","none",{stroke:o.pants||"#3d4a5c","stroke-width":62});
   path(body,"M-90 -5 h60 M30 -5 h60","none",{"stroke-width":34});
-  const arm=(side)=>{const g=el(body,"g");path(g,`M${side*95} -370 Q${side*165} -300 ${side*150} -215`,"none",{"stroke-width":62});
-    path(g,`M${side*95} -370 Q${side*165} -300 ${side*150} -215`,"none",{stroke:o.shirt,"stroke-width":50});circ(g,side*150,-200,30,o.skin);return g};
-  const L=arm(-1), R=arm(1);
   if(o.dress) path(body,"M-95 -400 Q0 -430 95 -400 L140 -130 Q0 -95 -140 -130 Z",o.shirt); else path(body,"M-110 -390 Q0 -440 110 -390 L100 -160 Q0 -140 -100 -160 Z",o.shirt);
   if(o.tie){path(body,"M-45 -415 L0 -350 L45 -415","#fff");path(body,"M0 -385 l-22 30 22 120 22 -120 z",o.tie)}
   if(o.military){path(body,"M-100 -240 h200","none",{stroke:"#5a3a1c","stroke-width":26});for(const y of[-330,-290])circ(body,28,y,9,"#d9a520");rect(body,-135,-412,70,26,"#d9a520",8);rect(body,65,-412,70,26,"#d9a520",8)}
+  const arm=side=>{const x=side*90, up=el(body,"g");
+    const seg=(g,y1,y2,cap)=>{path(g,`M${x} ${y1} L${x} ${y2}`,"none",{"stroke-width":56,"stroke-linecap":cap});path(g,`M${x} ${y1} L${x} ${y2}`,"none",{stroke:o.shirt,"stroke-width":42})};
+    seg(up,-378,-290,"round"); const fore=el(up,"g"); seg(fore,-283,-222,"butt"); circ(fore,x,-205,27,o.skin);
+    const a={up,fore,side,x}; gsap.set(up,{rotation:-side*14,svgOrigin:`${x} -378`}); gsap.set(fore,{rotation:-side*6,svgOrigin:`${x} -290`}); return a};
+  const L=arm(-1), R=arm(1);
   const head=el(body,"g");
   if(o.hair==="bun"){circ(head,80,-500,52,o.hairC)}
   if(o.hair==="long") path(head,"M-125 -530 Q-150 -360 -80 -380 L80 -380 Q150 -360 125 -530 Z",o.hairC);
@@ -106,7 +108,9 @@ let A={};
  el(A.cal,"text",{x:540,y:540,"font-size":58},"MAÑANA");el(A.cal,"text",{x:540,y:800,"font-size":200,class:"big"},"2")}
 // narrador con mate, siempre presente
 const nPos=el(art,"g"); const N=char(nPos,{x:0,y:0,...narrKw});
-{const mate=el(N.R,"g");path(mate,"M122 -235 q-8 70 30 72 q38 -2 30 -72 z","#7a4a22");path(mate,"M165 -235 l28 -75","none",{stroke:"#c8c8c8","stroke-width":13})}
+{gsap.set(N.R.up,{rotation:-28}); gsap.set(N.R.fore,{rotation:-82});
+ const mate=el(N.R.fore,"g",{transform:`translate(${N.R.x} -205) rotate(110)`});
+ path(mate,"M-30 -28 q-8 72 30 74 q38 -2 30 -74 z","#7a4a22");path(mate,"M8 -28 l28 -72","none",{stroke:"#c8c8c8","stroke-width":13});circ(mate,0,14,20,narrKw.skin)}
 gsap.set(nPos,{x:200,y:1880,scale:.62,svgOrigin:"0 0"});
 // título de la serie
 const tag=el(art,"g");rect(tag,250,190,580,86,"#2b2118",43,{stroke:"none"});el(tag,"text",{x:540,y:247,"font-size":40,style:"fill:#fff"},"PERONISMO · EP. 1");
@@ -122,7 +126,11 @@ S.forEach(sc=>{sc.m.forEach((v,j)=>{const t=sc.s+j/12;tl.set(N.open,{opacity:v>.
 people.forEach((c,i)=>{gsap.set(c.eyes,{svgOrigin:"0 -540"});
   for(let t=1+(i*.73)%2.3;t<TOTAL-.3;t+=2.6+(i*.41)%1.4){tl.to(c.eyes,{scaleY:.1,duration:.07},t).to(c.eyes,{scaleY:1,duration:.09},t+.09)}
   for(let t=(i*.3)%1,n=0;t<TOTAL-1;t+=1,n++){tl.to(c.body,{y:n%2?0:-9,duration:1,ease:"sine.inOut"},t);tl.to(c.head,{rotation:n%2?-2.5:2.5,svgOrigin:"0 -420",duration:1,ease:"sine.inOut"},t)}});
-const wave=(arm,side,from,to,ang,p=.4)=>{for(let t=from,n=0;t<to-p;t+=p,n++)tl.to(arm,{rotation:side*(n%2?ang*.5:ang*.8),svgOrigin:`${side*95} -370`,duration:p,ease:"sine.inOut"},t)};
+// gesto: el codo sale hacia afuera y el antebrazo se mueve, sin cruzar la cabeza
+const wave=(arm,_,from,to,ang,p=.4)=>{const up=Math.min(70,ang*.55), k=arm.side, o1=`${arm.x} -378`, o2=`${arm.x} -290`;
+  tl.to(arm.up,{rotation:-k*up,svgOrigin:o1,duration:.35,ease:"power2.out"},from); tl.to(arm.fore,{rotation:-k*85,svgOrigin:o2,duration:.35},from);
+  for(let t=from+.35,n=0;t<to-p-.4;t+=p,n++) tl.to(arm.fore,{rotation:-k*(n%2?80:108),svgOrigin:o2,duration:p,ease:"sine.inOut"},t);
+  if(to<TOTAL){tl.to(arm.up,{rotation:-k*14,svgOrigin:o1,duration:.3},to-.35); tl.to(arm.fore,{rotation:-k*6,svgOrigin:o2,duration:.3},to-.35)}};
 const pop=(o,t)=>tl.from(o,{opacity:0,scale:0,transformOrigin:"center",duration:.45,ease:"back.out(1.8)"},t);
 wave(A.a.R,-1,0,s[1],110,.3); wave(A.b.L,1,.25,s[1],120,.35); pop(A.b1,s[0]+.8); pop(A.b2,s[0]+1.7);
 tl.from(A.p.pos,{opacity:0,duration:.2},s[1]); wave(A.p.R,-1,s[1]+1,s[2],140,.5); wave(A.p.L,1,s[1]+2.5,s[2],50,.5); pop(A.y,s[1]+D[1]*.35);
