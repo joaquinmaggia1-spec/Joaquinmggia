@@ -5,9 +5,12 @@
 #root{position:relative}svg{position:absolute;left:0;top:0}
 text{font-family:Fig;font-weight:700;text-anchor:middle;fill:#2b2118}
 .big{font-family:Arch;font-weight:400}
+.cap{position:absolute;left:100px;right:100px;top:305px;text-align:center;font:700 52px/1.35 Fig}
+.cap span{background:#2b2118ee;color:#fff;padding:6px 20px;border-radius:16px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="__TOTAL__">
 <svg id="art" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+__SUBS__
 __AUDIO__
 </div>
 <script src="assets/gsap.min.js"></script>
@@ -66,8 +69,7 @@ const room=(g,wall,floor)=>{rect(g,-20,-20,1120,1960,wall,0,{stroke:"none"});rec
 const sign=(g,x,y,w,txt,size=60)=>{const s=el(g,"g");rect(s,x-w/2,y-70,w,110,"#fffaf0",24);el(s,"text",{x,y:y+6,"font-size":size},txt);return s};
 let A={};
 // 1 la mesa dividida
-{const g=scenes[0];room(g,"#f0c98f","#a8673c");circ(g,540,420,110,"#fffaf0");path(g,"M540 420 v-70 M540 420 l50 30","none");
- A.a=char(g,{x:270,y:1360,skin:skin[0],shirt:"#4a6fa5",hair:"short",hairC:"#999",mustache:true,angry:true});
+{const g=scenes[0];room(g,"#f0c98f","#a8673c"); A.a=char(g,{x:270,y:1360,skin:skin[0],shirt:"#4a6fa5",hair:"short",hairC:"#999",mustache:true,angry:true});
  A.b=char(g,{x:810,y:1360,skin:skin[1],shirt:"#b5503c",hair:"long",hairC:"#5a2e1a",angry:true});
  rect(g,90,1120,900,70,"#8b5a2b");rect(g,150,1190,40,260,"#8b5a2b",6);rect(g,890,1190,40,260,"#8b5a2b",6);
  for(const x of[300,540,780]){el(g,"ellipse",{cx:x,cy:1120,rx:80,ry:18,fill:"#fff",...st})}
@@ -76,7 +78,7 @@ let A={};
 {const g=scenes[1];room(g,"#a9c7dd","#8b8f99");for(let i=0;i<7;i++)rect(g,30+i*150,900-(i*83)%260,130,620+(i*83)%260,"#c9bda6",6);
  rect(g,-20,1420,1120,520,"#7d7468",0);A.p=char(g,{x:540,y:1500,sc:1.25,...perKw});A.y=sign(g,540,520,420,"1945",90)}
 // 3 las tres banderas
-{const g=scenes[2];room(g,"#bfe0ef","#7aa35a");A.f=[flag(g,110,520,"#e86a5a","⚖"),flag(g,420,420,"#f2b21b","⚙"),flag(g,730,520,"#6aa6e0","★")];
+{const g=scenes[2];room(g,"#bfe0ef","#7aa35a");A.f=[flag(g,110,620,"#e86a5a","⚖"),flag(g,420,520,"#f2b21b","⚙"),flag(g,730,620,"#6aa6e0","★")];
  A.p3=char(g,{x:540,y:1500,...perKw})}
 // 4 los seguidores
 {const g=scenes[3];room(g,"#ffd98a","#b9784a");circ(g,540,560,170,"#fff2b8",{stroke:"none"});
@@ -128,7 +130,7 @@ const wave=(arm,_,from,to,ang,p=.4)=>{const up=Math.min(70,ang*.55), k=arm.side,
 const pop=(o,t)=>tl.from(o,{opacity:0,scale:0,transformOrigin:"center",duration:.45,ease:"back.out(1.8)"},t);
 wave(A.a.R,-1,0,s[1],110,.3); wave(A.b.L,1,.25,s[1],120,.35); pop(A.b1,s[0]+.8); pop(A.b2,s[0]+1.7);
 tl.from(A.p.pos,{opacity:0,duration:.2},s[1]); wave(A.p.R,-1,s[1]+1,s[2],140,.5); wave(A.p.L,1,s[1]+2.5,s[2],50,.5); pop(A.y,s[1]+D[1]*.35);
-A.f.forEach((f,i)=>{const t=s[2]+D[2]*(.25+i*.22);tl.from(f.f,{opacity:0,y:500,duration:.6,ease:"back.out(1.4)"},t);for(let q=t,n=0;q<s[3]-.6;q+=.6,n++)tl.to(f.cl,{skewY:n%2?-3:3,svgOrigin:`${[110,420,730][i]} 500`,duration:.6},q)});
+A.f.forEach((f,i)=>{const t=s[2]+D[2]*(.25+i*.22);tl.from(f.f,{opacity:0,y:500,duration:.6,ease:"back.out(1.4)"},t);for(let q=t,n=0;q<s[3]-.6;q+=.6,n++)tl.to(f.cl,{skewY:n%2?-3:3,svgOrigin:`${[110,420,730][i]} ${[620,520,620][i]}`,duration:.6},q)});
 wave(A.p3.R,-1,s[2]+.5,s[3],60,.6);
 wave(A.w.L,1,s[3]+.3,s[4],145,.4); wave(A.e.R,-1,s[3]+.8,s[4],130,.55); wave(A.k.L,1,s[3],s[4],150,.3); wave(A.k.R,-1,s[3],s[4],150,.3);
 pop(A.urn,s[3]+D[3]*.4); tl.to(A.vote,{y:110,duration:.6,ease:"power2.in"},s[3]+D[3]*.6); tl.set(A.vote,{opacity:0},s[3]+D[3]*.6+.6);

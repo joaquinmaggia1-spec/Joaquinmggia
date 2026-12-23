@@ -1,5 +1,5 @@
 """Uso: python3 build_personajes.py episodios/ep01.json <dir_modelos_kokoro>  -> index.html y voz"""
-import sys, os, json
+import sys, os, json, html
 import numpy as np
 from kokoro_onnx import Kokoro
 import soundfile as sf
@@ -7,7 +7,15 @@ H = os.path.dirname(os.path.abspath(__file__))
 ep = json.load(open(sys.argv[1])); m = sys.argv[2]
 k = Kokoro(f"{m}/kokoro-v1.0.onnx", f"{m}/voices-v1.0.bin")
 os.makedirs(f"{H}/assets/voz", exist_ok=True)
-sc, audio, t = [], [], 0.0
+def trozos(txt, maxc=32):
+    out, cur = [], ""
+    for w in txt.split():
+        if cur and len(cur) + len(w) + 1 > maxc: out.append(cur); cur = ""
+        cur = (cur + " " + w).strip()
+        if cur[-1] in ".?!:" or (cur[-1] == "," and len(cur) > 20): out.append(cur); cur = ""
+    if cur: out.append(cur)
+    return out
+sc, audio, subs, t = [], [], [], 0.0
 for i, s in enumerate(ep["escenas"]):
     a, r = k.create(s["voz"], voice="em_alex", lang="es", speed=1.0)
     sf.write(f"{H}/assets/voz/e{i}.wav", a, r)
@@ -18,10 +26,15 @@ for i, s in enumerate(ep["escenas"]):
     dur = d + (1.6 if i == len(ep["escenas"]) - 1 else .4)
     sc.append({"s": round(t, 3), "a": round(d, 3), "d": round(dur, 3), "m": [round(min(1, x / top * 1.6), 2) for x in rms]})
     audio.append(f'<audio id="v{i}" class="clip" src="assets/voz/e{i}.wav" data-start="{t:.3f}" data-duration="{d:.3f}" data-track-index="5"></audio>')
+    partes = trozos(s["voz"]); n = sum(len(x) for x in partes); c = t
+    for j, x in enumerate(partes):
+        cd = d * len(x) / n if j < len(partes) - 1 else t + dur - c - .01
+        subs.append(f'<div id="c{i}_{j}" class="clip cap" data-start="{c:.3f}" data-duration="{cd - .001:.3f}" data-track-index="3"><span>{html.escape(x)}</span></div>')
+        c += cd
     t += dur
 total = round(t, 2)
 page = open(f"{H}/personajes.tpl").read()
-for key, val in {"__TOTAL__": str(total), "__AUDIO__": "\n".join(audio), "__SCENES__": json.dumps(sc), "__NUM__": str(ep["num"])}.items():
+for key, val in {"__TOTAL__": str(total), "__AUDIO__": "\n".join(audio), "__SCENES__": json.dumps(sc), "__NUM__": str(ep["num"]), "__SUBS__": "\n".join(subs)}.items():
     page = page.replace(key, val)
 open(f"{H}/index.html", "w").write(page)
 print("total", total)
