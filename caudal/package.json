@@ -1,0 +1,11 @@
+{
+  "name": "caudal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Caudal: tu plata, dibujada como un río, con un guía que te ayuda a cuidarla.",
+  "scripts": {
+    "start": "python3 -m http.server 4173",
+    "test": "node --test"
+  }
+}
