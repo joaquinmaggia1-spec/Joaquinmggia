@@ -78,7 +78,7 @@ gsap.set(nPos,{x:200,y:1880,scale:.62,svgOrigin:"0 0"});
 const tag=el(art,"g");rect(tag,250,190,580,86,"#2b2118",43,{stroke:"none"});el(tag,"text",{x:540,y:247,"font-size":40,style:"fill:#fff"},"LOS PUENTES DE MADISON");
 const tl=gsap.timeline({paused:true});
 const s=S.map(x=>x.s), D=S.map(x=>x.d);
-scenes.forEach((g,i)=>{tl.set(g,{opacity:1},s[i]); if(i<S.length-1) tl.set(g,{opacity:0},s[i+1]); tl.fromTo(g,{scale:1.12,svgOrigin:"540 1100"},{scale:1,duration:.7,ease:"power3.out",immediateRender:false},s[i])});
+scenes.forEach((g,i)=>{tl.set(g,{opacity:1},s[i]); if(i<S.length-1) tl.set(g,{opacity:0},s[i+1]); tl.fromTo(g,{scale:1.18,svgOrigin:"540 1100"},{scale:1,duration:.3,ease:"power3.out",immediateRender:false},s[i]); tl.to(g,{scale:1.07,x:(i%2?-16:16),duration:D[i]-.32,ease:"none"},s[i]+.31)});
 // narrador: grande al principio y al final, en la esquina en el medio
 tl.to(nPos,{x:200,y:1880,scale:.62,duration:.6,ease:"power2.inOut"},s[1]); tl.to(nPos,{x:540,y:1820,scale:1,duration:.7,ease:"power3.out"},s[S.length-1]);
 // boca al ritmo de la voz
