@@ -1,0 +1,9 @@
+{"num": 1, "titulo": "¿Qué es el peronismo?", "escenas": [
+ {"tipo":"titulo","voz":"Pocas palabras dividen tanto a una mesa argentina como esta. Peronismo.","arriba":"Pocas palabras dividen tanto una mesa","grande":"PERONISMO"},
+ {"tipo":"dato","voz":"Es un movimiento político que nació en los años cuarenta, alrededor de un militar: Juan Domingo Perón.","arriba":"Un movimiento político","grande":"1945","abajo":"alrededor de Juan Domingo Perón"},
+ {"tipo":"lista","voz":"Se define con tres banderas. Justicia social, independencia económica y soberanía política.","arriba":"Sus tres banderas","items":["Justicia social","Independencia económica","Soberanía política"]},
+ {"tipo":"lista","voz":"Para sus seguidores, les dio derechos y dignidad a millones de trabajadores.","arriba":"Para sus seguidores","items":["Derechos laborales","Voto femenino","Ascenso social"]},
+ {"tipo":"lista","voz":"Para sus críticos, concentró el poder, persiguió opositores y dejó problemas económicos.","arriba":"Para sus críticos","items":["Poder concentrado","Opositores perseguidos","Problemas económicos"]},
+ {"tipo":"dato","voz":"Volvió al poder varias veces, con gobiernos muy distintos entre sí, incluso con ideas casi opuestas.","arriba":"Un mismo nombre","grande":"≠","abajo":"gobiernos con ideas muy distintas"},
+ {"tipo":"titulo","voz":"En treinta capítulos te cuento cómo empezó y cómo llegó hasta acá. Mañana: la Argentina antes de Perón.","arriba":"Mañana, episodio 2","grande":"ANTES DE PERÓN"}
+]}

@@ -1,0 +1,56 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
+@font-face{font-family:Fig;font-weight:400;src:url(assets/fonts/figtree-latin-400-normal.woff2)}@font-face{font-family:Fig;font-weight:700;src:url(assets/fonts/figtree-latin-700-normal.woff2)}@font-face{font-family:Arch;font-weight:400;src:url(assets/fonts/archivo-black-latin-400-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body,#root{width:1080px;height:1920px;overflow:hidden;background:#11131a;color:#f4efe6;font-family:Fig,sans-serif}
+#root{position:relative}
+.sc{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.in{position:absolute;left:100px;right:100px;top:420px;bottom:420px;display:flex;flex-direction:column;justify-content:center;gap:44px;text-align:center}
+.up,.down{font-size:66px;line-height:1.2}
+.up{font-weight:700;color:#8ec5f4}
+h1{font-family:Arch;font-weight:400;line-height:1.05}
+.it{font-size:62px;font-weight:700;background:#1f2433;border-left:14px solid #8ec5f4;border-radius:18px;padding:44px 36px;text-align:left}
+#tag{position:absolute;left:100px;right:100px;top:240px;text-align:center;font-size:40px;font-weight:700;letter-spacing:4px;color:#c9c4ba}
+#bar{position:absolute;left:100px;top:320px;width:880px;height:10px;background:#f4efe6;transform-origin:left}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="41.27">
+<div id="tag">PERONISMO EN 30 DÍAS · EP. 1</div><div id="bar"></div>
+<div id="s0" class="clip sc" data-start="0.000" data-duration="4.538" data-track-index="1"><div class="in"><p class="up">Pocas palabras dividen tanto una mesa</p><h1 style="font-size:140px">PERONISMO</h1></div></div>
+<audio id="v0" class="clip" src="assets/voz/e0.wav" data-start="0.000" data-duration="4.139" data-track-index="5"></audio>
+<div id="s1" class="clip sc" data-start="4.539" data-duration="6.138" data-track-index="1"><div class="in"><p class="up">Un movimiento político</p><h1 style="font-size:340px">1945</h1><p class="down">alrededor de Juan Domingo Perón</p></div></div>
+<audio id="v1" class="clip" src="assets/voz/e1.wav" data-start="4.539" data-duration="5.739" data-track-index="5"></audio>
+<div id="s2" class="clip sc" data-start="10.677" data-duration="6.095" data-track-index="1"><div class="in"><p class="up">Sus tres banderas</p><div class="it">Justicia social</div><div class="it">Independencia económica</div><div class="it">Soberanía política</div></div></div>
+<audio id="v2" class="clip" src="assets/voz/e2.wav" data-start="10.677" data-duration="5.696" data-track-index="5"></audio>
+<div id="s3" class="clip sc" data-start="16.773" data-duration="4.879" data-track-index="1"><div class="in"><p class="up">Para sus seguidores</p><div class="it">Derechos laborales</div><div class="it">Voto femenino</div><div class="it">Ascenso social</div></div></div>
+<audio id="v3" class="clip" src="assets/voz/e3.wav" data-start="16.773" data-duration="4.480" data-track-index="5"></audio>
+<div id="s4" class="clip sc" data-start="21.653" data-duration="5.647" data-track-index="1"><div class="in"><p class="up">Para sus críticos</p><div class="it">Poder concentrado</div><div class="it">Opositores perseguidos</div><div class="it">Problemas económicos</div></div></div>
+<audio id="v4" class="clip" src="assets/voz/e4.wav" data-start="21.653" data-duration="5.248" data-track-index="5"></audio>
+<div id="s5" class="clip sc" data-start="27.301" data-duration="6.372" data-track-index="1"><div class="in"><p class="up">Un mismo nombre</p><h1 style="font-size:340px">≠</h1><p class="down">gobiernos con ideas muy distintas</p></div></div>
+<audio id="v5" class="clip" src="assets/voz/e5.wav" data-start="27.301" data-duration="5.973" data-track-index="5"></audio>
+<div id="s6" class="clip sc" data-start="33.675" data-duration="7.594" data-track-index="1"><div class="in"><p class="up">Mañana, episodio 2</p><h1 style="font-size:140px">ANTES DE PERÓN</h1></div></div>
+<audio id="v6" class="clip" src="assets/voz/e6.wav" data-start="33.675" data-duration="5.995" data-track-index="5"></audio>
+</div>
+<script src="assets/gsap.min.js"></script><script>
+const tl=gsap.timeline({paused:true});
+tl.fromTo("#bar",{scaleX:0},{scaleX:1,duration:41.27,ease:"none"},0);
+tl.from("#s0 .up",{opacity:0,y:40,duration:.4,ease:"power3.out"},0.000);
+tl.from("#s0 h1",{opacity:0,scale:1.6,duration:.6,ease:"power4.out"},0.250);
+tl.to("#s0 h1",{scale:1.06,duration:3.139,ease:"none"},0.900);
+tl.from("#s1 .up",{opacity:0,y:40,duration:.4,ease:"power3.out"},4.539);
+tl.from("#s1 h1",{opacity:0,scale:1.6,duration:.6,ease:"power4.out"},4.789);
+tl.to("#s1 h1",{scale:1.06,duration:4.739,ease:"none"},5.439);
+tl.from("#s1 .down",{opacity:0,y:40,duration:.4},7.121);
+tl.from("#s2 .up",{opacity:0,y:40,duration:.4,ease:"power3.out"},10.677);
+tl.from("#s2 .it",{opacity:0,x:-160,duration:.45,ease:"power3.out",stagger:1.424},11.930);
+tl.from("#s3 .up",{opacity:0,y:40,duration:.4,ease:"power3.out"},16.773);
+tl.from("#s3 .it",{opacity:0,x:-160,duration:.45,ease:"power3.out",stagger:1.120},17.759);
+tl.from("#s4 .up",{opacity:0,y:40,duration:.4,ease:"power3.out"},21.653);
+tl.from("#s4 .it",{opacity:0,x:-160,duration:.45,ease:"power3.out",stagger:1.312},22.808);
+tl.from("#s5 .up",{opacity:0,y:40,duration:.4,ease:"power3.out"},27.301);
+tl.from("#s5 h1",{opacity:0,scale:1.6,duration:.6,ease:"power4.out"},27.551);
+tl.to("#s5 h1",{scale:1.06,duration:4.973,ease:"none"},28.201);
+tl.from("#s5 .down",{opacity:0,y:40,duration:.4},29.989);
+tl.from("#s6 .up",{opacity:0,y:40,duration:.4,ease:"power3.out"},33.675);
+tl.from("#s6 h1",{opacity:0,scale:1.6,duration:.6,ease:"power4.out"},33.925);
+tl.to("#s6 h1",{scale:1.06,duration:4.995,ease:"none"},34.575);
+window.__timelines=window.__timelines||{};window.__timelines.main=tl;
+</script></body></html>
