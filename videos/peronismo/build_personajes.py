@@ -34,6 +34,8 @@ for i, s in enumerate(ep["escenas"]):
     t += dur
 total = round(t, 2)
 page = open(f"{H}/personajes.tpl").read()
+dib, anima = open(f"{H}/episodios/{ep.get('dibujo', 'ep%02d.js' % ep['num'])}").read().split("//---TIEMPOS---")
+page = page.replace("__DIBUJO__", dib).replace("__ANIMA__", anima)
 for key, val in {"__TOTAL__": str(total), "__AUDIO__": "\n".join(audio), "__SCENES__": json.dumps(sc), "__NUM__": str(ep["num"]), "__SUBS__": "\n".join(subs)}.items():
     page = page.replace(key, val)
 open(f"{H}/index.html", "w").write(page)
