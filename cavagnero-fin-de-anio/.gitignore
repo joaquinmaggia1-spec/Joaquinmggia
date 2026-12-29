@@ -1,0 +1,14 @@
+raw.mp4
+.hyperframes/
+*.log
+fuente/
+assets/seg/
+assets/audio/
+assets/fotos/
+assets/*.wav
+assets/edit*.mp4
+assets/abrazo.mp4
+assets/web/movil.jpg
+assets/voz.mp3
+.raw.hf-*/
+work-*/
