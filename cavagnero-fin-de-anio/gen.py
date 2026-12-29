@@ -115,7 +115,7 @@ for k in (0,1):
         vis.append(d)
 print('lluvia: velocidad',[round(x/TL) for x in H],'visible',round(min(vis),2),round(max(vis),2),'última arranca',round(HER0-.9,2))
 cloud='<svg viewBox="0 0 1080 560" preserveAspectRatio="none"><g fill="#fff"><rect x="-60" y="-60" width="1200" height="460"/><circle cx="60" cy="385" r="105"/><circle cx="215" cy="425" r="95"/><circle cx="380" cy="405" r="118"/><circle cx="560" cy="435" r="98"/><circle cx="725" cy="402" r="120"/><circle cx="890" cy="430" r="92"/><circle cx="1030" cy="385" r="112"/></g></svg>'
-CW=[(99,'viajes'),(108,'sonrisas'),(117,'abrazos'),(126,'recuerdos')]
+CW=[(99,'viajes'),(108,'momentos'),(117,'abrazos'),(126,'recuerdos')]
 clip('cloud','cloud',R0,HER0+.6,'<div class="in">'+cloud+'<div class="ct"><div class="l1">'+''.join(f'<span id="cw{k}"'+(' style="opacity: 1"' if k==0 else '')+f'>Sus {w}</span>' for k,(_,w) in enumerate(CW))+'</div><div class="l2">gracias por compartirlos con nosotras</div></div></div>',26)
 ft('#cloud .in','{y: -560}','{y: 0, duration: 0.45, ease: "back.out(1.3)"}',R0)
 to('#cloud .in','{y: -620, duration: 0.5, ease: "power2.in"}',HER0-.05)
