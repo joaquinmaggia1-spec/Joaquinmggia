@@ -13,14 +13,12 @@ for k,(n,c,a,b,(s,f),L) in enumerate(V):
     t=f/30-(s-a); ss=max(0,-t); t=max(t,0); print(n,f'gana {g:.1f} dB en {t:.2f}-{t+d-ss:.2f}')
     ins+=['-ss',f'{ss:.3f}','-i',A+f'audio/{n}.wav']; fl.append(f'[{k}]adelay={round(t*1000)}[a{k}]'); mx.append(f'[a{k}]')
 ff(*ins,'-filter_complex',';'.join(fl)+';'+''.join(mx)+f'amix=inputs={len(V)}:normalize=0,apad,atrim=0:{TOT}[o]','-map','[o]','-ar','48000',A+'voz.wav')
-# música 510 (117 BPM, pulso 0 en 0.1596): [desde_pulso_video, hasta, desde_pulso_musica]
-p=.1596; m=lambda x:round((x-p)/B)
-SEG=[(0,71,m(13.49)),(71,83,m(49.90)),(83,143,m(62.21))]
-fl=[];x=.012
-for k,(a,b,q) in enumerate(SEG):
-    s=p+q*B-(.02 if k==0 else x); e=p+(q+b-a)*B; s=max(s,0)
-    fl.append(f'[0]atrim={s:.4f}:{e:.4f},asetpts=PTS-STARTPTS[m{k}]')
-fl.append(f'[m0][m1]acrossfade=d={x}[n];[n][m2]acrossfade=d={x},adelay=0,atrim=0:{TOT},afade=t=in:d=0.15,afade=t=out:st={TOT-2.2}:d=2.2[mu]')
-ff('-i',A+'music/510.mp3','-filter_complex',';'.join(fl),'-map','[mu]','-ar','48000',A+'mus_ed.wav')
+# música "Summer Fun" (115 BPM, pulso 0 en 0.5138) llevada a 117 BPM: +1,7 % de velocidad, sin artefactos
+p=.1596; V_=117/115; m=lambda q:(.5138+q*60/115)/V_   # pulso del tema -> segundos en el archivo a 117
+ff('-i',A+'music/summer-fun.mp3','-af',f'aresample=48000,asetrate={48000*V_:.3f},aresample=48000','-ar','48000',A+'music/summer117.wav')
+# video 0-71 = tema 52-123; video 71-final = tema 188 hasta su cierre propio (golpe final en el pulso 139 del video)
+x=.03; c1=p+71*B
+ff('-i',A+'music/summer117.wav','-filter_complex',f'[0]atrim={m(52)-p:.4f}:{m(123)+x/2:.4f},asetpts=PTS-STARTPTS[m0];[0]atrim={m(188)-x/2:.4f}:{m(188)+TOT-c1:.4f},asetpts=PTS-STARTPTS[m1];[m0][m1]acrossfade=d={x},apad,atrim=0:{TOT},afade=t=in:d=0.08,afade=t=out:st={TOT-.5}:d=0.5[mu]','-map','[mu]','-ar','48000',A+'mus_a.wav')
+ff('-i',A+'mus_a.wav','-af',f"volume={-10.2-lufs(A+'mus_a.wav'):.2f}dB,alimiter=limit=0.95:level=disabled",A+'mus_ed.wav')
 ff('-i',A+'mus_ed.wav','-i',A+'voz.wav','-filter_complex','[1]aformat=channel_layouts=stereo[k];[0][k]sidechaincompress=threshold=0.02:ratio=9:attack=12:release=420:makeup=1[o]','-map','[o]','-b:a','256k',A+'music/musica.mp3')
 ff('-i',A+'voz.wav','-b:a','256k',A+'voz.mp3')
