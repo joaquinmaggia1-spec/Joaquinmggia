@@ -2,8 +2,8 @@ import json, os, random
 R='/home/user/Joaquinmggia/cavagnero-fin-de-anio'
 B=60/117; T=lambda j: round(j*B*30)/30
 J=json.load(open(R+'/assets/tiempos.json')); FO=json.load(open(R+'/assets/fotos.json')); rnd=random.Random(2027)
-END=72.5; R0=J['end']/30; WEB0=J['web']/30; WEB1=J['v5'][1]/30
-HB,MB,QB,FB=115,123,127,135  # pulsos: destinos, mosaico, pregunta, cierre
+END=round(2144/30,4); R0=J['end']/30; WEB0=J['web']/30; WEB1=J['v5'][1]/30
+HB,MB,QB,FB=113,121,125,133  # pulsos: destinos, mosaico, pregunta, cierre
 HER0,MOS0,Q0,FIN0=T(HB),T(MB),T(QB),T(FB)
 h=[];j=[];sfx=[]
 def ft(sel,a,b,t): j.append(f'tl.fromTo("{sel}", {a}, {b[:-1]}, immediateRender: false}}, {t:.3f});')
@@ -30,7 +30,7 @@ C=[(0,1.12,'Este *2026*',LOW),(1.13,2.18,'*acompañamos*',LOW),(2.19,3.46,'much�
 (6.63,7.42,'para *cumplir*',LOW),(7.43,8.02,'sus *sueños,*',LOW),(8.03,8.62,'para viajar',LOW),(8.63,9.3,'en *familia*',LOW),(9.31,10.0,'y conocer',LOW),(10.01,10.95,'ese *lugar*',LOW),(10.96,12.05,'*pendiente.*',LOW),
 (36.52,37.2,'Les deseamos',LOW),(37.21,38.0,'un *cierre de año*',LOW),(38.01,38.78,'con *salud,*',LOW),(38.79,39.38,'*calma*',LOW),(39.39,39.86,'y *tiempo*',LOW),(39.87,40.84,'para *disfrutar.*',LOW),
 (40.92,41.8,'Que el *2027*',LOW),(41.81,42.86,'traiga muchos',LOW),(42.87,43.48,'*sellos* nuevos',LOW),(43.49,44.41,'en el *pasaporte*',LOW),(44.42,45.38,'y nuevas *aventuras*',LOW),(45.39,45.97,'por *vivir.*',LOW),
-(47.42,48.52,'*¡Gracias!*',GR),(48.56,50.7,'*¡Feliz* año!',GR)]
+(47.48,49.66,'*¡Feliz* año!',GR)]
 for k,(s,e,t,y) in enumerate(C):
     sp='';on=False
     for p in t.split(' '):
@@ -58,7 +58,7 @@ for k,(a,b,t) in enumerate(M):
 # ---------- página web: anuncio (la página nueva sale en 2027, por eso va velada y sin dirección)
 s,e=WEB0,WEB1
 AV='M0-15c1.6 0 2.4 2 2.4 4.5V-4L14 4v3.4L2.4 4v7l3.4 2.6V16L0 14.4-5.8 16v-2.4L-2.4 11V4L-14 7.4V4L-2.4-4v-6.5C-2.4-13-1.6-15 0-15z'
-hook('wt',s,e,'El año que viene<br>lanzamos nuestra<br><b>nueva página web</b>')
+hook('wt',s,e,'El año que viene<br>lanzamos<br><b>nuestra página web</b>')
 sfx+=[(s-.05,'whoosh',.3),(T(58)-.1,'whoosh-short',.3)]
 clip('ph','ph',T(58)-.1,e,'<div class="in"><div class="scr"><img id="wimg" src="assets/web/velo.jpg" alt=""><div class="vel"></div><div class="tz"><div class="mk">Cavagnero travel</div><div class="ru"><svg viewBox="0 0 440 190"><path d="M30 150 Q220 -30 410 150" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="6" stroke-dasharray="4 16" stroke-linecap="round"/><circle cx="30" cy="150" r="13" fill="#fff"/><circle cx="410" cy="150" r="13" fill="#fff"/><g id="avi"><path transform="scale(2.6)" fill="#fff" d="'+AV+'"/></g></svg><span class="a0">2026</span><span class="a1" id="a27">2027</span></div></div></div></div>',3)
 ft('#ph .in','{y: 1500, rotation: 10}','{y: 0, rotation: -2, duration: 0.6, ease: "back.out(1.2)"}',T(58)-.1)
@@ -80,7 +80,7 @@ sfx+=[(T(66),'impact-bass-1',.3),(T(66),'pop',.4)]
 # ---------- sellos del pasaporte
 def sello(a,b,c_): return f'<svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="100" fill="none" stroke="#fff" stroke-width="7"/><circle cx="110" cy="110" r="84" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 6"/><path transform="translate(110 78) scale(2.1) rotate(45)" fill="#fff" d="M0-15c1.6 0 2.4 2 2.4 4.5V-4L14 4v3.4L2.4 4v7l3.4 2.6V16L0 14.4-5.8 16v-2.4L-2.4 11V4L-14 7.4V4L-2.4-4v-6.5C-2.4-13-1.6-15 0-15z"/><text x="110" y="142" text-anchor="middle" class="s1">{a}</text><text x="110" y="172" text-anchor="middle" class="s2">{b}</text></svg>'
 for k,(t,x,y,r,a,b,w) in enumerate([(42.95,40,1180,-16,'2027','DESTINO',250),(43.30,800,1235,13,'VERANO','2027',235),(43.75,62,1450,10,'VIAJE','GRUPAL',225),(44.15,790,1500,-9,'2027','FAMILIA',240)]):
-    clip(f'se{k}','sello',t,45.96,f'<div class="in">{sello(a,b,0)}</div>',4+k); h[-1]=h[-1].replace('class="clip',f'style="left: {x}px; top: {y}px; width: {w}px; height: {w}px" class="clip')
+    clip(f'se{k}','sello',t,47.36,f'<div class="in">{sello(a,b,0)}</div>',4+k); h[-1]=h[-1].replace('class="clip',f'style="left: {x}px; top: {y}px; width: {w}px; height: {w}px" class="clip')
     ft(f'#se{k} .in',f'{{scale: 2.3, rotation: {r-14}, opacity: 0}}',f'{{scale: 1, rotation: {r}, opacity: 0.95, duration: 0.16, ease: "power3.in"}}',t)
     sfx.append((t+.13,'impact-bass-1',.16)); sfx.append((t+.12,'click-soft',.35))
 # ---------- papelitos
@@ -92,8 +92,8 @@ def confeti(pid,a,b,n,z):
         d=rnd.uniform(1.6,2.6); t=a+rnd.uniform(0,max(.05,b-a-d))
         ft(f'#{pid}{k}',f'{{y: -60, x: 0, rotation: 0, opacity: 1}}',f'{{y: 2000, x: {rnd.randrange(-60,60)}, rotation: {rnd.randrange(-720,720)}, duration: {d:.2f}, ease: "none"}}',t)
     clip(pid,'conf',a,b,s,z)
-hook('fa',48.56,R0,'¡Feliz <b>2027!</b>')
-confeti('cg',48.5,R0,34,8); sfx.append((48.55,'pop',.35))
+hook('fa',47.48,R0,'¡Feliz <b>2027!</b>')
+confeti('cg',47.42,R0,34,8); sfx+=[(46.80,'whoosh-short',.16),(47.46,'pop',.35)]
 # ---------- LLUVIA
 h.append(f'<div id="sky" class="clip" data-start="{R0:.3f}" data-duration="{END-R0:.3f}" data-track-index="1"></div>')
 rain=['61','34','12','33','06','20','16','28','55','44','03','53','02','45','19','57','49','21','52','15','48','32','59','50','46','04','24','01']  # una por grupo; todas las demás van al mosaico
@@ -116,7 +116,7 @@ for k in (0,1):
         vis.append(d)
 print('lluvia: velocidad',[round(x/TL) for x in H],'visible',round(min(vis),2),round(max(vis),2),'última arranca',round(HER0-.9,2))
 cloud='<svg viewBox="0 0 1080 560" preserveAspectRatio="none"><g fill="#fff"><rect x="-60" y="-60" width="1200" height="460"/><circle cx="60" cy="385" r="105"/><circle cx="215" cy="425" r="95"/><circle cx="380" cy="405" r="118"/><circle cx="560" cy="435" r="98"/><circle cx="725" cy="402" r="120"/><circle cx="890" cy="430" r="92"/><circle cx="1030" cy="385" r="112"/></g></svg>'
-CW=[(99,'viajes'),(104,'momentos'),(110,'recuerdos')]
+CW=[(97,'viajes'),(102,'momentos'),(108,'recuerdos')]
 clip('cloud','cloud',R0,HER0+.6,'<div class="in">'+cloud+'<div class="ct"><div class="l1">'+''.join(f'<span id="cw{k}"'+(' style="opacity: 1"' if k==0 else '')+f'>Sus {w}</span>' for k,(_,w) in enumerate(CW))+'</div><div class="l2">gracias por compartirlos con nosotras</div></div></div>',26)
 ft('#cloud .in','{y: -560}','{y: 0, duration: 0.45, ease: "back.out(1.3)"}',R0)
 to('#cloud .in','{y: -620, duration: 0.5, ease: "power2.in"}',HER0-.05)

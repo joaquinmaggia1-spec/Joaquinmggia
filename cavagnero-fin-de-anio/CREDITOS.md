@@ -1,4 +1,4 @@
-# Cavagnero Travel · fin de año 2026 (72,5 s)
+# Cavagnero Travel · fin de año 2026 (71,5 s)
 
 Voces: IMG_5087, 5090, 5092, 5094 y 5095 (equipo de Cavagnero).
 Mejores momentos: grabaciones de oficina y evento de octubre 2026 (Drive del cliente).

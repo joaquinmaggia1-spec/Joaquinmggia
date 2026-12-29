@@ -26,9 +26,9 @@ add(M+'m8473.mp4',2.0,b(j),1.0);
 f5=b(71)+3                    # 5092
 add(F+'IMG_5092.mp4',0.50,f5); f5e=f5+round(4.30*30)
 f6=f5e+2                      # 5094
-add(F+'IMG_5094.mp4',0.70,f6); f6e=f6+round(5.12*30)
-END=b(99)                     # empieza la lluvia
-s7=9.02-(END-f6e)/30
+add(F+'IMG_5094.mp4',0.70,f6); f6e=f6+195   # 6,5 s: incluye el beso del final
+END=b(97)                     # empieza la lluvia
+s7=6.93   # después del «¡ahora!» de quien graba
 add(F+'IMG_5095.mp4',s7,f6e)
 json.dump(dict(v1=[1.50,3],v2=[1.68,f2],v5=[0.50,f5],v6=[0.70,f6],v7=[s7,f6e],end=END,web=b(J_WEB),jweb=J_WEB,cortes=[x[2] for x in V]+[END]),open(R+'/assets/tiempos.json','w'))
 TM='zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.5:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,eq=contrast=1.06:saturation=1.08'
