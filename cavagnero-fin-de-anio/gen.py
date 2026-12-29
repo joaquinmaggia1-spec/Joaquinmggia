@@ -2,8 +2,9 @@ import json, os, random
 R='/home/user/Joaquinmggia/cavagnero-fin-de-anio'
 B=60/117; T=lambda j: round(j*B*30)/30
 J=json.load(open(R+'/assets/tiempos.json')); FO=json.load(open(R+'/assets/fotos.json')); rnd=random.Random(2027)
-END=90.0; R0=J['end']/30; WEB0=J['web']/30; WEB1=J['v5'][1]/30
-HER0,MOS0,Q0,FIN0=T(135),T(149),T(155),T(166)
+END=72.5; R0=J['end']/30; WEB0=J['web']/30; WEB1=J['v5'][1]/30
+HB,MB,QB,FB=115,123,127,135  # pulsos: destinos, mosaico, pregunta, cierre
+HER0,MOS0,Q0,FIN0=T(HB),T(MB),T(QB),T(FB)
 h=[];j=[];sfx=[]
 def ft(sel,a,b,t): j.append(f'tl.fromTo("{sel}", {a}, {b[:-1]}, immediateRender: false}}, {t:.3f});')
 def to(sel,b,t): j.append(f'tl.to("{sel}", {b}, {t:.3f});')
@@ -93,11 +94,9 @@ hook('fa',48.56,R0,'¡Feliz <b>2027!</b>')
 confeti('cg',48.5,R0,34,8); sfx.append((48.55,'sparkle',.4))
 # ---------- LLUVIA
 h.append(f'<div id="sky" class="clip" data-start="{R0:.3f}" data-duration="{END-R0:.3f}" data-track-index="1"></div>')
-SK={'29','47','11','08','14','52','02','20','51','17','10','56','60','25','54','05'}
-rain=['61','42','12','33','06','09','34','16','28','55','44','03','53','45','19','57','26','49','40','21','36','15','30','37','48','24','32','39','59','50','35','27','43','13','46','58','38','01','23','04','41','31','07','18','22']
-assert not (set(rain)&SK) and len(set(rain)|SK)==61, set(FO)-set(rain)-SK
+rain=['61','34','12','33','06','20','16','28','55','44','03','53','02','45','19','57','49','21','52','15','48','32','59','50','46','04','24','01']  # una por grupo; todas las demás van al mosaico
 # fondo: fotos chicas desenfocadas
-for k in range(16):
+for k in range(9):
     n=rain[(k*7+3)%len(rain)]; w=rnd.choice([150,180,210]); x=rnd.randrange(-20,920); d=rnd.uniform(4.6,6.2); t=R0+.1+k*1.02
     clip(f'bg{k}','bgp',t,min(t+d,HER0+3),f'<img src="assets/fotos/b{n}.jpg" alt="">',5+k%6); h[-1]=h[-1].replace('class="clip',f'style="left: {x}px; width: {w}px" class="clip')
     ft(f'#bg{k} img',f'{{y: 200, rotation: {rnd.randrange(-14,14)}}}',f'{{y: 2000, rotation: {rnd.randrange(-20,20)}, duration: {d:.2f}, ease: "none"}}',t)
@@ -105,7 +104,7 @@ W_=492; GAP=26; top0=430
 lane=[[],[]]; H=[0,0]
 for n in rain:
     k=0 if H[0]<=H[1] else 1; w,hh=FO[n]; ih=(W_-32)*hh/w; ph=ih+16+54; lane[k].append((n,ih,ph,H[k])); H[k]+=ph+GAP
-TL=HER0-R0+.55; vis=[]
+TL=HER0-R0+1.4; vis=[]
 for k in (0,1):
     v=H[k]/TL
     for q,(n,ih,ph,off) in enumerate(lane[k]):
@@ -115,7 +114,7 @@ for k in (0,1):
         vis.append(d)
 print('lluvia: velocidad',[round(x/TL) for x in H],'visible',round(min(vis),2),round(max(vis),2),'última arranca',round(HER0-.9,2))
 cloud='<svg viewBox="0 0 1080 560" preserveAspectRatio="none"><g fill="#fff"><rect x="-60" y="-60" width="1200" height="460"/><circle cx="60" cy="385" r="105"/><circle cx="215" cy="425" r="95"/><circle cx="380" cy="405" r="118"/><circle cx="560" cy="435" r="98"/><circle cx="725" cy="402" r="120"/><circle cx="890" cy="430" r="92"/><circle cx="1030" cy="385" r="112"/></g></svg>'
-CW=[(99,'viajes'),(108,'momentos'),(117,'abrazos'),(126,'recuerdos')]
+CW=[(99,'viajes'),(104,'momentos'),(110,'recuerdos')]
 clip('cloud','cloud',R0,HER0+.6,'<div class="in">'+cloud+'<div class="ct"><div class="l1">'+''.join(f'<span id="cw{k}"'+(' style="opacity: 1"' if k==0 else '')+f'>Sus {w}</span>' for k,(_,w) in enumerate(CW))+'</div><div class="l2">gracias por compartirlos con nosotras</div></div></div>',26)
 ft('#cloud .in','{y: -560}','{y: 0, duration: 0.45, ease: "back.out(1.3)"}',R0)
 to('#cloud .in','{y: -620, duration: 0.5, ease: "power2.in"}',HER0-.05)
@@ -124,12 +123,12 @@ for k,(a,_) in enumerate(CW):
     if k<len(CW)-1: j.append(f'tl.set("#cw{k}", {{opacity: 0}}, {T(CW[k+1][0]):.3f});')
 sfx+=[(R0-.05,'whoosh',.4),(R0,'impact-bass-1',.4)]
 # ---------- destinos: caen al centro cada 2 pulsos
-HE=[('11','MÉXICO','Chichén Itzá','🇲🇽'),('08','FRANCIA','París','🇫🇷'),('14','ARGENTINA','Fin del mundo','🇦🇷'),('52','VIAJE','Entre amigos','🌅'),('02','VIAJE','En grupo','🌴'),('20','VIAJE','Todos juntos','💙'),('51','VIAJE','En familia','💙')]
+HE=[('11','MÉXICO','Chichén Itzá','🇲🇽'),('08','FRANCIA','París','🇫🇷'),('14','ARGENTINA','Fin del mundo','🇦🇷'),('51','VIAJE','En familia','💙')]
 for k,(n,m,l,f) in enumerate(HE):
-    t=T(135+2*k); w,hh=FO[n]; iw=900 if hh<w else 800; ih=iw*hh/w
+    t=T(HB+2*k); w,hh=FO[n]; iw=900 if hh<w else 800; ih=iw*hh/w
     if ih>1090: ih=1090
-    ph=ih+16+116; y=300+(1230-ph)/2; r=[-4,3,-2.5,4,-3,2.5,-1.5][k]
-    clip(f'h{k}','pol hero',t-.16,Q0 if k==len(HE)-1 else min(T(135+2*k)+3.2,Q0),f'<div class="in"><img src="assets/fotos/p{n}.jpg" style="height: {ih:.0f}px" alt=""><div class="lb" data-layout-allow-overlap data-layout-allow-occlusion><span class="m" data-layout-allow-overlap data-layout-allow-occlusion>{m}</span><span class="nn" data-layout-allow-overlap data-layout-allow-occlusion>{l}</span><span class="f">{f}</span></div></div>',40+k%5); h[-1]=h[-1].replace('class="clip',f'style="left: {540-iw/2-16:.0f}px; top: {y:.0f}px; width: {iw+32}px; z-index: {30+k}" class="clip')
+    ph=ih+16+116; y=300+(1230-ph)/2; r=[-4,3,-2.5,1.5][k]
+    clip(f'h{k}','pol hero',t-.16,Q0 if k==len(HE)-1 else min(T(HB+2*k)+3.2,Q0),f'<div class="in"><img src="assets/fotos/p{n}.jpg" style="height: {ih:.0f}px" alt=""><div class="lb" data-layout-allow-overlap data-layout-allow-occlusion><span class="m" data-layout-allow-overlap data-layout-allow-occlusion>{m}</span><span class="nn" data-layout-allow-overlap data-layout-allow-occlusion>{l}</span><span class="f">{f}</span></div></div>',40+k%5); h[-1]=h[-1].replace('class="clip',f'style="left: {540-iw/2-16:.0f}px; top: {y:.0f}px; width: {iw+32}px; z-index: {30+k}" class="clip')
     ft(f'#h{k} .in',f'{{y: -1700, rotation: {r*4}}}',f'{{y: 0, rotation: {r}, duration: 0.36, ease: "power3.out"}}',t-.16)
     sfx+=[(t-.2,'whoosh-short',.25),(t,'impact-bass-1',.22)]
     if k==len(HE)-1: to(f'#h{k} .in','{scale: 0.2, opacity: 0, duration: 0.3, ease: "power2.in"}',MOS0+.05)
@@ -138,28 +137,28 @@ al=[f'{i:02d}' for i in range(1,62) if i!=29]; rnd.shuffle(al); cells=(al+['52',
 tiles=''.join(f'<img id="t{k}" src="assets/fotos/t{n}.jpg" style="left: {k%6*180}px; top: {k//6*180-30}px" alt="">' for k,n in enumerate(cells))
 clip('mos','mos',MOS0-.3,END,f'<div class="in">{tiles}</div><div class="ov"></div>',46)
 for k in range(66):
-    ft(f'#t{k}',f'{{y: -2100, opacity: 1}}',f'{{y: 0, opacity: 1, duration: 0.5, ease: "power3.out"}}',MOS0-.28+(10-k//6)*.085+(k%6)*.028)
+    ft(f'#t{k}',f'{{y: -2100, opacity: 1}}',f'{{y: 0, opacity: 1, duration: 0.42, ease: "power3.out"}}',MOS0-.28+(10-k//6)*.05+(k%6)*.02)
 ft('#mos .in','{scale: 1.0}',f'{{scale: 1.12, duration: {END-MOS0-.02:.2f}, ease: "none"}}',MOS0)
 ft('#mos .ov','{opacity: 0}','{opacity: 1, duration: 0.5, ease: "power2.out"}',Q0-.35)
-sfx+=[(MOS0-.3,'whoosh',.35),(MOS0+1.15,'correcto',.3)]
+sfx+=[(MOS0-.3,'whoosh',.35),(MOS0+.72,'correcto',.3)]
 # ---------- pregunta
 clip('q','q',Q0-.05,FIN0,'<div class="k">Y vayan pensando…</div><div class="t">¿Cuál es el primer<br>destino que vamos a<br><b>tildar de la lista</b><br>en 2027?</div><div class="card">'+''.join(f'<div class="row" id="ro{k}"><svg viewBox="0 0 60 60"><rect x="4" y="4" width="52" height="52" rx="12" fill="#fff" stroke="#1b2fd6" stroke-width="6"/><path id="ck{k}" d="M15 31 L26 43 L47 17" fill="none" stroke="#1b2fd6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60" stroke-dashoffset="60"/></svg><span>{t}</span></div>' for k,t in enumerate(['Playa','Nieve','Una gran ciudad','¿_________?']))+'</div>',47)
 ft('#q .k','{opacity: 0, y: -24}','{opacity: 1, y: 0, duration: 0.3, ease: "power3.out"}',Q0)
-ft('#q .t','{opacity: 0, y: 40, scale: 0.92}','{opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "back.out(1.6)"}',T(156))
-ft('#q .card','{opacity: 0, y: 500, rotation: 5}','{opacity: 1, y: 0, rotation: -1.5, duration: 0.45, ease: "back.out(1.4)"}',T(158)-.1)
-sfx+=[(T(156)-.05,'pop',.3),(T(158)-.1,'whoosh-short',.3)]
-for k,t in enumerate([160,161,162]): ft(f'#ck{k}','{strokeDashoffset: 60}','{strokeDashoffset: 0, duration: 0.22, ease: "power2.out"}',T(t)); sfx.append((T(t),'click-soft',.5))
-to('#ro3','{scale: 1.07, duration: 0.24, yoyo: true, repeat: 5, ease: "sine.inOut"}',T(163))
+ft('#q .t','{opacity: 0, y: 40, scale: 0.92}','{opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "back.out(1.6)"}',T(QB+1))
+ft('#q .card','{opacity: 0, y: 500, rotation: 5}','{opacity: 1, y: 0, rotation: -1.5, duration: 0.45, ease: "back.out(1.4)"}',T(QB+2)-.1)
+sfx+=[(T(QB+1)-.05,'pop',.3),(T(QB+2)-.1,'whoosh-short',.3)]
+for k,t in enumerate([QB+4,QB+5,QB+6]): ft(f'#ck{k}','{strokeDashoffset: 60}','{strokeDashoffset: 0, duration: 0.22, ease: "power2.out"}',T(t)); sfx.append((T(t),'click-soft',.5))
+to('#ro3','{scale: 1.07, duration: 0.24, yoyo: true, repeat: 1, ease: "sine.inOut"}',T(QB+6.5))
 # ---------- cierre
 LOGO='<img class="lg" src="assets/web/logo.png" alt="">' if os.path.exists(R+'/assets/web/logo.png') else '<div class="lg"><div class="pl">✈️</div><div class="br_">Cavagnero travel</div></div>'
 clip('fin','fin',FIN0-.02,END,'<div class="bg"></div><div class="fz">¡Feliz 2027!</div>'+LOGO+'<div class="gr">Gracias por viajar con nosotras</div><div class="pi">cavagnerotravel.com</div>',48)
 ft('#fin .bg','{opacity: 0}','{opacity: 1, duration: 0.3, ease: "none"}',FIN0-.02)
 ft('#fin .fz','{opacity: 0, scale: 0.4}','{opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)"}',FIN0+.05)
-ft('#fin .lg','{opacity: 0, y: 60, scale: 0.85}','{opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "power3.out"}',T(167))
-ft('#fin .gr','{opacity: 0, y: 24}','{opacity: 1, y: 0, duration: 0.4, ease: "power3.out"}',T(168))
-ft('#fin .pi','{opacity: 0, scale: 0.5}','{opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)"}',T(169))
-sfx+=[(FIN0-.05,'impact-bass-1',.45),(FIN0+.05,'campanas',.3),(T(169),'sparkle',.35)]
-confeti('cz',FIN0,END,46,49)
+ft('#fin .lg','{opacity: 0, y: 60, scale: 0.85}','{opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "power3.out"}',T(FB+1))
+ft('#fin .gr','{opacity: 0, y: 24}','{opacity: 1, y: 0, duration: 0.4, ease: "power3.out"}',T(FB+1.75))
+ft('#fin .pi','{opacity: 0, scale: 0.5}','{opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)"}',T(FB+2.5))
+sfx+=[(FIN0-.05,'impact-bass-1',.45),(FIN0+.05,'campanas',.3),(T(FB+2.5),'sparkle',.35)]
+confeti('cz',FIN0,END,40,49)
 # ---------- css
 css='''
 :root { --navy: #0b1026; --cel: #5ccbf5; --azul: #1b2fd6; }

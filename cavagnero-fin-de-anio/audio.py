@@ -1,6 +1,6 @@
 """voces niveladas + ambiente + música editada en compases, con ducking"""
 import subprocess,json,re
-R='/home/user/Joaquinmggia/cavagnero-fin-de-anio'; F=R+'/fuente/'; A=R+'/assets/'; T=json.load(open(A+'tiempos.json')); B=60/117; TOT=90.0
+R='/home/user/Joaquinmggia/cavagnero-fin-de-anio'; F=R+'/fuente/'; A=R+'/assets/'; T=json.load(open(A+'tiempos.json')); B=60/117; TOT=72.5
 def ff(*a): subprocess.run(['ffmpeg','-v','error','-y',*a],check=True)
 def lufs(f): return float(re.findall(r'I:\s*(-?[\d.]+) LUFS',subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',f,'-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr)[-1])
 # nombre, clip, desde, hasta, (fuente, cuadro) de referencia, nivel
@@ -15,12 +15,12 @@ for k,(n,c,a,b,(s,f),L) in enumerate(V):
 ff(*ins,'-filter_complex',';'.join(fl)+';'+''.join(mx)+f'amix=inputs={len(V)}:normalize=0,apad,atrim=0:{TOT}[o]','-map','[o]','-ar','48000',A+'voz.wav')
 # música 510 (117 BPM, pulso 0 en 0.1596): [desde_pulso_video, hasta, desde_pulso_musica]
 p=.1596; m=lambda x:round((x-p)/B)
-SEG=[(0,71,m(13.49)),(71,83,m(49.90)),(83,176,m(62.21))]
+SEG=[(0,71,m(13.49)),(71,83,m(49.90)),(83,143,m(62.21))]
 fl=[];x=.012
 for k,(a,b,q) in enumerate(SEG):
     s=p+q*B-(.02 if k==0 else x); e=p+(q+b-a)*B; s=max(s,0)
     fl.append(f'[0]atrim={s:.4f}:{e:.4f},asetpts=PTS-STARTPTS[m{k}]')
-fl.append(f'[m0][m1]acrossfade=d={x}[n];[n][m2]acrossfade=d={x},adelay=0,atrim=0:{TOT},afade=t=in:d=0.15,afade=t=out:st={TOT-2.6}:d=2.6[mu]')
+fl.append(f'[m0][m1]acrossfade=d={x}[n];[n][m2]acrossfade=d={x},adelay=0,atrim=0:{TOT},afade=t=in:d=0.15,afade=t=out:st={TOT-2.2}:d=2.2[mu]')
 ff('-i',A+'music/510.mp3','-filter_complex',';'.join(fl),'-map','[mu]','-ar','48000',A+'mus_ed.wav')
 ff('-i',A+'mus_ed.wav','-i',A+'voz.wav','-filter_complex','[1]aformat=channel_layouts=stereo[k];[0][k]sidechaincompress=threshold=0.02:ratio=9:attack=12:release=420:makeup=1[o]','-map','[o]','-b:a','256k',A+'music/musica.mp3')
 ff('-i',A+'voz.wav','-b:a','256k',A+'voz.mp3')
