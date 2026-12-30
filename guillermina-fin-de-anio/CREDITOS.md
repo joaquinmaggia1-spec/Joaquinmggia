@@ -1,0 +1,3 @@
+- Música: composición propia (`musica.py`), interpretada con el piano de FluidR3 GM (licencia MIT). Sin reclamos de derechos.
+- Roce de lápiz: sintetizado en `mezcla.py`.
+- Tipografía: Figtree (SIL Open Font License).

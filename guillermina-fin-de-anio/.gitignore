@@ -1,0 +1,16 @@
+assets/video/
+assets/music/
+assets/sfx/
+assets/*.wav
+assets/*.m4a
+*.mp4
+*.wav
+renders/
+snapshots/
+.hyperframes/
+node_modules/
+*.log
+*.err
+check.json
+*.jpg
+*.png
