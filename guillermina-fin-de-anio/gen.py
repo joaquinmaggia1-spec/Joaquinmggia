@@ -20,7 +20,7 @@ a,b=cam(1.22,.02,.145),cam(1.29,.03,.154)
 ft('#mundo',a,b[:-1]+f', duration: {FINV+.5:.2f}, ease: "sine.inOut"}}',0)
 
 # ---------- el círculo en la pared
-CX,CY,R=216,672,146
+CX,CY,R=216,715,146
 def pt(g,r=R,cx=CX,cy=CY): q=math.radians(g-90); return cx+r*math.cos(q),cy+r*math.sin(q)
 def arco(g0,g1,r=R,cx=CX,cy=CY):
     (x0,y0),(x1,y1)=pt(g0,r,cx,cy),pt(g1,r,cx,cy); return f'M{x0:.1f},{y0:.1f} A{r},{r} 0 {1 if g1-g0>180 else 0} 1 {x1:.1f},{y1:.1f}'
@@ -99,15 +99,15 @@ ft('#tag .in','{y: 24, opacity: 0}','{y: 0, opacity: 1, duration: 0.4, ease: "po
 
 # ---------- placa final: se abre desde el mismo círculo
 z=1.29; px,py=(CX-.03*1080)*z,(CY-.154*1920)*z; C0=31.0
-EX,EY,ER=540,820,240
+EX,EY,ER=540,865,240
 nod='';nom=['Claridad','Preguntas','Mirada','Decisiones','Prioridades','Cambio']
 for k,(n,_,_) in enumerate(DESEOS):
     x,y=pt(k*60,ER,EX,EY)
     lx,ly,an=[(0,-72,'middle'),(66,13,'start'),(66,13,'start'),(0,98,'middle'),(-66,13,'end'),(-66,13,'end')][k]
     nod+=f'<g id="k{k}"><circle cx="{x:.1f}" cy="{y:.1f}" r="64" fill="{MARFIL}"/><g transform="translate({x:.1f} {y:.1f}) scale(.54)" class="mini">'+''.join(f'<path class="{c}" d="{dd}"/>' for c,dd in ICO[n])+f'</g><text x="{x+lx:.1f}" y="{y+ly:.1f}" class="nn" style="text-anchor:{an}">{nom[k]}</text></g>'
 h.append(f'''<div id="fin" class="clip" data-start="{C0}" data-duration="{END-C0}" data-track-index="12"><div class="in"><svg viewBox="0 0 1080 1920">
-<text x="540" y="390" class="t1" id="ft1">¡Muy buen año!</text>{pl("fc",circ(ER,EX,EY),"arc")}<g id="ftx"><text x="540" y="{EY-4}" class="t2">Tu 2027</text><text x="540" y="{EY+74}" class="t3">en 360°</text></g>{nod}
-<g id="fm"><text x="540" y="1345" class="t4">Evolución 360</text><text x="540" y="1412" class="t5">Guillermina · Coaching de liderazgo y neurociencia</text></g></svg></div></div>''')
+<text x="540" y="435" class="t1" id="ft1">¡Muy buen año!</text>{pl("fc",circ(ER,EX,EY),"arc")}<g id="ftx"><text x="540" y="{EY-4}" class="t2">Tu 2027</text><text x="540" y="{EY+74}" class="t3">en 360°</text></g>{nod}
+<g id="fm"><text x="540" y="1390" class="t4">Evolución 360</text><text x="540" y="1457" class="t5">Guillermina · Coaching de liderazgo y neurociencia</text></g></svg></div></div>''')
 ft('#fin .in',f'{{clipPath: "circle(0px at {px:.0f}px {py:.0f}px)"}}',f'{{clipPath: "circle(1950px at {px:.0f}px {py:.0f}px)", duration: 0.8, ease: "power2.in"}}',C0)
 trazo('#fc',31.45,1.0)
 ft('#ft1','{opacity: 0, y: 24}','{opacity: 1, y: 0, duration: 0.45, ease: "power3.out"}',31.55)
@@ -126,11 +126,11 @@ css=f'''@font-face{{font-family:"Figtree";src:url("assets/fonts/figtree.woff2") 
 .ln{{fill:none;stroke:{INK};stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1.2;stroke-dashoffset:1;opacity:0}}
 .ln.ac{{stroke:{ROSA}}}.ln.arc{{stroke-width:9}}.ln.pt{{stroke-width:17}}#i1_1{{stroke-width:19}}#i2_2{{stroke-width:24}}
 #gan text{{text-anchor:middle;fill:{INK};font-family:"Figtree"}}.n6{{font-weight:800;font-size:116px;letter-spacing:-4px}}.tg{{font-weight:700;font-size:39px;letter-spacing:-.6px}}
-.cap{{position:absolute;left:60px;width:960px;top:1290px;height:230px;display:flex;align-items:center;justify-content:center;z-index:20}}
+.cap{{position:absolute;left:60px;width:960px;top:1350px;height:230px;display:flex;align-items:center;justify-content:center;z-index:20}}
 .cap .in{{background:{INK};color:{MARFIL};font-weight:600;font-size:57px;line-height:1.24;letter-spacing:-.8px;text-align:center;padding:24px 44px 30px;border-radius:30px;opacity:0;white-space:nowrap}}
 .cap b{{font-weight:800;color:{ROSAC};position:relative;display:inline-block}}.cap b svg{{position:absolute;left:0;bottom:-10px;width:100%;height:14px;overflow:visible}}
 .sub{{fill:none;stroke:{ROSAC};stroke-width:5;stroke-linecap:round;stroke-dasharray:1 1.2;stroke-dashoffset:1;opacity:0;vector-effect:none}}
-#tag{{position:absolute;left:60px;width:960px;top:1212px;display:flex;justify-content:center;z-index:21}}
+#tag{{position:absolute;left:60px;width:960px;top:1272px;display:flex;justify-content:center;z-index:21}}
 #tag .in{{background:{MARFIL};color:{INK};font-size:33px;font-weight:500;letter-spacing:-.2px;padding:13px 30px 15px;border-radius:999px;display:flex;align-items:center;gap:16px;opacity:0;white-space:nowrap}}
 #tag b{{font-weight:800}}#tag i{{width:9px;height:9px;border-radius:50%;background:{ROSA}}}
 #fin{{position:absolute;inset:0;z-index:40}}#fin .in{{position:absolute;inset:0;background:{MARFIL};clip-path:circle(0px at {px:.0f}px {py:.0f}px)}}#fin svg{{position:absolute;inset:0;width:1080px;height:1920px}}
